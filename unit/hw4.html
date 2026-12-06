@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>作业 04 · 股票交易数据分析处理（Pandas 综合练习）</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #003366 !important;
+  fill: #003366 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="hw4">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">HW 04 · Pandas 实战</span>
+        <span class="hero-star-pill s5">★★★★★ 关联 Unit 05 + 第6章源码</span>
+      </div>
+      <h1>作业 04 · 股票交易数据分析处理（Pandas 综合练习）</h1>
+      <div class="hero-tags"><span class="hero-tag">🐼 关联 Unit 05 Pandas</span>
+        <span class="hero-tag">📈 Tushare / 东方财富</span>
+        <span class="hero-tag">🧪 统计检验与回归</span>
+        <span class="hero-tag">🔥 衔接作业 05 可视化</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 作业总览与知识点关联</button>
+<button class="nav-tab" type="button" data-target="tab2">🗂️ 工程结构、数据获取与预处理</button>
+<button class="nav-tab" type="button" data-target="tab3">📈 多维统计分析与评估伪代码</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 作业考点自测</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业 04 端到端全流程导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph G1[&quot;前半程：选题规划、数据获取与预处理落盘&quot;]
+    direction LR
+    S1[&quot;1. 拟定问题与方法&lt;br/&gt;选定个股与时间区间&lt;br/&gt;至少 2 种统计方法&quot;]:::s4 --&gt; S2[&quot;2. 数据获取与存储&lt;br/&gt;Tushare / 东方财富&lt;br/&gt;原始表存 Excel&quot;]:::s4
+    S2 --&gt; S3[&quot;3. Pandas 清洗预处理&lt;br/&gt;停牌缺失 / 异常去重&lt;br/&gt;merge 对齐与衍生指标&quot;]:::s5
+  end
+  subgraph G2[&quot;后半程：统计建模、结果评估与业务解答&quot;]
+    direction LR
+    S4[&quot;4. 多维统计分析&lt;br/&gt;Pearson 相关性&lt;br/&gt;t 检验 / ANOVA / 回归&quot;]:::root --&gt; S5[&quot;5. 统计评估与检验&lt;br/&gt;p 值显著性判定&lt;br/&gt;F 统计量与 R² 拟合度&quot;]:::s5
+    S5 --&gt; S6[&quot;6. 商业问题解答&lt;br/&gt;量化结论与风控建议&lt;br/&gt;衔接作业 05 可视化&quot;]:::s3
+  end
+  G1 --&gt; G2
+  classDef root fill:#6d28d9,stroke:#4c1d95,color:#ffffff,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情与实战定位</strong>：综合作业 04 是整门课程承上启下的<strong>核心实战演练（★★★★★）</strong>——向上承接网络爬虫/API 数据采集，核心落地 <strong>Unit 05（第 6 章 Pandas 与统计分析）</strong> 与 <strong><code class="inline-code">第6章/</code> 配套源码</strong>，向下直接为<strong>作业 05（Matplotlib 数据可视化）</strong>提供清洗完备的 Excel 目标数据集。期末闭卷 60 分商业案例设计大题（含 30 分编程逻辑/伪代码）的“清洗 + 合并 + 时序 + 统计检验/回归 + 评估建议”高频直接化用本作业框架！</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业硬性规范与六大任务拆解</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ol>
+<li><strong>数据源与标的</strong>：选择 <strong>Tushare</strong>（API 接口）或<strong>东方财富网</strong>（HTTP JSON 接口/爬虫）获取股票交易数据；个股标的、时间区间与数据粒度（日交易、分钟级或明细）按所选分析问题自定。</li>
+<li><strong>统一格式与目录</strong>：原始数据与清洗后的目标数据集<strong>统一保存为 Excel（<code class="inline-code">.xlsx</code>）文件</strong>；整个工程保存在同一根目录下，按 <code class="inline-code">\program</code>、<code class="inline-code">\data</code>、<code class="inline-code">\others</code> 规范分层。</li>
+<li><strong>核心处理工具</strong>：数据清洗、合并、特征衍生全部采用 <strong>Pandas <code class="inline-code">DataFrame</code></strong> 操作；统计分析与建模结合 <strong>SciPy / Statsmodels / Scikit-learn</strong> 完成。</li>
+<li><strong>方法数量与闭环要求</strong>：从<strong>相关性分析、假设检验、方差分析、描述统计、回归分析</strong>中<strong>至少任选 2 种方法</strong>，必须包含<strong>模型拟合度与显著性评估（<span class="math-inline">p</span> 值、<span class="math-inline">F</span> 值、<span class="math-inline">R<sup>2</sup></span>）</strong>，并依据量化结果对拟定问题给出完整解答。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>与 Unit 05 考点及第 6 章配套源码显式关联表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>作业 04 执行环节</th><th>关联 Unit 05（第 6 章）核心知识点</th><th>对应 <code class="inline-code">第6章/</code> 配套源码</th><th>期末高频考查形式</th></tr></thead><tbody><tr><td><strong>1. 股票数据获取与落盘</strong></td><td><code class="inline-code">DataFrame</code> 构建、<code class="inline-code">to_excel(index=False)</code>、<code class="inline-code">read_excel()</code>、<code class="inline-code">head</code>/<code class="inline-code">info</code></td><td><code class="inline-code">6.1.1 获取股价数据.py</code></td><td>简答（Excel/CSV 区别）、大题起点</td></tr><tr><td><strong>2. 多表主键合并对齐</strong></td><td><code class="inline-code">rename()</code>、<code class="inline-code">pd.merge(on='date', how='inner')</code>、<code class="inline-code">concat</code>/<code class="inline-code">join</code> 辨析</td><td><code class="inline-code">6.1.2 合并股价数据.py</code></td><td>简答（三类合并对比）、大题多表关联</td></tr><tr><td><strong>3. 缺失/停牌/异常清洗</strong></td><td><code class="inline-code">isna</code>/<code class="inline-code">dropna</code>/<code class="inline-code">fillna(ffill)</code>、<code class="inline-code">drop_duplicates</code>、IQR/<span class="math-inline">3\sigma</span> 异常校验</td><td>Unit 05 清洗模板</td><td>名词解释、简答、30 分大题清洗伪代码</td></tr><tr><td><strong>4. 时间序列与指标衍生</strong></td><td><code class="inline-code">to_datetime</code>、<code class="inline-code">set_index</code>、<code class="inline-code">pct_change</code>、<code class="inline-code">rolling(window)</code>、<code class="inline-code">resample('ME')</code></td><td>课件 Slides 97–99 股票案例</td><td>名词解释（重采样/滑动窗口）、股票大题</td></tr><tr><td><strong>5. 描述性统计概览</strong></td><td><code class="inline-code">describe()</code>、集中趋势/离散程度、<strong>偏度 <code class="inline-code">skew()</code> / 峰度 <code class="inline-code">kurt()</code></strong></td><td><code class="inline-code">6.4 描述性统计分析.py</code></td><td>名词解释（偏度/峰度）、数据特征刻画</td></tr><tr><td><strong>6. 相关性分析与检验</strong></td><td><code class="inline-code">df.corr()</code>、<strong><code class="inline-code">scipy.stats.pearsonr(x, y)</code></strong>（<span class="math-inline">r</span> 值与 <span class="math-inline">p</span> 值）、相关 <span class="math-inline">≠</span> 因果</td><td><code class="inline-code">6.1.3 股价数据相关性分析.py</code></td><td>名词解释、判断辨析、大题联动性检验</td></tr><tr><td><strong>7. 独立样本 <span class="math-inline">t</span> 检验</strong></td><td><strong><code class="inline-code">scipy.stats.ttest_ind(x, y)</code></strong>、原假设 <span class="math-inline">H<sub>0</sub></span> 与 <span class="math-inline">p &lt; 0.05</span> 判定逻辑</td><td><code class="inline-code">6.2 假设检验.py</code></td><td>名词解释（假设检验与 <span class="math-inline">p</span> 值）、大题差异检验</td></tr><tr><td><strong>8. 方差分析（ANOVA）</strong></td><td><span class="math-inline">SST = SSA + SSE</span>、<span class="math-inline">F = MSA/MSE</span>、长表重塑 <code class="inline-code">melt</code>/<code class="inline-code">stack</code> + <code class="inline-code">ols</code>/<code class="inline-code">anova_lm</code></td><td><code class="inline-code">6.3.2</code> / <code class="inline-code">6.3.3</code> / <code class="inline-code">6.3.4</code></td><td>名词解释、简答（<span class="math-inline">t</span> 检验 vs ANOVA）、大题</td></tr><tr><td><strong>9. 线性回归与拟合评估</strong></td><td><code class="inline-code">LinearRegression().fit(X, Y)</code>、二维特征 <code class="inline-code">X</code>、<strong><span class="math-inline">R<sup>2</sup></span>（<code class="inline-code">score</code>）</strong>、<code class="inline-code">coef_</code>、<code class="inline-code">predict</code></td><td><code class="inline-code">6.5.3</code> / <code class="inline-code">6.5.4</code> 线性回归</td><td>简答（回归流程）、大题建模与预测决策</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>规范工程目录结构设计</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>按照作业要求，整个分析系统应置于同一项目根目录（如示例 <code class="inline-code">D:\liyong\</code> 或 <code class="inline-code">D:\stock_analysis\</code>）下，严格拆分代码、数据与文档三类资产，确保<strong>路径可移植、原始数据只读留痕、目标数据可直接喂给作业 05 可视化</strong>：</p>
+<pre class="ascii-diagram">D:\stock_analysis\                   （项目根目录，示例同 D:\liyong\）
+├── program\                         （全部 Python 源码与模块）
+│   ├── 01_fetch_data.py             （Tushare / 东方财富接口获取原始交易数据）
+│   ├── 02_preprocess_data.py        （Pandas 清洗、停牌/异常过滤、对齐与衍生）
+│   ├── 03_stat_analysis.py          （相关性、t 检验、ANOVA 与线性回归建模）
+│   └── config.py                    （股票代码、起止日期、Token 与相对路径常量）
+├── data\                            （统一 Excel .xlsx 数据仓库）
+│   ├── raw_000061_农产品.xlsx        （原始个股日交易数据，只读备份）
+│   ├── raw_399300_沪深300.xlsx       （原始大盘指数日交易数据，只读备份）
+│   ├── target_stock_dataset.xlsx    （清洗对齐后的目标分析数据集 -&gt; 衔接作业 05）
+│   └── analysis_results.xlsx        （统计检验摘要、相关矩阵与回归评估表）
+└── others\                          （需求文档、分析报告、图表与说明）
+    ├── 04-股票交易数据分析处理.docx   （作业任务说明原件）
+    ├── 分析报告与商业问题解答.md      （统计解读与投资决策建议）
+    └── requirements.txt             （依赖清单：pandas, openpyxl, scipy, statsmodels, scikit-learn）</pre>
+<div class="callout warn"><p><strong>工程避坑</strong>：读取与保存文件时优先使用 <code class="inline-code">os.path.join</code> 或 <code class="inline-code">pathlib.Path</code> 构造<strong>相对路径</strong>（如 <code class="inline-code">../data/target_stock_dataset.xlsx</code>），避免写死个人电脑绝对路径导致助教或跨机运行报错；导出 Excel 时依赖 <code class="inline-code">openpyxl</code> 引擎，并显式传入 <strong><code class="inline-code">index=False</code></strong> 避免多出一列无意义的 <code class="inline-code">Unnamed: 0</code>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>数据获取与 Excel 存储（Tushare &amp; 东方财富双方案）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>方案 A：Tushare 接口获取并落盘（对应 <code class="inline-code">6.1.1 获取股价数据.py</code>）</h4>
+<ul>
+<li>教材第 6 章经典接口为 <code class="inline-code">ts.get_hist_data()</code>（新版实际运行建议使用 <code class="inline-code">tushare.pro_api(token)</code> 的 <code class="inline-code">daily()</code> / <code class="inline-code">index_daily()</code>，闭卷考试书写 <code class="inline-code">ts.get_hist_data</code> 或 <code class="inline-code">pro.daily</code> 均可得分）。</li>
+<li>关键动作：<strong>分别拉取个股与基准指数（如沪深 300）</strong>，立即以 <code class="inline-code">.xlsx</code> 落地到 <code class="inline-code">data/</code> 目录，隔离网络波动风险。</li>
+</ul>
+<pre class="ascii-diagram">import os
+import pandas as pd
+import tushare as ts
+
+  # 1. 创建统一目录结构（若不存在则自动创建）
+os.makedirs(&quot;../data&quot;, exist_ok=True)
+
+  # 2. 获取个股（示例：农产品 000061）与大盘基准（沪深300 399300）日交易数据
+  # 注：新版 Tushare Pro 可替换为 pro.daily(ts_code=&#x27;000061.SZ&#x27;, start_date=&#x27;20230101&#x27;, end_date=&#x27;20241231&#x27;)
+df_stock = ts.get_hist_data(&quot;000061&quot;, start=&quot;2023-01-01&quot;, end=&quot;2024-12-31&quot;)
+df_index = ts.get_hist_data(&quot;399300&quot;, start=&quot;2023-01-01&quot;, end=&quot;2024-12-31&quot;)
+
+  # 3. 重置日期索引为普通列，统一保存为 Excel 文件
+df_stock.reset_index().to_excel(&quot;../data/raw_000061_农产品.xlsx&quot;, index=False)
+df_index.reset_index().to_excel(&quot;../data/raw_399300_沪深300.xlsx&quot;, index=False)
+print(&quot;原始日交易数据已落盘：&quot;, df_stock.shape, df_index.shape)</pre>
+<h4>方案 B：东方财富网 K 线 API 爬虫获取（无 Token 备选）</h4>
+<ul>
+<li>东方财富历史日 K 线接口返回标准 JSON（<code class="inline-code">data.klines</code> 中每条记录为逗号分隔的 <code class="inline-code">"日期,开盘,收盘,最高,最低,成交量,成交额,振幅,涨跌幅,涨跌额,换手率"</code>）。</li>
+<li>抓取后拆分为二维列表，直接构造 <strong>Pandas <code class="inline-code">DataFrame</code></strong> 并调用 <code class="inline-code">to_excel()</code> 落盘。</li>
+</ul>
+<pre class="ascii-diagram">import requests
+import pandas as pd
+
+def fetch_eastmoney_kline(secid, beg=&quot;20230101&quot;, end=&quot;20241231&quot;):
+    &quot;&quot;&quot;从东方财富网获取单只股票日 K 线 DataFrame（secid 如 &#x27;0.000061&#x27; 深市 / &#x27;1.000300&#x27; 沪深300）&quot;&quot;&quot;
+    url = &quot;https://push2his.eastmoney.com/api/qt/stock/kline/get&quot;
+    params = {
+        &quot;secid&quot;: secid, &quot;fields1&quot;: &quot;f1,f2,f3,f4,f5,f6&quot;,
+        &quot;fields2&quot;: &quot;f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&quot;,
+        &quot;klt&quot;: &quot;101&quot;, &quot;fqt&quot;: &quot;1&quot;, &quot;beg&quot;: beg, &quot;end&quot;: end  # klt=101 日线, fqt=1 前复权
+    }
+    headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+    resp = requests.get(url, params=params, headers=headers, timeout=10).json()
+    rows = [line.split(&quot;,&quot;) for line in resp[&quot;data&quot;][&quot;klines&quot;]]
+    cols = [&quot;date&quot;, &quot;open&quot;, &quot;close&quot;, &quot;high&quot;, &quot;low&quot;, &quot;volume&quot;,
+            &quot;amount&quot;, &quot;amplitude&quot;, &quot;pct_chg&quot;, &quot;chg&quot;, &quot;turnover&quot;]
+    df = pd.DataFrame(rows, columns=cols)
+    for c in cols[1:]:
+        df[c] = pd.to_numeric(df[c], errors=&quot;coerce&quot;)  # 强制转数值，脏字符转 NaN
+    return df
+
+  # 调用并保存为统一 Excel 文件
+df_em = fetch_eastmoney_kline(&quot;0.000061&quot;)
+df_em.to_excel(&quot;../data/raw_000061_农产品.xlsx&quot;, index=False)</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>缺失值、停牌日、异常值清洗与目标数据集输出</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>股票交易数据具有鲜明的<strong>金融时间序列脏数据特征</strong>，预处理必须覆盖以下 5 个关键步骤（同时对应 Unit 05 清洗与时序核心考点）：</p>
+<div class="table-wrap"><table><thead><tr><th>预处理环节</th><th>股票数据常见脏数据问题</th><th>Pandas 核心处理策略与代码</th></tr></thead><tbody><tr><td><strong>1. 字段规范与去重</strong></td><td>重复抓取同一交易日、列名冲突（两表都有 <code class="inline-code">close</code>）</td><td><code class="inline-code">rename(columns={'close': 'close_stock'})</code> + <code class="inline-code">drop_duplicates(subset=['date'], keep='first')</code></td></tr><tr><td><strong>2. 日期标准化与对齐</strong></td><td>字符串日期乱序、个股停牌导致与大盘交易日不重合</td><td><code class="inline-code">pd.to_datetime(df['date'])</code> + <strong><code class="inline-code">pd.merge(stock, hs300, on='date', how='inner')</code></strong> + <code class="inline-code">sort_values('date')</code></td></tr><tr><td><strong>3. 停牌与缺失值处理</strong></td><td>停牌日 <code class="inline-code">volume == 0</code> 或价格 <code class="inline-code">NaN</code> 污染收益率均值</td><td>过滤 <code class="inline-code">df[df['volume'] &gt; 0]</code>；偶发缺失用 <strong><code class="inline-code">ffill()</code>（前向填充）</strong> 或 <code class="inline-code">dropna(subset=['close_stock', 'close_hs300'])</code></td></tr><tr><td><strong>4. 异常值识别与校验</strong></td><td>除权缺口、录入负价格、非涨跌停板极端伪值</td><td>业务规则过滤（<code class="inline-code">close &gt; 0</code>、<code class="inline-code">open &gt; 0</code>）+ <strong>IQR 箱线图法</strong>或 <strong><span class="math-inline">3\sigma</span> 原则</strong>检测极端日收益率并核查</td></tr><tr><td><strong>5. 特征衍生与目标落盘</strong></td><td>原始价格非平稳，无法直接做相关性/回归与分组检验</td><td>衍生<strong>日收益率 <code class="inline-code">pct_change()</code></strong>、<strong>5/20 日均线 <code class="inline-code">rolling().mean()</code></strong>、<strong>成交量分组标签</strong>与<strong>季度字段</strong>，导出 <code class="inline-code">target_stock_dataset.xlsx</code></td></tr></tbody></table></div>
+<pre class="ascii-diagram">import numpy as np
+import pandas as pd
+
+  # 1. 读取原始 Excel 并筛选核心字段、重命名防冲突（对应 6.1.2 源码）
+stock = pd.read_excel(&quot;../data/raw_000061_农产品.xlsx&quot;)[
+    [&quot;date&quot;, &quot;open&quot;, &quot;close&quot;, &quot;high&quot;, &quot;low&quot;, &quot;volume&quot;]
+].rename(columns={&quot;close&quot;: &quot;close_stock&quot;, &quot;volume&quot;: &quot;vol_stock&quot;})
+
+hs300 = pd.read_excel(&quot;../data/raw_399300_沪深300.xlsx&quot;)[
+    [&quot;date&quot;, &quot;close&quot;]
+].rename(columns={&quot;close&quot;: &quot;close_hs300&quot;})
+
+  # 2. 日期标准化、去重与按主键内连接对齐交易日
+for tbl in (stock, hs300):
+    tbl[&quot;date&quot;] = pd.to_datetime(tbl[&quot;date&quot;])
+    tbl.drop_duplicates(subset=[&quot;date&quot;], keep=&quot;first&quot;, inplace=True)
+
+df = pd.merge(stock, hs300, on=&quot;date&quot;, how=&quot;inner&quot;)
+df.sort_values(by=&quot;date&quot;, ascending=True, inplace=True)
+
+  # 3. 停牌日过滤、缺失值清洗与价格合法性校验
+df = df[(df[&quot;vol_stock&quot;] &gt; 0) &amp; (df[&quot;close_stock&quot;] &gt; 0) &amp; (df[&quot;close_hs300&quot;] &gt; 0)].copy()
+df[[&quot;close_stock&quot;, &quot;close_hs300&quot;]] = df[[&quot;close_stock&quot;, &quot;close_hs300&quot;]].ffill()
+df.dropna(subset=[&quot;close_stock&quot;, &quot;close_hs300&quot;, &quot;vol_stock&quot;], inplace=True)
+
+  # 4. 衍生分析特征：日收益率、成交量变化率、移动平均线与分组标签
+df[&quot;ret_stock&quot;] = df[&quot;close_stock&quot;].pct_change()       # 个股日收益率
+df[&quot;ret_hs300&quot;] = df[&quot;close_hs300&quot;].pct_change()       # 沪深300日收益率
+df[&quot;vol_chg&quot;]   = df[&quot;vol_stock&quot;].pct_change()         # 成交量日环比变化率
+df[&quot;MA5&quot;]       = df[&quot;close_stock&quot;].rolling(window=5).mean()
+df[&quot;MA20&quot;]      = df[&quot;close_stock&quot;].rolling(window=20).mean()
+
+  # 5. 异常值检测（IQR 法过滤明显采集错误，保留正常涨跌停区间 [-0.11, 0.11]）
+df.dropna(subset=[&quot;ret_stock&quot;, &quot;ret_hs300&quot;, &quot;vol_chg&quot;], inplace=True)
+Q1, Q3 = df[&quot;ret_stock&quot;].quantile(0.25), df[&quot;ret_stock&quot;].quantile(0.75)
+IQR = Q3 - Q1
+outlier_mask = (df[&quot;ret_stock&quot;] &lt; Q1 - 3 * IQR) | (df[&quot;ret_stock&quot;] &gt; Q3 + 3 * IQR)
+df[&quot;is_extreme&quot;] = outlier_mask  # 金融极端日先标记而非盲目删除
+
+  # 6. 构造分组变量（供 t 检验与 ANOVA 使用）+ 按月重采样汇总
+vol_median = df[&quot;vol_stock&quot;].median()
+df[&quot;vol_group&quot;] = np.where(df[&quot;vol_stock&quot;] &gt;= vol_median, &quot;高成交量日&quot;, &quot;低成交量日&quot;)
+df[&quot;quarter&quot;]   = &quot;Q&quot; + df[&quot;date&quot;].dt.quarter.astype(str)  # Q1 / Q2 / Q3 / Q4
+
+df_monthly = df.set_index(&quot;date&quot;)[[&quot;close_stock&quot;, &quot;vol_stock&quot;]].resample(&quot;ME&quot;).agg(
+    {&quot;close_stock&quot;: &quot;last&quot;, &quot;vol_stock&quot;: &quot;sum&quot;}
+).reset_index()
+
+  # 7. 保存清洗后的目标分析数据集至 Excel（同时作为作业 05 可视化输入）
+with pd.ExcelWriter(&quot;../data/target_stock_dataset.xlsx&quot;, engine=&quot;openpyxl&quot;) as writer:
+    df.to_excel(writer, sheet_name=&quot;daily_clean&quot;, index=False)
+    df_monthly.to_excel(writer, sheet_name=&quot;monthly_summary&quot;, index=False)</pre>
+<div class="callout warn"><p><strong>易错避坑</strong>：① 计算<strong>日收益率</strong> <code class="inline-code">pct_change()</code> 或<strong>移动均线</strong> <code class="inline-code">rolling()</code> 前，必须先按 <code class="inline-code">date</code> <strong>升序排列</strong>（<code class="inline-code">sort_values('date', ascending=True)</code>），否则新日期在前会导致收益率符号全部颠倒！② 金融市场涨跌停日往往落在常规 <span class="math-inline">1.5IQR</span> 之外，属于真实市场信号而非录入脏数据，<strong>不可盲目删除</strong>，应通过 <code class="inline-code">is_extreme</code> 标记或结合涨跌停规则审慎处理。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>拟定核心分析问题与方法矩阵</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>围绕目标数据集 <code class="inline-code">target_stock_dataset.xlsx</code>（<code class="inline-code">daily_clean</code> 工作表），拟定 <strong>3 个层层递进的量化商业/投资问题</strong>，覆盖<strong>相关性分析 + 独立样本 <span class="math-inline">t</span> 检验 + 单因素方差分析 + 线性回归</strong>四大方法（满足并超越作业“至少 2 种方法”的要求）：</p>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>拟定分析问题</th><th>选用统计方法</th><th>检验/评估指标与判定阈值</th></tr></thead><tbody><tr><td><strong>Q1</strong></td><td>目标个股日收益率与沪深 300 指数日收益率是否存在显著线性联动？</td><td><strong>相关性分析</strong>（Pearson + 描述统计）</td><td>相关系数 <span class="math-inline">r \in [-1, 1]</span>、<strong><span class="math-inline">p &lt; 0.05</span></strong>、偏度/峰度</td></tr><tr><td><strong>Q2</strong></td><td>① 放量交易日与缩量交易日的平均日收益率是否存在显著差异？<br>② 不同季度（Q1–Q4）的平均日收益率是否存在显著季节性效应？</td><td>① <strong>独立样本 <span class="math-inline">t</span> 检验</strong><br>② <strong>单因素方差分析（ANOVA）</strong></td><td>① <span class="math-inline">t</span> 统计量、<strong><span class="math-inline">p<sub>t</sub> &lt; 0.05</span></strong><br>② <span class="math-inline">F = MSA/MSE</span>、<strong><span class="math-inline">PR(&gt;F) &lt; 0.05</span></strong></td></tr><tr><td><strong>Q3</strong></td><td>能否利用大盘日收益率（及成交量变化率）构建线性回归模型定量测算个股系统性风险 <span class="math-inline">β</span> 并预测收益率？</td><td><strong>一元 / 多元线性回归</strong>（CAPM 市场模型拓展）</td><td>决定系数 <strong><span class="math-inline">R<sup>2</sup></span></strong>、回归系数 <span class="math-inline">β</span>（<code class="inline-code">coef_</code>）、截距 <span class="math-inline">α</span>（<code class="inline-code">intercept_</code>）、显著性 <span class="math-inline">p</span></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>完整带行号精细伪代码（闭卷大题直接参考模板）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">01 | ALGORITHM Stock_MultiDim_Statistical_Analysis(excel_path)
+02 | INPUT : 清洗后的目标分析数据集 target_stock_dataset.xlsx (Sheet=&quot;daily_clean&quot;)
+03 | OUTPUT: 描述统计表、相关性(r, p)、t检验(t, p)、ANOVA(F, p)、回归模型(β, α, R²)与商业结论
+04 |
+05 | // 阶段一：加载目标数据与分布形态预检（描述性统计）
+06 | 1. df &lt;- READ_EXCEL(excel_path, sheet=&quot;daily_clean&quot;)
+07 | 2. desc_stats &lt;- COMPUTE_DESCRIBE(df[&quot;ret_stock&quot;, &quot;ret_hs300&quot;, &quot;vol_stock&quot;])
+08 | 3. skew_val, kurt_val &lt;- SKEW(df[&quot;ret_stock&quot;]), KURT(df[&quot;ret_stock&quot;])
+09 |
+10 | // 阶段二：Q1 相关性分析（Pearson 相关系数 + 显著性 p 值检验）
+11 | 4. corr_matrix &lt;- df[[&quot;ret_stock&quot;, &quot;ret_hs300&quot;, &quot;vol_chg&quot;]].CORR(method=&quot;pearson&quot;)
+12 | 5. r_val, p_corr &lt;- PEARSONR(df[&quot;ret_stock&quot;], df[&quot;ret_hs300&quot;])
+13 | 6. IF p_corr &lt; 0.05 THEN
+14 | 7.     conclusion_Q1 &lt;- &quot;拒绝无相关原假设：个股与沪深300存在显著线性相关（r=&quot; + r_val + &quot;）&quot;
+15 | 8. ELSE
+16 | 9.     conclusion_Q1 &lt;- &quot;未拒绝原假设：两者的线性相关性在统计上不显著&quot;
+17 |
+18 | // 阶段三：Q2 组间均值差异检验（独立样本 t 检验 + 单因素 ANOVA）
+19 | 10. high_vol_ret &lt;- FILTER(df, vol_group == &quot;高成交量日&quot;)[&quot;ret_stock&quot;]
+20 | 11. low_vol_ret  &lt;- FILTER(df, vol_group == &quot;低成交量日&quot;)[&quot;ret_stock&quot;]
+21 | 12. t_stat, p_t  &lt;- TTEST_IND(high_vol_ret, low_vol_ret, equal_var=FALSE)
+22 | 13. IF p_t &lt; 0.05 THEN
+23 | 14.     conclusion_Q2a &lt;- &quot;放量日与缩量日平均收益率存在统计显著差异（量价效应显著）&quot;
+24 | 15. ELSE
+25 | 16.     conclusion_Q2a &lt;- &quot;两组平均收益率无显著差异&quot;
+26 | 17.
+27 | 18. model_anova &lt;- OLS(&quot;ret_stock ~ C(quarter)&quot;, data=df).FIT()
+28 | 19. anova_tbl   &lt;- ANOVA_LM(model_anova)         // 分解 SST = SSA + SSE，计算 F = MSA/MSE
+29 | 20. F_stat, p_F &lt;- anova_tbl[&quot;F&quot;][0], anova_tbl[&quot;PR(&gt;F)&quot;][0]
+30 | 21. IF p_F &lt; 0.05 THEN
+31 | 22.     conclusion_Q2b &lt;- &quot;不同季度平均收益率存在显著季节性差异&quot;
+32 | 23. ELSE
+33 | 24.     conclusion_Q2b &lt;- &quot;四个季度平均收益率无显著季节性差异&quot;
+34 |
+35 | // 阶段四：Q3 线性回归建模与 R² 拟合优度评估
+36 | 25. X &lt;- df[[&quot;ret_hs300&quot;, &quot;vol_chg&quot;]]            // 自变量必须为二维 DataFrame
+37 | 26. Y &lt;- df[&quot;ret_stock&quot;]                         // 因变量为一维 Series
+38 | 27. reg &lt;- LINEAR_REGRESSION().FIT(X, Y)
+39 | 28. r2_score  &lt;- reg.SCORE(X, Y)                 // 计算决定系数 R² ∈ (-∞, 1]
+40 | 29. coefs     &lt;- reg.COEF_                       // 提取 β1(大盘弹性), β2(放量弹性)
+41 | 30. intercept &lt;- reg.INTERCEPT_                  // 提取截距项 α(超额收益)
+42 | 31. y_pred    &lt;- reg.PREDICT([[0.02, 0.50]])     // 情景预测：大盘涨2%且放量50%时的预期收益
+43 | 32. EXPORT_EXCEL(&quot;../data/analysis_results.xlsx&quot;, desc_stats, corr_matrix, anova_tbl)
+44 | 33. RETURN conclusion_Q1, conclusion_Q2a, conclusion_Q2b, r2_score, coefs, y_pred</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>关键 Python 实现代码（SciPy + Statsmodels + Scikit-learn）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">import pandas as pd
+from scipy.stats import pearsonr, ttest_ind
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+from sklearn.linear_model import LinearRegression
+
+  # 1. 读取清洗后的目标分析数据集
+df = pd.read_excel(&quot;../data/target_stock_dataset.xlsx&quot;, sheet_name=&quot;daily_clean&quot;)
+
+  # 2. 描述性统计（含分布形态：偏度与峰度，对应 6.4 源码）
+desc = df[[&quot;ret_stock&quot;, &quot;ret_hs300&quot;, &quot;vol_stock&quot;]].describe()
+print(f&quot;个股日收益率 -&gt; 偏度={df[&#x27;ret_stock&#x27;].skew():.3f}, 峰度={df[&#x27;ret_stock&#x27;].kurt():.3f}&quot;)
+
+  # 3. Q1 相关性分析：Pearson r 与显著性 p 值（对应 6.1.3 源码）
+corr_mat = df[[&quot;ret_stock&quot;, &quot;ret_hs300&quot;, &quot;vol_chg&quot;]].corr(method=&quot;pearson&quot;)
+r_val, p_corr = pearsonr(df[&quot;ret_stock&quot;], df[&quot;ret_hs300&quot;])
+print(f&quot;[Q1 相关性] r={r_val:.4f}, p={p_corr:.4e} -&gt; {&#x27;显著相关&#x27; if p_corr &lt; 0.05 else &#x27;不显著&#x27;}&quot;)
+
+  # 4. Q2a 独立样本 t 检验：高成交量日 vs 低成交量日平均收益率（对应 6.2 源码）
+g_high = df.loc[df[&quot;vol_group&quot;] == &quot;高成交量日&quot;, &quot;ret_stock&quot;]
+g_low  = df.loc[df[&quot;vol_group&quot;] == &quot;低成交量日&quot;, &quot;ret_stock&quot;]
+t_stat, p_t = ttest_ind(g_high, g_low, equal_var=False)  # Welch t检验，对异方差更稳健
+print(f&quot;[Q2a t检验] 高量均值={g_high.mean():.4%}, 低量均值={g_low.mean():.4%}, t={t_stat:.3f}, p={p_t:.4f}&quot;)
+
+  # 5. Q2b 单因素方差分析 ANOVA：不同季度（Q1-Q4）日收益率差异（对应 6.3.4 源码）
+anova_model = ols(&quot;ret_stock ~ C(quarter)&quot;, data=df).fit()
+anova_table = anova_lm(anova_model)
+p_anova = anova_table.loc[&quot;C(quarter)&quot;, &quot;PR(&gt;F)&quot;]
+print(f&quot;[Q2b ANOVA] F={anova_table.loc[&#x27;C(quarter)&#x27;, &#x27;F&#x27;]:.3f}, p={p_anova:.4f}&quot;)
+
+  # 6. Q3 线性回归建模与 R² 拟合优度评估（对应 6.5.3 / 6.5.4 源码）
+X = df[[&quot;ret_hs300&quot;, &quot;vol_chg&quot;]]  # 注意：即使一元回归也须用双括号二维 DataFrame
+Y = df[&quot;ret_stock&quot;]
+reg = LinearRegression()
+reg.fit(X, Y)
+r2 = reg.score(X, Y)              # 决定系数 R²
+print(f&quot;[Q3 多元回归] R²={r2:.4f}, 截距α={reg.intercept_:.5f}, 系数={dict(zip(X.columns, reg.coef_.round(4)))}&quot;)
+
+  # 情景预测：假设大盘上涨 2%（0.02）且成交量放大 50%（0.50）
+pred_ret = reg.predict(pd.DataFrame([[0.02, 0.50]], columns=[&quot;ret_hs300&quot;, &quot;vol_chg&quot;]))[0]
+print(f&quot;[情景预测] 预期个股日收益率 = {pred_ret:.2%}&quot;)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>基于统计结果的商业/投资问题解答规范</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>在作业报告与期末大题的“问题解决与管理建议”环节，切忌只贴运行数字，必须按<strong>“统计量 <span class="math-inline">→</span> 显著性判定 <span class="math-inline">→</span> 金融/商业解读 <span class="math-inline">→</span> 可执行决策建议”</strong>四步闭环作答：</p>
+<ol>
+<li><strong>回应 Q1（大盘联动性与风险敞口）</strong>：</li>
+<ul>
+<li>若检验得 <span class="math-inline">r &gt; 0.5</span> 且 <span class="math-inline">p &lt; 0.05</span>，说明目标个股与沪深 300 存在<strong>统计显著的中强正线性相关</strong>，受市场系统性风险驱动明显；同时必须强调<strong>“相关不等于因果”</strong>（二者可能共同受宏观利率与市场流动性驱动）。</li>
+<li><strong>决策建议</strong>：在大盘趋势转弱时应通过减仓或对冲工具控制 Beta 敞口，避免逆势重仓。</li>
+</ul>
+<li><strong>回应 Q2（量价效应与季节性调仓）</strong>：</li>
+<ul>
+<li><strong>独立样本 <span class="math-inline">t</span> 检验</strong>：若 <span class="math-inline">p<sub>t</sub> &lt; 0.05</span> 且高成交量日均值显著高于低成交量日，说明该股具备显著的<strong>“放量上涨”量价共振特征</strong>，可将“成交量突破中位数 + 站上 MA5/MA20”纳入择时信号；若 <span class="math-inline">p<sub>t</sub> ≥ 0.05</span>，则说明单纯放量并不能稳定带来正超额收益（可能伴随放量派发）。</li>
+<li><strong>单因素 ANOVA</strong>：若 <span class="math-inline">PR(&gt;F) &lt; 0.05</span>，说明存在季度季节性效应，可进一步做多重比较定位强势季度重点配置；若 <span class="math-inline">PR(&gt;F) ≥ 0.05</span>，则表明四个季度收益均值差异源于随机波动，<strong>不应盲目依据“季节日历效应”频繁调仓</strong>。</li>
+</ul>
+<li><strong>回应 Q3（回归拟合度 <span class="math-inline">R<sup>2</sup></span> 评估与模型边界）</strong>：</li>
+<ul>
+<li>回归系数 <span class="math-inline">β<sub>1</sub></span>（对应 <code class="inline-code">ret_hs300</code>）刻画个股对大盘波动的<strong>敏感度弹性</strong>（<span class="math-inline">β<sub>1</sub> &gt; 1</span> 为进攻型高弹性股，<span class="math-inline">β<sub>1</sub> &lt; 1</span> 为防御型低波动股）；决定系数 <strong><span class="math-inline">R<sup>2</sup></span></strong> 衡量大盘与量能共同解释个股收益波动的比例。</li>
+<li><strong>客观评估与进阶衔接</strong>：个股日收益受公司公告、行业政策等特质性因素影响，日频线性回归的 <span class="math-inline">R<sup>2</sup></span> 通常处于 <span class="math-inline">0.20–0.55</span> 区间属于金融实证常态；后续可在<strong>作业 05（Matplotlib 可视化）</strong>中直接读取 <code class="inline-code">target_stock_dataset.xlsx</code>，绘制<strong>股价与 MA5/MA20 双折线图、收益率分布直方图/核密度图、个股-大盘回归散点拟合图及季度收益箱线图</strong>，将统计结论转化为直观的商业决策仪表盘。</li>
+</ul>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业 04 综合实战自测题（5 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout tip"><p><strong>自测说明</strong>：围绕作业 04 的工程规范、Pandas 股票清洗、统计检验选型与回归评估精选 5 道高频考点题，点击每题下方按钮展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">自测 1 · 工程规范与数据预处理</span></div>
+  <div class="qa-question"><p><strong>4.1 在作业 04《股票交易数据分析处理》中，为什么要求将原始数据与清洗后的目标数据集分别保存为 Excel 文件并分目录（<code class="inline-code">program</code> / <code class="inline-code">data</code> / <code class="inline-code">others</code>）存放？在将清洗后的 DataFrame 合并个股与沪深 300 数据时，若直接调用 <code class="inline-code">pd.merge(stock, hs300, on='date')</code> 而不做前期处理，可能出现哪两类典型隐患？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>分目录与原始/目标分层存储意义</strong>：① 实现代码、数据、文档解耦，保障项目可复用与跨机可移植；② 保留原始 Excel 只读备份（数据血缘可追溯），防止反复清洗污染源数据；③ 目标数据集 <code class="inline-code">.xlsx</code> 标准化落盘后，可直接作为统计建模与<strong>作业 05（Matplotlib 可视化）</strong>的统一输入。</li>
+<li><strong>直接 <code class="inline-code">merge</code> 的两类典型隐患</strong>：</li>
+<ol>
+<li><strong>同名列冲突与覆盖混乱</strong>：两张表均包含 <code class="inline-code">open</code>、<code class="inline-code">close</code>、<code class="inline-code">volume</code> 等字段，若未提前 <code class="inline-code">rename()</code> 或指定 <code class="inline-code">suffixes</code>，会生成不易辨识的 <code class="inline-code">close_x</code>/<code class="inline-code">close_y</code>；</li>
+<li><strong>停牌日/日期格式不一致导致静默丢行</strong>：<code class="inline-code">pd.merge</code> 默认 <code class="inline-code">how='inner'</code>，若两表 <code class="inline-code">date</code> 列一个为字符串、一个为 <code class="inline-code">datetime</code> 或格式不同（<code class="inline-code">2024-01-02</code> vs <code class="inline-code">2024/1/2</code>）会导致匹配失败；若个股停牌缺失交易日，内连接会静默丢弃对应大盘交易日，需先 <code class="inline-code">pd.to_datetime()</code> 统一类型并明确业务对齐规则。</li>
+</ol>
+</ul>
+<p><strong>采分点：</strong>分目录与原始/目标分离的工程价值（2 分）；同名列冲突问题（1.5 分）；日期类型不一致及 <code class="inline-code">how='inner'</code> 停牌丢行隐患（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">自测 2 · 股票时序清洗辨析</span></div>
+  <div class="qa-question"><p><strong>4.2 判断正误并说明理由：“在对 Tushare 获取的股票日交易数据计算 5 日移动平均线（<code class="inline-code">rolling(5).mean()</code>）和日收益率（<code class="inline-code">pct_change()</code>）之前，只要先执行 <code class="inline-code">dropna()</code> 去除缺失值即可，不需要考虑行顺序；并且所有超出 <span class="math-inline">[Q<sub>1</sub> - 1.5\mathrm{IQR}, Q<sub>3</sub> + 1.5\mathrm{IQR}]</span> 的收益率都应直接删除。”</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong> <strong>[错]</strong>。存在两处致命错误：</p>
+<ol>
+<li><strong>必须先按交易日期升序排序</strong>：Tushare 等接口返回的原始数据常为<strong>按日期降序排列</strong>（最新日期在最上方）。若不先执行 <code class="inline-code">df['date'] = pd.to_datetime(df['date'])</code> 与 <code class="inline-code">df.sort_values('date', ascending=True)</code>，直接调用 <code class="inline-code">pct_change()</code> 会把“前一日相对后一日的变化”错算成日收益率，导致涨跌符号完全颠倒，均线窗口也会错位；</li>
+<li><strong>金融极端值不可盲目删除</strong>：股票收益率呈“尖峰厚尾”分布，正常涨跌停板或重大财报日极易落在 <span class="math-inline">1.5IQR</span> 之外，属于<strong>真实且高价值的商业/风险信号</strong>而非录入错误，应先核查业务合法性（如负价格、零成交量停牌），对真实极端日应保留或单独标记分析（<code class="inline-code">is_extreme</code>），而非一刀切删除。</li>
+</ol>
+<p><strong>采分点：</strong>判断正确（1 分）；指出必须按 <code class="inline-code">date</code> 升序排序否则 <code class="inline-code">pct_change</code>/<code class="inline-code">rolling</code> 方向错误（2 分）；指出金融极端值与录入错误的区别及不可盲目删除原则（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">自测 3 · 相关性分析与统计显著性</span></div>
+  <div class="qa-question"><p><strong>4.3 在作业 04 相关性分析中，某同学用 <code class="inline-code">scipy.stats.pearsonr(ret_stock, ret_hs300)</code> 计算得到 <span class="math-inline">r = 0.68,\ p = 0.0002</span>。请给出规范的统计判定结论，并说明为何不能据此断言“沪深 300 指数上涨导致了该个股上涨”。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>规范统计结论</strong>：设定显著性水平 <span class="math-inline">α = 0.05</span>，由于 <span class="math-inline">p = 0.0002 &lt; 0.05</span>，<strong>拒绝“两变量无线性相关”的原假设 <span class="math-inline">H<sub>0</sub></span></strong>；且 <span class="math-inline">r = 0.68 &gt; 0</span>，表明在统计上该个股日收益率与沪深 300 指数日收益率之间存在<strong>显著的中强正线性相关关系</strong>。</li>
+<li><strong>不能断言因果关系的理由</strong>：① <strong>相关不等于因果</strong>，Pearson 相关系数仅度量两连续变量的同步线性变动方向与强度，不具备因果推断能力；② <strong>存在第三方混杂因素与反向/双向传导</strong>，个股与大盘可能共同受宏观货币政策、利率变动或市场整体流动性冲击，且若该股本身为大盘权重成分股，其自身涨跌也会反向影响指数。</li>
+</ul>
+<p><strong>采分点：</strong>依据 <span class="math-inline">p &lt; 0.05</span> 拒绝原假设并准确解读 <span class="math-inline">r=0.68</span> 为显著正线性相关（2.5 分）；指出相关不等于因果及宏观混杂因素/权重成分反向影响（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">自测 4 · 方法选型：t 检验 vs 单因素 ANOVA</span></div>
+  <div class="qa-question"><p><strong>4.4 在检验“不同季度（Q1、Q2、Q3、Q4）股票平均日收益率是否存在显著差异”时，为什么应当选用单因素方差分析（ANOVA）而不是对四个季度进行两两独立样本 <span class="math-inline">t</span> 检验？请写出利用 <code class="inline-code">statsmodels</code> 实现该单因素 ANOVA 的核心代码及判定依据。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>选用 ANOVA 的原因</strong>：4 个季度共需进行 <span class="math-inline">C<sub>4</sub><sup>2</sup> = 6</span> 次两两独立样本 <span class="math-inline">t</span> 检验。若每次检验显著性水平为 <span class="math-inline">α = 0.05</span>，多次重复检验会导致整体<strong>第一类错误（假阳性/弃真错误）概率显著膨胀</strong>（<span class="math-inline">1 - (1 - 0.05)<sup>6</sup> ≈ 26.5\%</span>）。单因素 ANOVA 通过将总变异 <span class="math-inline">SST</span> 分解为组间因素变异 <span class="math-inline">SSA</span> 与组内随机误差 <span class="math-inline">SSE</span>，构造单一统计量 <span class="math-inline">F = MSA / MSE</span>，可在控制整体显著性水平下一次完成 3 组及以上均值的联合检验。</li>
+<li><strong>核心代码与判定依据</strong>：</li>
+</ul>
+<pre class="ascii-diagram">from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+
+  # 前提：df 为长表格式，包含连续因变量 ret_stock 与分类因素列 quarter
+model = ols(&quot;ret_stock ~ C(quarter)&quot;, data=df).fit()
+anova_tbl = anova_lm(model)
+print(anova_tbl)  # 重点查看 F 值与 PR(&gt;F)（即 p 值）</pre>
+<ul>
+<li><strong>判定依据</strong>：若方差分析表中 <code class="inline-code">PR(&gt;F)</code> <span class="math-inline">&lt; 0.05</span>，则拒绝各季度均值相等的原假设，认为不同季度平均日收益率存在显著季节性差异；否则无充分证据认为存在差异。</li>
+</ul>
+<p><strong>采分点：</strong>指出多次 <span class="math-inline">t</span> 检验导致第一类错误膨胀及 ANOVA 一次联合检验优势（2.5 分）；<code class="inline-code">ols("ret_stock ~ C(quarter)", data=df).fit()</code> 与 <code class="inline-code">anova_lm()</code> 代码准确（1.5 分）；<code class="inline-code">PR(&gt;F) &lt; 0.05</code> 判定逻辑正确（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">自测 5 · 线性回归建模与 $R^2$ 评估（伪代码/编程题）</span></div>
+  <div class="qa-question"><p><strong>4.5 【编程逻辑题】已知清洗后的 DataFrame <code class="inline-code">df</code> 包含列 <code class="inline-code">ret_hs300</code>（沪深 300 日收益率）、<code class="inline-code">vol_chg</code>（成交量变化率）与 <code class="inline-code">ret_stock</code>（个股日收益率）。请用 <code class="inline-code">scikit-learn</code> 编写多元线性回归代码完成：（1）划分特征矩阵 <code class="inline-code">X</code> 与目标向量 <code class="inline-code">Y</code>；（2）训练模型并输出决定系数 <span class="math-inline">R<sup>2</sup></span>、截距 <span class="math-inline">α</span> 与各特征回归系数；（3）预测当 <code class="inline-code">ret_hs300 = 0.015</code>、<code class="inline-code">vol_chg = 0.30</code> 时的个股预期日收益率，并指出新手编写一元线性回归时在 <code class="inline-code">X</code> 维度上最常踩的坑。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+  # 1. 划分二维特征矩阵 X 与一维目标向量 Y
+X = df[[&quot;ret_hs300&quot;, &quot;vol_chg&quot;]]
+Y = df[&quot;ret_stock&quot;]
+
+  # 2. 初始化并拟合多元线性回归模型
+reg = LinearRegression()
+reg.fit(X, Y)
+
+  # 3. 模型评估（R²）与参数提取
+r2 = reg.score(X, Y)
+alpha = reg.intercept_
+betas = dict(zip(X.columns, reg.coef_))
+print(f&quot;决定系数 R²={r2:.4f}, 截距 α={alpha:.5f}, 回归系数={betas}&quot;)
+
+  # 4. 新情景收益率预测
+X_new = pd.DataFrame([[0.015, 0.30]], columns=[&quot;ret_hs300&quot;, &quot;vol_chg&quot;])
+pred_y = reg.predict(X_new)[0]
+print(f&quot;预测个股日收益率={pred_y:.2%}&quot;)</pre>
+<ul>
+<li><strong>一元回归新手高频踩坑点</strong>：<code class="inline-code">LinearRegression.fit(X, Y)</code> 强制要求自变量 <code class="inline-code">X</code> 为<strong>二维结构</strong>（形如 <code class="inline-code">(n_samples, n_features)</code>）。即使只有一个自变量，也必须写成<strong>双中括号</strong> <code class="inline-code">df[["ret_hs300"]]</code>（返回二维 DataFrame），而不能写成单中括号 <code class="inline-code">df["ret_hs300"]</code>（返回一维 Series），否则会触发 <code class="inline-code">ValueError: Expected 2D array, got 1D array</code>。</li>
+</ul>
+<p><strong>采分点：</strong><code class="inline-code">X</code>/<code class="inline-code">Y</code> 划分与 <code class="inline-code">LinearRegression().fit(X, Y)</code> 正确（2 分）；<code class="inline-code">score(X, Y)</code>、<code class="inline-code">intercept_</code>、<code class="inline-code">coef_</code> 与 <code class="inline-code">predict</code> 完整（2.5 分）；准确指出一元回归特征 <code class="inline-code">X</code> 必须为二维双括号避坑点（1.5 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 04 需求文档（原始 Word DOCX）</div>
+    <div class="dl-only-note">原件文件（04-股票交易数据分析处理-- Pandas综合练习.docx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/04-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86--%20Pandas%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.docx" download="04-股票交易数据分析处理-- Pandas综合练习.docx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 04 文本版（Markdown）</div>
+    <div class="dl-only-note">原件文件（练习04-股票交易数据分析处理-Pandas综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A004-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86-Pandas%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习04-股票交易数据分析处理-Pandas综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

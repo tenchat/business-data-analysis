@@ -640,9 +640,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
   
 /* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
 .mermaid .cluster rect {
-  fill: #f5f9ff !important;
-  stroke: #b8d4f5 !important;
-  stroke-width: 1.4px !important;
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
   rx: 12px !important;
   ry: 12px !important;
 }
@@ -650,8 +650,8 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
 .mermaid .cluster-label span,
 .mermaid .cluster-label p,
 .mermaid .cluster-label div {
-  color: #004999 !important;
-  fill: #004999 !important;
+  color: #003366 !important;
+  fill: #003366 !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
 }
@@ -683,8 +683,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
         <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
 <button class="nav-tab" type="button" data-target="tab2">🎨 架构配置与图表元素</button>
 <button class="nav-tab" type="button" data-target="tab3">📊 13类图表与商务选型</button>
-<button class="nav-tab" type="button" data-target="tab4">✏️ 模拟自测题</button>
-<button class="nav-tab" type="button" data-target="tab5">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="tab4">💻 第11章配套源码精讲</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
 <button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
       </div>
       <div class="star-filter" aria-label="按重要程度筛选考点">
@@ -922,6 +923,181 @@ plt.show()</pre>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
 <section class="section" id="section-tab4">
+<div class="card"><div class="callout tip"><p>本板块完整收纳教材第 11 章全部 <strong>17 个</strong> Matplotlib 配套源码脚本（可在顶部「学习资料」栏直接查看任意 <code class="inline-code">.py</code> 原文件），按「基础图表 → 画布与修饰元素 → 高级商务图表」三层递进拆解核心 API 与考试必背参数。</p></div></div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>一、11.1 基础图表（柱/条/折/面/散/饼）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">11.1.1 绘制柱形图.py</code> ~ <code class="inline-code">11.1.6 绘制饼图和圆环图.py</code>（共 6 个脚本）</li>
+<li><strong>核心参数速查表</strong>：</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>脚本编号</th><th>图表函数</th><th>必背核心参数</th><th>典型易错点</th></tr></thead><tbody><tr><td><code class="inline-code">11.1.1</code> 柱形图</td><td><code class="inline-code">plt.bar(x, y, ...)</code></td><td><code class="inline-code">width=0.5</code>, <code class="inline-code">color='r'</code></td><td>中文 X 轴必须先配 <code class="inline-code">rcParams</code></td></tr><tr><td><code class="inline-code">11.1.2</code> 条形图</td><td><code class="inline-code">plt.barh(x, y, ...)</code></td><td><code class="inline-code">height=0.5</code>, <code class="inline-code">color='r'</code></td><td>水平条形控制粗细用 <strong><code class="inline-code">height</code></strong> 而非 <code class="inline-code">width</code></td></tr><tr><td><code class="inline-code">11.1.3</code> 折线图</td><td><code class="inline-code">plt.plot(x, y, ...)</code></td><td><code class="inline-code">linestyle='dashdot'</code>, <code class="inline-code">linewidth=2</code>, <code class="inline-code">marker='*'</code>, <code class="inline-code">markersize=10</code></td><td>线型与数据点标记可独立配置</td></tr><tr><td><code class="inline-code">11.1.4</code> 面积图</td><td><code class="inline-code">plt.stackplot(x, y, ...)</code></td><td><code class="inline-code">color='r'</code></td><td>堆叠面积图展示趋势兼总量</td></tr><tr><td><code class="inline-code">11.1.5</code> 散点图</td><td><code class="inline-code">plt.scatter(x, y, ...)</code></td><td><code class="inline-code">s=100</code>, <code class="inline-code">marker='o'</code>, <code class="inline-code">edgecolor='k'</code></td><td>叠加 <code class="inline-code">LinearRegression().fit(x.values.reshape(-1,1), y)</code> 拟合直线</td></tr><tr><td><code class="inline-code">11.1.6</code> 饼图/圆环图</td><td><code class="inline-code">plt.pie(y, ...)</code></td><td><code class="inline-code">labels</code>, <code class="inline-code">labeldistance</code>, <code class="inline-code">autopct='%.2f%%'</code>, <code class="inline-code">pctdistance</code>, <code class="inline-code">explode</code>, <code class="inline-code">startangle=90</code>, <code class="inline-code">counterclock=False</code></td><td>加 <code class="inline-code">wedgeprops={'width': 0.3, 'linewidth': 2, 'edgecolor': 'white'}</code> 即成<strong>圆环图</strong></td></tr></tbody></table></div>
+<pre class="ascii-diagram">  # 11.1.1~11.1.4 柱形图 / 条形图 / 折线图 / 面积图核心写法
+import matplotlib.pyplot as plt
+
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+cities = [&#x27;上海&#x27;, &#x27;成都&#x27;, &#x27;重庆&#x27;, &#x27;深圳&#x27;, &#x27;北京&#x27;, &#x27;长沙&#x27;, &#x27;南京&#x27;, &#x27;青岛&#x27;]
+vals = [60, 45, 49, 36, 42, 67, 40, 50]
+plt.bar(cities, vals, width=0.5, color=&#x27;r&#x27;)            # 11.1.1 柱形图
+plt.barh(cities, vals, height=0.5, color=&#x27;r&#x27;)          # 11.1.2 条形图（注意 height）
+
+months = [f&#x27;{i}月&#x27; for i in range(1, 13)]
+sales = [50, 45, 65, 76, 75, 85, 55, 78, 86, 89, 94, 90]
+plt.plot(months, sales, color=&#x27;r&#x27;, linestyle=&#x27;dashdot&#x27;,
+         linewidth=2, marker=&#x27;*&#x27;, markersize=10)       # 11.1.3 折线图 + 星形标记
+plt.stackplot(months, sales, color=&#x27;r&#x27;)                # 11.1.4 面积图
+
+  # 11.1.5 散点图叠加线性回归趋势线
+import pandas as pd
+from sklearn import linear_model
+
+car = pd.read_excel(&#x27;汽车速度和刹车距离表.xlsx&#x27;)
+x, y = car[&#x27;汽车速度(km/h)&#x27;], car[&#x27;刹车距离(m)&#x27;]
+plt.scatter(x, y, s=100, color=&#x27;r&#x27;, marker=&#x27;o&#x27;, edgecolor=&#x27;k&#x27;)
+model = linear_model.LinearRegression().fit(x.values.reshape(-1, 1), y)
+plt.plot(x, model.predict(x.values.reshape(-1, 1)), color=&#x27;k&#x27;, linewidth=3, linestyle=&#x27;solid&#x27;)
+plt.show()
+
+  # 11.1.6 饼图（分裂突出 + 顺时针）与圆环图（wedgeprops.width）
+c7 = [&#x27;上海&#x27;, &#x27;成都&#x27;, &#x27;重庆&#x27;, &#x27;深圳&#x27;, &#x27;北京&#x27;, &#x27;青岛&#x27;, &#x27;南京&#x27;]
+v7 = [10, 45, 25, 36, 45, 56, 78]
+plt.pie(v7, labels=c7, labeldistance=1.1, autopct=&#x27;%.2f%%&#x27;, pctdistance=1.5,
+        explode=[0, 0, 0, 0, 0, 0.3, 0], startangle=90, counterclock=False)
+plt.show()
+
+plt.pie(v7, labels=c7, labeldistance=1.1, autopct=&#x27;%.2f%%&#x27;, pctdistance=1.5,
+        wedgeprops={&#x27;width&#x27;: 0.3, &#x27;linewidth&#x27;: 2, &#x27;edgecolor&#x27;: &#x27;white&#x27;})
+plt.show()</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>二、11.2 多子图、图表元素、网格与刻度</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">11.2.1 在一张画布中绘制多个图表.py</code> ~ <code class="inline-code">11.2.4 调整坐标轴的刻度范围.py</code>（共 4 个脚本）</li>
+<li><strong>核心 API 与参数要点</strong>：</li>
+<ul>
+<li><strong>多子图（11.2.1）</strong>：<code class="inline-code">plt.subplot(nrows, ncols, index)</code> 将画布划分为 <span class="math-inline">2 × 2</span> 网格，依次在位置 <code class="inline-code">1, 2, 3, 4</code> 绘制饼图、柱形图、面积图、折线图。</li>
+<li><strong>图表元素（11.2.2）</strong>：</li>
+<ul>
+<li><code class="inline-code">plt.title(label, fontdict={'family': 'KaiTi', 'color': 'k', 'size': 30}, loc='center')</code></li>
+<li><code class="inline-code">plt.xlabel</code> / <code class="inline-code">plt.ylabel</code> 配合 <code class="inline-code">labelpad=20</code> 调节轴标题与刻度间距；</li>
+<li><code class="inline-code">plt.legend(loc='upper left', fontsize=15)</code> 显示绘图函数中传入的 <code class="inline-code">label</code>；</li>
+<li><code class="inline-code">for a, b in zip(x, y): plt.text(x=a, y=b, s=b, ha='center', va='bottom', ...)</code> 逐点添加数据标签。</li>
+</ul>
+<li><strong>网格线（11.2.3）</strong>：<code class="inline-code">plt.grid(b=True, axis='y', color='r', linestyle='dotted', linewidth=1)</code>（<code class="inline-code">axis='y'</code> 仅显示水平参考网格；新版 Matplotlib 中参数名 <code class="inline-code">b</code> 已演进为 <code class="inline-code">visible</code>，阅读老教材代码时注意识别）。</li>
+<li><strong>刻度范围与隐藏坐标轴（11.2.4）</strong>：<code class="inline-code">plt.ylim(40, 100)</code> / <code class="inline-code">plt.xlim(...)</code> 裁剪展示区间放大波动；<code class="inline-code">plt.axis('off')</code> 隐藏全部边框与刻度。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 11.2.1 一张画布 2x2 多子图
+plt.subplot(2, 2, 1); plt.pie(sales, labels=months, labeldistance=1.1, startangle=90, counterclock=False)
+plt.subplot(2, 2, 2); plt.bar(months, sales, width=0.5, color=&#x27;r&#x27;)
+plt.subplot(2, 2, 3); plt.stackplot(months, sales, color=&#x27;r&#x27;)
+plt.subplot(2, 2, 4); plt.plot(months, sales, color=&#x27;r&#x27;, linestyle=&#x27;solid&#x27;, linewidth=2, marker=&#x27;o&#x27;, markersize=10)
+plt.show()
+
+  # 11.2.2~11.2.4 完整图表元素 + 网格线 + 坐标轴范围
+plt.bar(months, sales, width=0.6, color=&#x27;r&#x27;, label=&#x27;销售额(万元)&#x27;)
+plt.title(label=&#x27;销售额对比图&#x27;, fontdict={&#x27;family&#x27;: &#x27;KaiTi&#x27;, &#x27;color&#x27;: &#x27;k&#x27;, &#x27;size&#x27;: 30}, loc=&#x27;center&#x27;)
+plt.xlabel(&#x27;月份&#x27;, fontdict={&#x27;family&#x27;: &#x27;SimSun&#x27;, &#x27;color&#x27;: &#x27;k&#x27;, &#x27;size&#x27;: 20}, labelpad=20)
+plt.ylabel(&#x27;销售额&#x27;, fontdict={&#x27;family&#x27;: &#x27;SimSun&#x27;, &#x27;color&#x27;: &#x27;k&#x27;, &#x27;size&#x27;: 20}, labelpad=20)
+plt.legend(loc=&#x27;upper left&#x27;, fontsize=15)
+for a, b in zip(months, sales):
+    plt.text(x=a, y=b, s=b, ha=&#x27;center&#x27;, va=&#x27;bottom&#x27;, fontdict={&#x27;family&#x27;: &#x27;KaiTi&#x27;, &#x27;color&#x27;: &#x27;k&#x27;, &#x27;size&#x27;: 20})
+plt.grid(b=True, axis=&#x27;y&#x27;, color=&#x27;r&#x27;, linestyle=&#x27;dotted&#x27;, linewidth=1)
+plt.ylim(40, 100)                                      # 调整 Y 轴刻度范围（plt.axis(&#x27;off&#x27;) 可隐藏坐标轴）
+plt.show()</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>三、11.3 高级图表（气泡/组合/直方/雷达/树状/箱形/玫瑰）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">11.3.1 绘制气泡图.py</code> ~ <code class="inline-code">11.3.7 绘制玫瑰图.py</code>（共 7 个脚本）</li>
+<li><strong>核心亮点与选型要点</strong>：</li>
+<ul>
+<li><strong>气泡图（11.3.1）</strong>：在 <code class="inline-code">plt.scatter(x, y, s=z * 300)</code> 中用第 3 维变量（毛利率）映射气泡面积，并用 <code class="inline-code">plt.text(..., ha='center', va='center', color='w')</code> 将产品名居中标在气泡内。</li>
+<li><strong>双轴组合图（11.3.2，高频压轴）</strong>：销售额（万元）与同比增长率（小数）量纲悬殊，先画柱形图 + 左上角图例，再调用 <strong><code class="inline-code">plt.twinx()</code></strong> 开启共享 X 轴的右侧独立 Y 轴，再画折线图 + 右上角图例。</li>
+<li><strong>直方图（11.3.3）</strong>：<code class="inline-code">plt.hist(x, bins=9)</code> 展示连续变量（客户年龄）频数分布，配合 <code class="inline-code">xlim</code>/<code class="inline-code">ylim</code>/<code class="inline-code">grid</code>。</li>
+<li><strong>雷达图（11.3.4）</strong>：<code class="inline-code">projection='polar'</code> 开启极坐标；<code class="inline-code">np.linspace(..., endpoint=False)</code> 生成等分角度并用 <code class="inline-code">np.concatenate((arr, [arr[0]]))</code> <strong>首尾闭合</strong>；<code class="inline-code">ax.plot</code> + <code class="inline-code">ax.fill(..., alpha=0.75)</code> 绘制多品牌多维能力对比。</li>
+<li><strong>树状图（11.3.5）</strong>：使用第三方库 <code class="inline-code">squarify.plot(sizes=y, label=x, color=colors, value=percent, edgecolor='white', linewidth=2)</code> 并配合 <code class="inline-code">plt.axis('off')</code>。</li>
+<li><strong>箱形图（11.3.6）</strong>：<code class="inline-code">plt.boxplot(x, vert=True, widths=0.5, labels=labels, showmeans=True)</code> 对比多地区分布中位数、四分位距、异常值与均值点。</li>
+<li><strong>南丁格尔玫瑰图（11.3.7）</strong>：极坐标系下调用 <code class="inline-code">ax.bar(theta, radius, width=width, bottom=0.0)</code>，并通过 <code class="inline-code">ax.set_theta_zero_location('N')</code>（正北为 0°）与 <code class="inline-code">ax.set_theta_direction(-1)</code>（顺时针）构建 16 方位风速玫瑰图。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 11.3.1 气泡图（三维：销量 x、销售额 y、毛利率 z 映射 s）
+prod = pd.read_excel(&#x27;产品销售统计.xlsx&#x27;)
+plt.scatter(prod[&#x27;销售量(件)&#x27;], prod[&#x27;销售额(元)&#x27;], s=prod[&#x27;毛利率(%)&#x27;] * 300, color=&#x27;r&#x27;, marker=&#x27;o&#x27;)
+for a, b, c in zip(prod[&#x27;销售量(件)&#x27;], prod[&#x27;销售额(元)&#x27;], prod[&#x27;产品名称&#x27;]):
+    plt.text(x=a, y=b, s=c, ha=&#x27;center&#x27;, va=&#x27;center&#x27;, fontsize=15, color=&#x27;w&#x27;)
+plt.xlim(50, 600); plt.ylim(2900, 11000); plt.show()
+
+  # 11.3.2 双 Y 轴组合图（柱形图 + twinx 折线图）
+perf = pd.read_excel(&#x27;销售业绩表.xlsx&#x27;)
+plt.bar(perf[&#x27;月份&#x27;], perf[&#x27;销售额(万元)&#x27;], color=&#x27;c&#x27;, label=&#x27;销售额(万元)&#x27;)
+plt.legend(loc=&#x27;upper left&#x27;, fontsize=15)
+plt.twinx()
+plt.plot(perf[&#x27;月份&#x27;], perf[&#x27;同比增长率&#x27;], color=&#x27;r&#x27;, linewidth=3, label=&#x27;同比增长率&#x27;)
+plt.legend(loc=&#x27;upper right&#x27;, fontsize=15)
+plt.show()
+
+  # 11.3.3 直方图 &amp; 11.3.6 箱形图 &amp; 11.3.5 树状图
+age_df = pd.read_excel(&#x27;客户年龄统计表.xlsx&#x27;)
+plt.hist(age_df[&#x27;年龄&#x27;], bins=9); plt.xlim(15, 60); plt.ylim(0, 40); plt.show()
+
+reg_df = pd.read_excel(&#x27;1月销售统计表.xlsx&#x27;)
+cols = [&#x27;成都&#x27;, &#x27;上海&#x27;, &#x27;北京&#x27;, &#x27;重庆&#x27;, &#x27;南京&#x27;]
+plt.boxplot([reg_df[c] for c in cols], vert=True, widths=0.5, labels=cols, showmeans=True)
+plt.title(&#x27;各地区1月销售额箱形图&#x27;, fontsize=20); plt.ylabel(&#x27;销售额(万元)&#x27;); plt.show()
+
+import squarify as sf
+sf.plot(sizes=[260, 45, 69, 800, 290, 360, 450, 120, 50],
+        label=[&#x27;上海&#x27;, &#x27;北京&#x27;, &#x27;重庆&#x27;, &#x27;成都&#x27;, &#x27;南京&#x27;, &#x27;青岛&#x27;, &#x27;长沙&#x27;, &#x27;武汉&#x27;, &#x27;深圳&#x27;],
+        value=[&#x27;11%&#x27;, &#x27;2%&#x27;, &#x27;3%&#x27;, &#x27;33%&#x27;, &#x27;12%&#x27;, &#x27;15%&#x27;, &#x27;18%&#x27;, &#x27;5%&#x27;, &#x27;2%&#x27;],
+        edgecolor=&#x27;white&#x27;, linewidth=2)
+plt.axis(&#x27;off&#x27;); plt.show()
+
+  # 11.3.4 极坐标雷达图（首尾闭合） &amp; 11.3.7 极坐标玫瑰图
+import numpy as np
+
+car_df = pd.read_excel(&#x27;汽车性能指标分值统计表.xlsx&#x27;).set_index(&#x27;性能评价指标&#x27;).T
+columns = [&#x27;动力性&#x27;, &#x27;燃油经济性&#x27;, &#x27;制动性&#x27;, &#x27;操控稳定性&#x27;, &#x27;行驶平顺性&#x27;, &#x27;通过性&#x27;,
+           &#x27;安全性&#x27;, &#x27;环保性&#x27;, &#x27;方便性&#x27;, &#x27;舒适性&#x27;, &#x27;经济性&#x27;, &#x27;容量性&#x27;]
+angles = np.linspace(0.1 * np.pi, 2.1 * np.pi, len(columns), endpoint=False)
+angles = np.concatenate((angles, [angles[0]]))
+fig = plt.figure(figsize=(6, 6))
+ax = fig.add_subplot(1, 1, 1, projection=&#x27;polar&#x27;)
+for i, brand in enumerate([&#x27;A品牌&#x27;, &#x27;B品牌&#x27;, &#x27;C品牌&#x27;]):
+    stats = np.concatenate((car_df.loc[brand], [car_df.loc[brand].iloc[0]]))
+    ax.plot(angles, stats, &#x27;-&#x27;, linewidth=2, c=[&#x27;r&#x27;, &#x27;g&#x27;, &#x27;y&#x27;][i], label=brand)
+    ax.fill(angles, stats, color=[&#x27;r&#x27;, &#x27;g&#x27;, &#x27;y&#x27;][i], alpha=0.75)
+ax.set_yticklabels([2, 4, 6, 8, 10])
+ax.set_thetagrids(angles * 180 / np.pi, columns, fontsize=12)
+ax.legend(loc=4, bbox_to_anchor=(1.15, -0.07)); plt.show()
+
+  # 11.3.7 16 方位风速频数玫瑰图
+N = 16
+theta = np.linspace(0, 2 * np.pi, N, endpoint=False)
+wind = pd.DataFrame(np.random.randint(30, 300, (4, 16)),
+                    index=[&#x27;0~0.5&#x27;, &#x27;0.6~2.0&#x27;, &#x27;2.1~4.0&#x27;, &#x27;4.1~6.0&#x27;],
+                    columns=[&#x27;N&#x27;, &#x27;NNE&#x27;, &#x27;NE&#x27;, &#x27;ENE&#x27;, &#x27;E&#x27;, &#x27;ESE&#x27;, &#x27;SE&#x27;, &#x27;SSE&#x27;,
+                             &#x27;S&#x27;, &#x27;SSW&#x27;, &#x27;SW&#x27;, &#x27;WSW&#x27;, &#x27;W&#x27;, &#x27;WNW&#x27;, &#x27;NW&#x27;, &#x27;NNW&#x27;])
+ax = plt.subplot(1, 1, 1, projection=&#x27;polar&#x27;)
+for idx in wind.index:
+    ax.bar(theta, wind.loc[idx], width=np.pi / N, bottom=0.0, label=idx, tick_label=list(wind.columns))
+ax.set_theta_zero_location(&#x27;N&#x27;)                        # 0 度指向正北
+ax.set_theta_direction(-1)                             # 顺时针排布
+plt.title(&#x27;各方向风速频数玫瑰图&#x27;, fontsize=20); plt.legend(loc=4, bbox_to_anchor=(1.3, 0.2)); plt.show()</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1041,7 +1217,7 @@ plt.savefig(&#x27;ecom_sales.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
 plt.show()</pre></div>
 </article>
 </section>
-<section class="section" id="section-tab5">
+<section class="section" id="section-tab6">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1178,7 +1354,16 @@ plt.show()</pre>
 <section class="section" id="section-raw-materials">
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 第7章 Matplotlib 数据可视化编程（原始课件）</div>
+    <div class="pdf-name">📝 第7章 Matplotlib 数据可视化编程（原始 PPTX）</div>
+    <div class="dl-only-note">原件文件（Python-Chapter 07 - Matplot数据可视化编程.pptx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/Python-Chapter%2007%20-%20Matplot%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E7%BC%96%E7%A8%8B.pptx" download="Python-Chapter 07 - Matplot数据可视化编程.pptx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第7章 文本版（Markdown）</div>
     <div class="dl-only-note">原件文件（07-Matplotlib数据可视化编程.md）</div>
   </div>
   <div class="pdf-actions">
@@ -1187,11 +1372,155 @@ plt.show()</pre>
 </div>
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 练习05 股票交易数据分析可视化综合练习</div>
-    <div class="dl-only-note">原件文件（练习05-股票交易数据分析可视化-Matplotlib综合练习.md）</div>
+    <div class="pdf-name">📝 第11章源码：11.1.1 绘制柱形图.py</div>
+    <div class="dl-only-note">原件文件（11.1.1 绘制柱形图.py）</div>
   </div>
   <div class="pdf-actions">
-    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A005-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%8F%AF%E8%A7%86%E5%8C%96-Matplotlib%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习05-股票交易数据分析可视化-Matplotlib综合练习.md">↓ 下载 / 打开原件</a>
+    <a class="pdf-btn primary" href="../code/ch11/11.1.1%20%E7%BB%98%E5%88%B6%E6%9F%B1%E5%BD%A2%E5%9B%BE.py" download="11.1.1 绘制柱形图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.1.2 绘制条形图.py</div>
+    <div class="dl-only-note">原件文件（11.1.2 绘制条形图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.1.2%20%E7%BB%98%E5%88%B6%E6%9D%A1%E5%BD%A2%E5%9B%BE.py" download="11.1.2 绘制条形图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.1.3 绘制折线图.py</div>
+    <div class="dl-only-note">原件文件（11.1.3 绘制折线图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.1.3%20%E7%BB%98%E5%88%B6%E6%8A%98%E7%BA%BF%E5%9B%BE.py" download="11.1.3 绘制折线图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.1.4 绘制面积图.py</div>
+    <div class="dl-only-note">原件文件（11.1.4 绘制面积图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.1.4%20%E7%BB%98%E5%88%B6%E9%9D%A2%E7%A7%AF%E5%9B%BE.py" download="11.1.4 绘制面积图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.1.5 绘制散点图.py</div>
+    <div class="dl-only-note">原件文件（11.1.5 绘制散点图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.1.5%20%E7%BB%98%E5%88%B6%E6%95%A3%E7%82%B9%E5%9B%BE.py" download="11.1.5 绘制散点图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.1.6 绘制饼图和圆环图.py</div>
+    <div class="dl-only-note">原件文件（11.1.6 绘制饼图和圆环图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.1.6%20%E7%BB%98%E5%88%B6%E9%A5%BC%E5%9B%BE%E5%92%8C%E5%9C%86%E7%8E%AF%E5%9B%BE.py" download="11.1.6 绘制饼图和圆环图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.2.1 在一张画布中绘制多个图表.py</div>
+    <div class="dl-only-note">原件文件（11.2.1 在一张画布中绘制多个图表.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.2.1%20%E5%9C%A8%E4%B8%80%E5%BC%A0%E7%94%BB%E5%B8%83%E4%B8%AD%E7%BB%98%E5%88%B6%E5%A4%9A%E4%B8%AA%E5%9B%BE%E8%A1%A8.py" download="11.2.1 在一张画布中绘制多个图表.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.2.2 添加图表元素.py</div>
+    <div class="dl-only-note">原件文件（11.2.2 添加图表元素.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.2.2%20%E6%B7%BB%E5%8A%A0%E5%9B%BE%E8%A1%A8%E5%85%83%E7%B4%A0.py" download="11.2.2 添加图表元素.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.2.3 添加并设置网格线.py</div>
+    <div class="dl-only-note">原件文件（11.2.3 添加并设置网格线.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.2.3%20%E6%B7%BB%E5%8A%A0%E5%B9%B6%E8%AE%BE%E7%BD%AE%E7%BD%91%E6%A0%BC%E7%BA%BF.py" download="11.2.3 添加并设置网格线.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.2.4 调整坐标轴的刻度范围.py</div>
+    <div class="dl-only-note">原件文件（11.2.4 调整坐标轴的刻度范围.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.2.4%20%E8%B0%83%E6%95%B4%E5%9D%90%E6%A0%87%E8%BD%B4%E7%9A%84%E5%88%BB%E5%BA%A6%E8%8C%83%E5%9B%B4.py" download="11.2.4 调整坐标轴的刻度范围.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.1 绘制气泡图.py</div>
+    <div class="dl-only-note">原件文件（11.3.1 绘制气泡图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.1%20%E7%BB%98%E5%88%B6%E6%B0%94%E6%B3%A1%E5%9B%BE.py" download="11.3.1 绘制气泡图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.2 绘制组合图.py</div>
+    <div class="dl-only-note">原件文件（11.3.2 绘制组合图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.2%20%E7%BB%98%E5%88%B6%E7%BB%84%E5%90%88%E5%9B%BE.py" download="11.3.2 绘制组合图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.3 绘制直方图.py</div>
+    <div class="dl-only-note">原件文件（11.3.3 绘制直方图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.3%20%E7%BB%98%E5%88%B6%E7%9B%B4%E6%96%B9%E5%9B%BE.py" download="11.3.3 绘制直方图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.4 绘制雷达图.py</div>
+    <div class="dl-only-note">原件文件（11.3.4 绘制雷达图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.4%20%E7%BB%98%E5%88%B6%E9%9B%B7%E8%BE%BE%E5%9B%BE.py" download="11.3.4 绘制雷达图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.5 绘制树状图.py</div>
+    <div class="dl-only-note">原件文件（11.3.5 绘制树状图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.5%20%E7%BB%98%E5%88%B6%E6%A0%91%E7%8A%B6%E5%9B%BE.py" download="11.3.5 绘制树状图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.6 绘制箱形图.py</div>
+    <div class="dl-only-note">原件文件（11.3.6 绘制箱形图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.6%20%E7%BB%98%E5%88%B6%E7%AE%B1%E5%BD%A2%E5%9B%BE.py" download="11.3.6 绘制箱形图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第11章源码：11.3.7 绘制玫瑰图.py</div>
+    <div class="dl-only-note">原件文件（11.3.7 绘制玫瑰图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch11/11.3.7%20%E7%BB%98%E5%88%B6%E7%8E%AB%E7%91%B0%E5%9B%BE.py" download="11.3.7 绘制玫瑰图.py">↓ 下载 / 打开原件</a>
   </div>
 </div>
 </section>

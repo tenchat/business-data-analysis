@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>作业 03 · 各地区 GDP 分析与线性方程组求解（NumPy 综合练习）</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #003366 !important;
+  fill: #003366 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="hw3">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">HW 03 · NumPy 实战</span>
+        <span class="hero-star-pill s4">★★★★☆ 关联 Unit 04</span>
+      </div>
+      <h1>作业 03 · 各地区 GDP 分析与线性方程组求解（NumPy 综合练习）</h1>
+      <div class="hero-tags"><span class="hero-tag">🧮 关联 Unit 04 NumPy</span>
+        <span class="hero-tag">📊 2015-2021 GDP 矩阵</span>
+        <span class="hero-tag">📐 线性方程组秩判定</span>
+        <span class="hero-tag">⚡ 矢量化增长率</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 作业总览与知识点关联</button>
+<button class="nav-tab" type="button" data-target="tab2">📊 任务一：各地区 GDP 数据分析处理</button>
+<button class="nav-tab" type="button" data-target="tab3">📐 任务二：任意线性方程组求解</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 作业考点自测</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>作业 03 整体架构与任务链路</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph ROW1[&quot;任务一：2015–2021 各地区 GDP 数据分析（NumPy 矩阵实战）&quot;]
+    direction LR
+    T1A[&quot;读取 Excel&lt;br/&gt;标签/数值分离&quot;]:::s5 --&gt; T1B[&quot;分年度 argsort(-col)&lt;br/&gt;联动排名 + 4项汇总&quot;]:::s5 --&gt; T1C[&quot;矢量化切片&lt;br/&gt;2016–2021 增长率&quot;]:::s5 --&gt; T1D[&quot;数组转置 .T&lt;br/&gt;存 Excel + 绘直方图&quot;]:::s4
+  end
+
+  subgraph ROW2[&quot;任务二：任意线性方程组 Ax = b 求解（numpy.linalg 应用）&quot;]
+    direction LR
+    T2A[&quot;输入 A 与 b&lt;br/&gt;构造增广矩阵 B=[A|b]&quot;]:::s4 --&gt; T2B[&quot;matrix_rank&lt;br/&gt;计算 r(A) 与 r(B)&quot;]:::s5 --&gt; T2C{&quot;秩判定分类&quot;}:::root --&gt; T2D[&quot;r(A)&lt;r(B) 无解&lt;br/&gt;r(A)=r(B)=n solve&lt;br/&gt;r(A)=r(B)&lt;n lstsq&quot;]:::s4
+  end
+
+  ROW1 ~~~ ROW2
+
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本作业直接对应期末闭卷笔试<strong>商业案例设计大题（60 分，其中编程逻辑/伪代码占 30 分）</strong>中的核心 NumPy 命题范式——涵盖<strong>分层数据结构设计</strong>、<strong><code class="inline-code">argsort</code> 联动排名</strong>、<strong>矢量化增长率切片</strong>、<strong>矩阵转置</strong>以及<strong><code class="inline-code">numpy.linalg</code> 线性方程组秩判定</strong>，务必熟记核心公式与伪代码模板。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>与 Unit 04 核心知识点显式关联表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>作业 03 实战环节</th><th>对应 Unit 04 核心知识点</th><th>核心 API / 表达式</th><th>闭卷笔试高频考查方式</th></tr></thead><tbody><tr><td><strong>Excel 数据拆分为多数组</strong></td><td><strong><code class="inline-code">ndarray</code> 同质性</strong>与<strong>标签/数值分离</strong></td><td><code class="inline-code">regions (31,)</code>、<code class="inline-code">years (7,)</code>、<code class="inline-code">gdp (31, 7)</code></td><td>大题“各阶段数据结构”必写采分点；简答考 <code class="inline-code">ndarray</code> vs <code class="inline-code">list</code></td></tr><tr><td><strong>分年度各地区 GDP 排名</strong></td><td><strong><code class="inline-code">argsort()</code> 间接排序</strong>与<strong>花式索引联动</strong></td><td><code class="inline-code">idx = np.argsort(-col)</code>、<code class="inline-code">regions[idx]</code></td><td>名词解释/简答考 <code class="inline-code">sort</code> vs <code class="inline-code">argsort</code>；大题写 Top-N 联动输出</td></tr><tr><td><strong>全国汇总、极值与均值</strong></td><td><strong>统计聚合函数</strong>与 <strong><code class="inline-code">axis</code> 轴向</strong></td><td><code class="inline-code">np.sum</code>、<code class="inline-code">np.mean</code>、<code class="inline-code">np.argmin</code>、<code class="inline-code">np.argmax</code></td><td>简答考 <code class="inline-code">axis=0</code> vs <code class="inline-code">axis=1</code>；大题写年度汇总统计</td></tr><tr><td><strong>2016–2021 年度增长率</strong></td><td><strong>矢量化运算</strong>、<strong>二维切片</strong>与 <strong>ufunc</strong></td><td><code class="inline-code">np.round((arr[:,1:]-arr[:,:-1])/arr[:,:-1], 3)</code></td><td>名词解释考矢量化/ufunc；大题默写无循环增长率公式</td></tr><tr><td><strong>行列互换（年份×地区）</strong></td><td><strong>数组转置（Transpose）</strong>与<strong>视图机制</strong></td><td><code class="inline-code">gdp_T = gdp_matrix.T</code>（或 <code class="inline-code">.transpose()</code>）</td><td>简答考视图 vs 副本；大题写维度转换与绘图数据准备</td></tr><tr><td><strong>任意线性方程组求解</strong></td><td><strong>线性代数秩判定</strong>与<strong>矩阵方程求解</strong></td><td><code class="inline-code">np.hstack</code>、<code class="inline-code">matrix_rank</code>、<code class="inline-code">solve</code>、<code class="inline-code">lstsq</code></td><td>简答/大题考 <span class="math-inline">r(A)</span> 与 <span class="math-inline">r(B)</span> 三种解的分类判定与求解</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>一、数据结构与工程目录设计</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 同质性约束下的分层数据结构</h4>
+<p>原始数据源为 <code class="inline-code">2015-2021全国各地区GDP汇总.xls</code>，包含字段：<code class="inline-code">序号ID</code>、<code class="inline-code">地区名称</code>、<code class="inline-code">2015GDP</code> ~ <code class="inline-code">2021GDP</code>（共 31 个省级行政区、7 个年度）。由于 NumPy 的 <strong><code class="inline-code">ndarray</code> 要求所有元素具有相同数据类型（同质性）</strong>，若将文本“地区名称”与数值“GDP”强行放入同一个数组，所有数值都会被强制向上转型为字符串（<code class="inline-code">&lt;U...</code>），无法进行任何数学运算。因此必须实行<strong>标签与数值分离存储</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th>数组变量名</th><th>维度与形状 (<code class="inline-code">shape</code>)</th><th>数据类型 (<code class="inline-code">dtype</code>)</th><th>业务含义与作用</th></tr></thead><tbody><tr><td><strong><code class="inline-code">regions</code></strong></td><td>一维 <code class="inline-code">(31,)</code></td><td><code class="inline-code">&lt;U...</code>（字符串）</td><td>存储 31 个地区名称（行标签），用于排名联动与图表横轴</td></tr><tr><td><strong><code class="inline-code">years</code></strong></td><td>一维 <code class="inline-code">(7,)</code></td><td><code class="inline-code">int64</code></td><td>存储 <code class="inline-code">[2015, 2016, 2017, 2018, 2019, 2020, 2021]</code>（列标签）</td></tr><tr><td><strong><code class="inline-code">gdp_matrix</code></strong></td><td>二维 <code class="inline-code">(31, 7)</code></td><td><code class="inline-code">float64</code></td><td>核心数值矩阵：第 <span class="math-inline">i</span> 行对应第 <span class="math-inline">i</span> 个地区，第 <span class="math-inline">j</span> 列对应第 <span class="math-inline">j</span> 年 GDP</td></tr><tr><td><strong><code class="inline-code">growth_rate</code></strong></td><td>二维 <code class="inline-code">(31, 6)</code></td><td><code class="inline-code">float64</code></td><td>中间衍生矩阵：2016–2021 年各地区年度 GDP 增长率（保留 3 位小数）</td></tr><tr><td><strong><code class="inline-code">gdp_T</code></strong></td><td>二维 <code class="inline-code">(7, 31)</code></td><td><code class="inline-code">float64</code></td><td>转置后矩阵：行坐标为年份、列坐标为地区名，用于导出与直方图绘制</td></tr></tbody></table></div>
+<h4>2. 规范工程文件夹结构</h4>
+<p>作业要求整个系统保存在同一根目录（如 <code class="inline-code">D:\liyong</code>）下，按功能划分为三个子目录，并通过 <code class="inline-code">os.path.join</code> 实现跨平台路径拼接：</p>
+<pre class="ascii-diagram">D:\liyong\
+├── program\    # 存放 Python 源代码文件（如 gdp_analysis.py、linear_solver.py）
+├── data\       # 存放原始 Excel 数据源与程序生成的全部 Excel 结果文件
+│   ├── 2015-2021全国各地区GDP汇总.xls
+│   ├── 2016-2021各地区GDP增长率.xlsx
+│   └── 各地区GDP数据转置结果表.xlsx
+└── others\     # 存放项目说明文档、需求文档、导出统计图表等辅助资料</pre>
+<div class="callout warn"><p><strong>易错避坑</strong>：NumPy 本身不直接读写 <code class="inline-code">.xls</code>/<code class="inline-code">.xlsx</code> 文件。工程实现中通常借助 <code class="inline-code">pandas.read_excel()</code>（读取 <code class="inline-code">.xls</code> 需安装 <code class="inline-code">xlrd</code>）或 <code class="inline-code">xlrd</code> 读入表格后，再通过 <code class="inline-code">.to_numpy()</code> / <code class="inline-code">np.array(..., dtype=float)</code> 转为 <code class="inline-code">ndarray</code> 交给 NumPy 核心计算，最后再写回 Excel。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>二、分年度联动排名与 4 项全国汇总指标</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 核心逻辑拆解</h4>
+<ol>
+<li><strong>年份定位</strong>：用户输入目标年份 <code class="inline-code">target_year</code>（如 <code class="inline-code">2021</code>），利用 <code class="inline-code">col_idx = np.where(years == target_year)[0][0]</code> 找到该年份在 <code class="inline-code">gdp_matrix</code> 中的列下标，切片提取一维向量 <code class="inline-code">col = gdp_matrix[:, col_idx]</code>。</li>
+<li><strong>降序联动排名（<code class="inline-code">argsort(-col)</code>）</strong>：</li>
+<ul>
+<li><code class="inline-code">np.argsort(col)</code> 默认返回<strong>升序</strong>下标；</li>
+<li>对数值取负号 <strong><code class="inline-code">desc_idx = np.argsort(-col)</code></strong>（或 <code class="inline-code">np.argsort(col)[::-1]</code>）即可得到<strong>降序</strong>下标序列；</li>
+<li>利用<strong>花式索引</strong>同步重排地区名与 GDP 值：<code class="inline-code">sorted_regions = regions[desc_idx]</code>、<code class="inline-code">sorted_gdp = col[desc_idx]</code>，按“<strong>名次 - 地区 - GDP</strong>”格式逐行打印。</li>
+</ul>
+<li><strong>列表末行下方分行输出 4 项全国汇总指标</strong>：</li>
+<ul>
+<li><strong>全国当年 GDP 汇总值</strong>：<code class="inline-code">np.sum(col)</code></li>
+<li><strong>GDP 最低地区名称和 GDP 值</strong>：<code class="inline-code">min_i = np.argmin(col)</code> → <code class="inline-code">regions[min_i]</code>, <code class="inline-code">col[min_i]</code></li>
+<li><strong>GDP 最高地区名称和 GDP 值</strong>：<code class="inline-code">max_i = np.argmax(col)</code> → <code class="inline-code">regions[max_i]</code>, <code class="inline-code">col[max_i]</code></li>
+<li><strong>全国各地 GDP 平均值</strong>：<code class="inline-code">np.mean(col)</code></li>
+</ul>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>三、2016–2021 矢量化增长率与 Excel 导出</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 矢量化切片公式（严禁手写双重循环）</h4>
+<p>各地区年度 GDP 增长率的计算公式为：</p>
+<div class="formula-box">增长率<sub>i, t</sub> = \frac{GDP<sub>i, t</sub> - GDP<sub>i, t-1</sub>}{GDP<sub>i, t-1</sub>} \quad (t = 2016, 2017, …, 2021)</div>
+<p>利用 NumPy <strong>二维切片 + 逐元素矢量化运算</strong>，一行代码即可同时算出全部 31 个地区 6 个年度的增长率：</p>
+<ul>
+<li><strong>当年切片</strong>（2016–2021，第 1 列至末列）：<code class="inline-code">gdp_matrix[:, 1:]</code>，形状 <code class="inline-code">(31, 6)</code></li>
+<li><strong>上年切片</strong>（2015–2020，第 0 列至倒数第 2 列）：<code class="inline-code">gdp_matrix[:, :-1]</code>，形状 <code class="inline-code">(31, 6)</code></li>
+<li><strong>保留 3 位小数</strong>：<code class="inline-code">growth_rate = np.round((gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1], 3)</code></li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：计算增长率时最常犯两个错误——一是<strong>分母写错</strong>（错写成 <code class="inline-code">gdp_matrix[:, 1:]</code>，正确分母必须是基期/上一年 <code class="inline-code">gdp_matrix[:, :-1]</code>）；二是<strong>维度错位</strong>（忘记结果列数比原矩阵少 1 列，对应年份标签为 <code class="inline-code">years[1:]</code> 即 2016–2021）。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>四、数组转置与分年度直方图绘制</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 转置与持久化</h4>
+<ul>
+<li>调用 <strong><code class="inline-code">gdp_T = gdp_matrix.transpose()</code></strong>（等价于 <code class="inline-code">gdp_matrix.T</code>），将原 <code class="inline-code">(31, 7)</code> 的“地区×年份”矩阵转换为 <code class="inline-code">(7, 31)</code> 的“<strong>年份×地区</strong>”矩阵（注意 <code class="inline-code">.T</code> 返回的是原数组的<strong>视图 View</strong>，不额外复制底层内存）。</li>
+<li>将 <code class="inline-code">gdp_T</code> 配合行索引 <code class="inline-code">years</code> 与列索引 <code class="inline-code">regions</code> 保存至 <code class="inline-code">data/各地区GDP数据转置结果表.xlsx</code>。</li>
+</ul>
+<h4>2. 基于转置数组绘制分年度直方图/柱状图</h4>
+<ul>
+<li>用户选择目标年份 <code class="inline-code">target_year</code> 后，定位其在转置矩阵中的<strong>行下标</strong> <code class="inline-code">row_idx = np.where(years == target_year)[0][0]</code>；</li>
+<li>取出该行全部 31 个地区的 GDP 数据 <code class="inline-code">row_data = gdp_T[row_idx, :]</code>；</li>
+<li>使用 <code class="inline-code">matplotlib.pyplot</code> 配置中文字体（<code class="inline-code">SimHei</code>），调用 <code class="inline-code">plt.bar(regions, row_data)</code>（各地区对比柱状图，作业口语常称直方图；若需观察 GDP 数值分布频数也可同时支持 <code class="inline-code">plt.hist(row_data)</code>），旋转横轴地区标签防止重叠并展示输出。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>五、任务一完整伪代码与核心实现代码</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 笔试高分伪代码（适合大题作答）</h4>
+<pre class="ascii-diagram">算法：各地区 2015-2021 GDP 数据分析处理
+输入：Excel 文件 data/2015-2021全国各地区GDP汇总.xls，用户指定年份 target_year
+输出：年度排名与 4 项全国汇总统计、增长率 Excel 表、转置 Excel 表、指定年份 GDP 柱状/直方图
+
+步骤 1（读取与分离）：
+    读取 Excel 表格，跳过表头后拆分：
+    regions    &lt;- 1D 字符串数组 (31,)   // 地区名称
+    years      &lt;- 1D 整数数组 [2015..2021] (7,)
+    gdp_matrix &lt;- 2D 浮点数组 (31, 7)  // 数值矩阵
+
+步骤 2（分年度联动排名与 4 项统计）：
+    col_idx  &lt;- 在 years 中查找 target_year 的下标
+    year_gdp &lt;- gdp_matrix[:, col_idx]
+    desc_idx &lt;- np.argsort(-year_gdp)  // 降序索引
+    按序遍历 desc_idx，输出 &quot;名次 - regions[i] - year_gdp[i]&quot;
+    分别计算并分行输出：
+        sum(year_gdp)、argmin 对应地区及值、argmax 对应地区及值、mean(year_gdp)
+
+步骤 3（矢量化计算 2016-2021 增长率）：
+    growth_rate &lt;- np.round((gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1], 3)
+    屏幕打印 growth_rate，并导出至 data/2016-2021各地区GDP增长率.xlsx
+
+步骤 4（矩阵转置与可视化）：
+    gdp_T &lt;- gdp_matrix.transpose()    // 形状变为 (7, 31)，行=年份，列=地区
+    将 gdp_T 导出至 data/各地区GDP数据转置结果表.xlsx
+    row_idx &lt;- 在 years 中查找 target_year 的行下标
+    提取 gdp_T[row_idx, :]，调用 Matplotlib 绘制该年份各地区 GDP 柱状/直方图</pre>
+<h4>2. 核心可运行 Python 代码</h4>
+<pre class="ascii-diagram">import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+def load_gdp_data(data_dir):
+    &quot;&quot;&quot;步骤 1：读取原始 Excel 并拆分为同质性 NumPy 数组&quot;&quot;&quot;
+    file_path = os.path.join(data_dir, &quot;2015-2021全国各地区GDP汇总.xls&quot;)
+    df = pd.read_excel(file_path)
+
+    regions = df.iloc[:, 1].astype(str).to_numpy()
+    years = np.arange(2015, 2022, dtype=int)
+    gdp_matrix = df.iloc[:, 2:9].to_numpy(dtype=np.float64)
+    return regions, years, gdp_matrix
+
+def rank_and_summarize(regions, years, gdp_matrix, target_year):
+    &quot;&quot;&quot;步骤 2：分年度降序联动排名 + 4 项全国统计汇总&quot;&quot;&quot;
+    matches = np.where(years == target_year)[0]
+    if len(matches) == 0:
+        raise ValueError(f&quot;年份 {target_year} 不在 2015–2021 范围内&quot;)
+
+    col_idx = matches[0]
+    year_gdp = gdp_matrix[:, col_idx]
+
+    desc_idx = np.argsort(-year_gdp)
+    sorted_regions = regions[desc_idx]
+    sorted_gdp = year_gdp[desc_idx]
+
+    print(f&quot;\n=== {target_year} 年全国各地区 GDP 排名表 ===&quot;)
+    for rank, (reg, val) in enumerate(zip(sorted_regions, sorted_gdp), start=1):
+        print(f&quot;第{rank:02d}名 - {reg} - {val:.2f}&quot;)
+
+    total_gdp = np.sum(year_gdp)
+    min_i = np.argmin(year_gdp)
+    max_i = np.argmax(year_gdp)
+    mean_gdp = np.mean(year_gdp)
+
+    print(&quot;-&quot; * 40)
+    print(f&quot;全国当年 GDP 汇总值：{total_gdp:.2f}&quot;)
+    print(f&quot;GDP 最低地区：{regions[min_i]}，GDP 值：{year_gdp[min_i]:.2f}&quot;)
+    print(f&quot;GDP 最高地区：{regions[max_i]}，GDP 值：{year_gdp[max_i]:.2f}&quot;)
+    print(f&quot;全国各地 GDP 平均值：{mean_gdp:.2f}&quot;)
+
+def calc_growth_rate(regions, years, gdp_matrix, data_dir):
+    &quot;&quot;&quot;步骤 3：矢量化计算 2016–2021 增长率（保留 3 位小数）并导出 Excel&quot;&quot;&quot;
+    growth_rate = (gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1]
+    growth_rate = np.round(growth_rate, 3)
+
+    growth_df = pd.DataFrame(growth_rate, index=regions, columns=years[1:])
+    print(&quot;\n=== 2016–2021 各地区 GDP 增长率 ===&quot;)
+    print(growth_df)
+
+    out_path = os.path.join(data_dir, &quot;2016-2021各地区GDP增长率.xlsx&quot;)
+    growth_df.to_excel(out_path, index_label=&quot;地区名称&quot;)
+    return growth_rate
+
+def transpose_and_plot(regions, years, gdp_matrix, target_year, data_dir):
+    &quot;&quot;&quot;步骤 4：数组转置（行=年份、列=地区）保存 Excel 并绘制指定年份直方/柱状图&quot;&quot;&quot;
+    gdp_T = gdp_matrix.transpose()
+    trans_df = pd.DataFrame(gdp_T, index=years, columns=regions)
+
+    out_path = os.path.join(data_dir, &quot;各地区GDP数据转置结果表.xlsx&quot;)
+    trans_df.to_excel(out_path, index_label=&quot;年份&quot;)
+
+    row_idx = np.where(years == target_year)[0][0]
+    row_values = gdp_T[row_idx, :]
+
+    plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;]
+    plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+    plt.figure(figsize=(14, 6))
+    plt.bar(regions, row_values, color=&quot;#0f3d3e&quot;, alpha=0.88)
+    plt.title(f&quot;{target_year} 年全国各地区 GDP 柱状分布图&quot;, fontsize=14)
+    plt.xlabel(&quot;地区名称&quot;)
+    plt.ylabel(&quot;GDP 数值&quot;)
+    plt.xticks(rotation=60, ha=&quot;right&quot;)
+    plt.tight_layout()
+    plt.show()
+    return gdp_T</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>一、数学建模与增广矩阵构造</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>任意含 <span class="math-inline">m</span> 个方程、<span class="math-inline">n</span> 个未知数的线性方程组可写成矩阵形式 <strong><span class="math-inline">Ax = b</span></strong>：</p>
+<ul>
+<li><strong>系数矩阵 <span class="math-inline">A</span></strong>：二维浮点数组，<code class="inline-code">shape = (m, n)</code>；</li>
+<li><strong>未知数向量 <span class="math-inline">x</span></strong>：列向量，<code class="inline-code">shape = (n, 1)</code>；</li>
+<li><strong>常数项向量 <span class="math-inline">b</span></strong>：列向量，<code class="inline-code">shape = (m, 1)</code>；</li>
+<li><strong>增广矩阵 <span class="math-inline">B = [A \mid b]</span></strong>：将 <span class="math-inline">A</span> 与 <span class="math-inline">b</span> 沿列方向（<code class="inline-code">axis=1</code>）拼接而成，<code class="inline-code">shape = (m, n + 1)</code>，核心代码为 <strong><code class="inline-code">B = np.hstack((A, b.reshape(-1, 1)))</code></strong>（或 <code class="inline-code">np.column_stack((A, b))</code>）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>二、基于秩定理的解类别判定逻辑</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>利用 <strong><code class="inline-code">np.linalg.matrix_rank()</code></strong> 分别计算系数矩阵的秩 <span class="math-inline">r(A)</span> 与增广矩阵的秩 <span class="math-inline">r(B)</span>，结合未知数个数 <span class="math-inline">n</span>（即 <code class="inline-code">A.shape[1]</code>），可将任意线性方程组完备地分为以下三类：</p>
+<div class="table-wrap"><table><thead><tr><th>秩关系判定条件</th><th>解的类别</th><th>线性代数含义</th><th>NumPy 求解方法与输出策略</th></tr></thead><tbody><tr><td><strong><span class="math-inline">r(A) &lt; r(B)</span></strong></td><td><strong>无解</strong></td><td>方程组存在矛盾方程（不相容）</td><td>直接提示“方程组无解”，不返回解向量（<code class="inline-code">None</code>）</td></tr><tr><td><strong><span class="math-inline">r(A) = r(B) = n</span></strong></td><td><strong>唯一解</strong></td><td>方程组相容且列满秩，无自由未知量</td><td>方阵 (<span class="math-inline">m=n</span>) 用 <strong><code class="inline-code">np.linalg.solve(A, b)</code></strong>；超定满秩 (<span class="math-inline">m&gt;n</span>) 用 <strong><code class="inline-code">np.linalg.lstsq(A, b, rcond=None)[0]</code></strong></td></tr><tr><td><strong><span class="math-inline">r(A) = r(B) &lt; n</span></strong></td><td><strong>无穷多解</strong></td><td>方程组相容但存在 <span class="math-inline">k = n - r(A)</span> 个自由变量</td><td>用 <strong><code class="inline-code">np.linalg.lstsq(A, b, rcond=None)[0]</code></strong> 求最小范数特解，并提示自由变量个数 <span class="math-inline">n - r(A)</span></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li><strong><code class="inline-code">np.linalg.solve(A, b)</code> 只能求解满秩方阵（<span class="math-inline">m = n</span> 且 <span class="math-inline">\det(A) ≠ 0</span>）</strong>！若遇到非方阵（如 3 个方程 2 个未知数的满秩超定方程组）或奇异矩阵直接调用 <code class="inline-code">solve()</code>，程序会抛出 <code class="inline-code">LinAlgError</code> 异常；因此必须先用 <code class="inline-code">matrix_rank</code> 判定解的类别，且对 <span class="math-inline">m &gt; n</span> 的唯一解改用 <code class="inline-code">lstsq</code>。</li>
+<li>构造增广矩阵时，若 <span class="math-inline">b</span> 是一维数组 <code class="inline-code">(m,)</code>，使用 <code class="inline-code">np.hstack((A, b))</code> 会因维度不一致报错，必须先 <code class="inline-code">b.reshape(-1, 1)</code> 转为二维列向量，或直接使用 <code class="inline-code">np.column_stack((A, b))</code>。</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>三、任务二完整伪代码与核心代码实现</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 笔试高分伪代码</h4>
+<pre class="ascii-diagram">算法：任意线性方程组 Ax = b 解的判定与求解
+输入：方程个数 m、未知数个数 n、系数矩阵 A (m×n)、常数向量 b (m×1)
+输出：解的类别（无解 / 唯一解 / 无穷多解）及对应解向量
+
+步骤 1（数据准备与增广矩阵构造）：
+    A &lt;- np.array(A, dtype=float)
+    b &lt;- np.array(b, dtype=float).reshape(-1, 1)
+    n &lt;- A.shape[1]
+    B &lt;- np.hstack((A, b))              // 构造增广矩阵 [A | b]
+
+步骤 2（计算秩）：
+    r_A &lt;- np.linalg.matrix_rank(A)     // 系数矩阵的秩
+    r_B &lt;- np.linalg.matrix_rank(B)     // 增广矩阵的秩
+
+步骤 3（分类判定与求解）：
+    IF r_A &lt; r_B THEN
+        返回 (&quot;无解&quot;, None)
+    ELSE IF r_A == r_B AND r_A == n THEN
+        IF A.shape[0] == n THEN
+            x &lt;- np.linalg.solve(A, b)  // 满秩方阵精确求解
+        ELSE
+            x &lt;- np.linalg.lstsq(A, b, rcond=None)[0]  // 超定满秩精确解
+        返回 (&quot;唯一解&quot;, x.flatten())
+    ELSE
+        x_part &lt;- np.linalg.lstsq(A, b, rcond=None)[0] // 最小范数特解
+        返回 (&quot;无穷多解（自由变量数=&quot; + str(n - r_A) + &quot;）&quot;, x_part.flatten())</pre>
+<h4>2. 核心可运行 Python 代码（含字符交互界面）</h4>
+<pre class="ascii-diagram">import numpy as np
+
+def solve_linear_system(A, b):
+    &quot;&quot;&quot;判定任意线性方程组 Ax = b 的解类别并求解&quot;&quot;&quot;
+    A = np.array(A, dtype=np.float64)
+    b = np.array(b, dtype=np.float64).reshape(-1, 1)
+    m, n = A.shape
+
+    aug_matrix = np.hstack((A, b))
+    rank_A = np.linalg.matrix_rank(A)
+    rank_aug = np.linalg.matrix_rank(aug_matrix)
+
+    if rank_A &lt; rank_aug:
+        return &quot;无解&quot;, None, {&quot;rank_A&quot;: rank_A, &quot;rank_aug&quot;: rank_aug}
+    elif rank_A == rank_aug == n:
+        if m == n:
+            x = np.linalg.solve(A, b)
+        else:
+            x = np.linalg.lstsq(A, b, rcond=None)[0]
+        return &quot;唯一解&quot;, np.round(x.flatten(), 6), {&quot;rank_A&quot;: rank_A, &quot;rank_aug&quot;: rank_aug}
+    else:
+        x_particular = np.linalg.lstsq(A, b, rcond=None)[0]
+        free_vars = n - rank_A
+        return (
+            f&quot;无穷多解（自由变量个数 = {free_vars}）&quot;,
+            np.round(x_particular.flatten(), 6),
+            {&quot;rank_A&quot;: rank_A, &quot;rank_aug&quot;: rank_aug, &quot;free_vars&quot;: free_vars},
+        )
+
+def cli_solver():
+    &quot;&quot;&quot;字符交互界面：接收任意 m×n 线性方程组并输出结果&quot;&quot;&quot;
+    m = int(input(&quot;请输入方程个数 m：&quot;))
+    n = int(input(&quot;请输入未知数个数 n：&quot;))
+
+    print(f&quot;请逐行输入 {m} 行系数矩阵 A（每行 {n} 个数，空格分隔）：&quot;)
+    A = [list(map(float, input(f&quot;第 {i + 1} 行系数：&quot;).split())) for i in range(m)]
+
+    b_str = input(f&quot;请输入 {m} 个常数项 b（空格分隔）：&quot;)
+    b = list(map(float, b_str.split()))
+
+    status, solution, info = solve_linear_system(A, b)
+    print(f&quot;\n秩分析：r(A) = {info[&#x27;rank_A&#x27;]}，r([A|b]) = {info[&#x27;rank_aug&#x27;]}，未知数 n = {n}&quot;)
+    print(f&quot;判定结果：{status}&quot;)
+    if solution is not None:
+        label = &quot;唯一解向量&quot; if status == &quot;唯一解&quot; else &quot;一组特解（最小范数解）&quot;
+        print(f&quot;{label} x = {solution}&quot;)</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · 数据结构设计</span></div>
+  <div class="qa-question"><p><strong>1. 在作业 03 任务一中，为什么不能直接把 <code class="inline-code">2015-2021全国各地区GDP汇总.xls</code> 的全部列（含“地区名称”和 7 年 GDP 数值）装入同一个 NumPy 二维数组？应如何设计内存数据结构？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>原因（<code class="inline-code">ndarray</code> 同质性约束）</strong>：NumPy 的 <code class="inline-code">ndarray</code> 要求数组中所有元素必须具有<strong>相同的数据类型（<code class="inline-code">dtype</code> 一致）</strong>。若将字符串类型的“地区名称”与浮点型的“GDP 数值”放入同一数组，NumPy 会触发类型向上提升，将所有数值强制转换为字符串（如 <code class="inline-code">&lt;U...</code>），导致后续无法执行加减乘除、增长率计算、求和与均值等数值运算。</li>
+<li><strong>正确数据结构设计（标签与数值分离）</strong>：</li>
+<ul>
+<li><code class="inline-code">regions</code>：一维字符串数组，<code class="inline-code">shape=(31,)</code>，存储 31 个地区名；</li>
+<li><code class="inline-code">years</code>：一维整型数组，<code class="inline-code">shape=(7,)</code>，存储 <code class="inline-code">[2015..2021]</code>；</li>
+<li><code class="inline-code">gdp_matrix</code>：二维浮点数组，<code class="inline-code">shape=(31, 7)</code>，<code class="inline-code">dtype=float64</code>，存储纯数值 GDP 面板数据。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong>指出 <code class="inline-code">ndarray</code> 同质性及混合存储导致数值变字符串（2.5 分）；准确给出 <code class="inline-code">regions</code>、<code class="inline-code">years</code>、<code class="inline-code">gdp_matrix</code> 三个分离数组及对应维度/类型（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · 联动排序与聚合</span></div>
+  <div class="qa-question"><p><strong>2. 任务一要求“选择年份，按‘名次 - 地区 - GDP’降序输出排名，并在末尾输出全国汇总、最低/最高地区及均值”。为什么这里必须使用 <code class="inline-code">np.argsort()</code> 而不是 <code class="inline-code">np.sort()</code>？请写出核心代码片段。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>选择 <code class="inline-code">argsort()</code> 的原因</strong>：<code class="inline-code">np.sort()</code> 只返回排好序的数值本身，会破坏数值与 <code class="inline-code">regions</code> 一维地区名称数组之间的下标对应关系；而 <strong><code class="inline-code">np.argsort(-year_gdp)</code></strong> 返回元素按降序排列后的<strong>原下标索引数组</strong>，配合<strong>花式索引</strong>可同步重排 <code class="inline-code">regions[idx]</code> 与 <code class="inline-code">year_gdp[idx]</code>，实现跨数组联动排名。</li>
+<li><strong>核心代码片段</strong>：</li>
+</ol>
+<pre class="ascii-diagram">  col_idx = np.where(years == target_year)[0][0]
+  year_gdp = gdp_matrix[:, col_idx]
+  desc_idx = np.argsort(-year_gdp)
+  for rank, idx in enumerate(desc_idx, start=1):
+      print(f&quot;第{rank}名 - {regions[idx]} - {year_gdp[idx]:.2f}&quot;)
+
+  min_i, max_i = np.argmin(year_gdp), np.argmax(year_gdp)
+  print(&quot;全国汇总:&quot;, np.sum(year_gdp), &quot;均值:&quot;, np.mean(year_gdp))
+  print(&quot;最低:&quot;, regions[min_i], year_gdp[min_i], &quot;最高:&quot;, regions[max_i], year_gdp[max_i])</pre>
+<p><strong>采分点：</strong>对比 <code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 并说明联动排序价值（2 分）；<code class="inline-code">np.argsort(-year_gdp)</code> 降序花式索引（2 分）；4 项统计指标 <code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">argmin</code>/<code class="inline-code">argmax</code> 完整准确（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">编程题 · 矢量化增长率</span></div>
+  <div class="qa-question"><p><strong>3. 已知 <code class="inline-code">gdp_matrix</code> 为形状 <code class="inline-code">(31, 7)</code> 的 2015–2021 年 GDP 浮点矩阵，请写出</strong>无循环<strong>的 NumPy 矢量化代码计算 2016–2021 年各年度各地区 GDP 增长率（保留 3 位小数），并说明结果数组的 <code class="inline-code">shape</code> 及常见易错点。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>核心矢量化代码</strong>：</li>
+</ol>
+<pre class="ascii-diagram">  growth_rate = np.round((gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1], 3)</pre>
+<ol>
+<li><strong>结果形状</strong>：<code class="inline-code">shape = (31, 6)</code>（31 个地区，2016–2021 共 6 个增长率年度，列标签为 <code class="inline-code">years[1:]</code>）。</li>
+<li><strong>常见易错点</strong>：</li>
+<ul>
+<li>切勿将分母误写为当年值 <code class="inline-code">gdp_matrix[:, 1:]</code>，分母必须是基期/上一年 <code class="inline-code">gdp_matrix[:, :-1]</code>；</li>
+<li>两个切片 <code class="inline-code">[:, 1:]</code> 与 <code class="inline-code">[:, :-1]</code> 形状必须同为 <code class="inline-code">(31, 6)</code> 才能逐元素对齐运算。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong>无循环矢量化公式完全正确（3 分）；<code class="inline-code">np.round(..., 3)</code> 保留 3 位小数（1 分）；说明 <code class="inline-code">(31, 6)</code> 形状与分母避坑点（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · 转置与内存机制</span></div>
+  <div class="qa-question"><p><strong>4. 任务一要求将 GDP 数组转置为“行=年份、列=地区”，再根据转置后的数组抽取某年绘制直方图。请写出转置与抽取指定年份数据的代码，并指出转置操作返回的是视图（View）还是副本（Copy）？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>转置与抽行代码</strong>：</li>
+</ol>
+<pre class="ascii-diagram">  gdp_T = gdp_matrix.transpose()           # 或 gdp_matrix.T，shape=(7, 31)
+  row_idx = np.where(years == 2021)[0][0]
+  gdp_2021 = gdp_T[row_idx, :]             # 提取 2021 年全部 31 个地区 GDP</pre>
+<ol>
+<li><strong>内存机制</strong>：<code class="inline-code">transpose()</code> / <code class="inline-code">.T</code> 返回的是原数组的<strong>视图（View）</strong>，仅交换了维度与步幅元数据，<strong>不复制底层数据内存</strong>；因此若对 <code class="inline-code">gdp_T</code> 原地修改元素，会同步修改原 <code class="inline-code">gdp_matrix</code>（如需独立修改须显式 <code class="inline-code">.copy()</code>）。</li>
+</ol>
+<p><strong>采分点：</strong><code class="inline-code">transpose()</code>/<code class="inline-code">.T</code> 与行切片提取代码正确（2 分）；准确指出返回视图（View）并解释共享内存影响（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">编程逻辑题 · 线性方程组求解</span></div>
+  <div class="qa-question"><p><strong>5. 参照作业 03 任务二：给定任意系数矩阵 <span class="math-inline">A</span>（<span class="math-inline">m × n</span>）与常数项向量 <span class="math-inline">b</span>（<span class="math-inline">m × 1</span>），请写出判定方程组 <span class="math-inline">Ax = b</span> 解的类别并求解的核心 NumPy 逻辑，并说明为何不能直接对任意方程组调用 <code class="inline-code">np.linalg.solve(A, b)</code>。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>不能直接调用 <code class="inline-code">solve()</code> 的原因</strong>：<code class="inline-code">np.linalg.solve(A, b)</code> 要求系数矩阵 <span class="math-inline">A</span> 必须是<strong>非奇异方阵</strong>（<span class="math-inline">m = n</span> 且满秩）；面对无解、无穷多解或非方阵超定方程组时会抛出 <code class="inline-code">LinAlgError</code>。</li>
+<li><strong>秩判定与分类求解核心逻辑</strong>：</li>
+</ol>
+<pre class="ascii-diagram">  A = np.array(A, dtype=float)
+  b = np.array(b, dtype=float).reshape(-1, 1)
+  n = A.shape[1]
+  B = np.hstack((A, b))                    # 增广矩阵 [A | b]
+  r_A = np.linalg.matrix_rank(A)
+  r_B = np.linalg.matrix_rank(B)
+
+  if r_A &lt; r_B:
+      status, x = &quot;无解&quot;, None
+  elif r_A == r_B == n:
+      x = np.linalg.solve(A, b) if A.shape[0] == n else np.linalg.lstsq(A, b, rcond=None)[0]
+      status = &quot;唯一解&quot;
+  else:
+      x = np.linalg.lstsq(A, b, rcond=None)[0]
+      status = f&quot;无穷多解（自由变量数={n - r_A}）&quot;</pre>
+<p><strong>采分点：</strong>说明 <code class="inline-code">solve()</code> 仅限满秩方阵（1.5 分）；构造增广矩阵并调用 <code class="inline-code">matrix_rank</code>（1.5 分）；完整写出无解、唯一解、无穷多解三种秩判定分支及 <code class="inline-code">solve</code>/<code class="inline-code">lstsq</code> 调用（3 分）。</p></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 03 需求文档（原始 Word DOCX）</div>
+    <div class="dl-only-note">原件文件（03-- Numpy综合练习.docx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/03--%20Numpy%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.docx" download="03-- Numpy综合练习.docx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 03 文本版（Markdown）</div>
+    <div class="dl-only-note">原件文件（练习03-Numpy综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A003-Numpy%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习03-Numpy综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

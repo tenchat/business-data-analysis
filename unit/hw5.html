@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>作业 05 · 股票交易数据分析可视化（Matplotlib / PyEcharts）</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #003366 !important;
+  fill: #003366 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="hw5">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">HW 05 · 可视化实战</span>
+        <span class="hero-star-pill s4">★★★★☆ 关联 Unit 06 + Unit 07</span>
+      </div>
+      <h1>作业 05 · 股票交易数据分析可视化（Matplotlib / PyEcharts）</h1>
+      <div class="hero-tags"><span class="hero-tag">📊 关联 Unit 06 Matplotlib</span>
+        <span class="hero-tag">✨ 关联 Unit 07 PyEcharts</span>
+        <span class="hero-tag">🔗 承接作业 04 股票数据</span>
+        <span class="hero-tag">🎨 双库各≥4种图表</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 作业总览与知识点关联</button>
+<button class="nav-tab" type="button" data-target="tab2">📊 Matplotlib 4+ 图表实现方案</button>
+<button class="nav-tab" type="button" data-target="tab3">✨ PyEcharts 4+ 交互图表与大屏集成</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 作业考点自测</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业 05 全链路可视化架构图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph S1[&quot;上游数据承接与双库并行任务&quot;]
+    direction LR
+    A[&quot;作业 04 输出&lt;br/&gt;股票清洗表/收益/均线&quot;]:::s3 --&gt; B[&quot;Matplotlib 静态分析&lt;br/&gt;≥4类图 · 2×2仪表盘&quot;]:::s5
+    A --&gt; C[&quot;PyEcharts 交互展示&lt;br/&gt;≥4类图 · Tab网页大屏&quot;]:::s4
+  end
+  subgraph S2[&quot;双库核心图表交付与规范验收&quot;]
+    direction LR
+    B --&gt; D[&quot;双轴量价 / 散点回归&lt;br/&gt;收益直方 / 多股箱形&quot;]:::s5
+    C --&gt; E[&quot;日K线+缩放 / 均线折线&lt;br/&gt;水球仪表盘 / 涟漪散点&quot;]:::s4
+    D &amp; E --&gt; F[&quot;要素齐全 · 美观规范&lt;br/&gt;savefig(300dpi) / render(.html)&quot;]:::root
+  end
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout tip"><p><strong>作业任务核心要求（源自需求文档）</strong>：</p>
+<ol>
+<li><strong>数据承接</strong>：以<strong>作业 04（股票交易数据分析）</strong>的过程和结果为基础，对分析过程中的中间特征与核心结果进行可视化输出；</li>
+<li><strong>双库与数量红线</strong>：从基本图表和高级图表中选择并实现图表，要求使用 <strong>Matplotlib</strong> 和 <strong>PyEcharts</strong> 分别实现；即使部分图表仅适合单一库（如 PyEcharts 的交互 K 线/水球图、Matplotlib 的回归拟合/箱形图），也必须保证<strong>两个库各自实现不少于 4 种图形</strong>；</li>
+<li><strong>质量规范</strong>：所有图表必须做到<strong>要素齐全</strong>（标题、坐标轴标签、图例、刻度/单位、网格/数据注释）、<strong>数据逻辑准确</strong>、<strong>美观大方</strong>，鼓励尝试高级图表样式。</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>与 Unit 06、Unit 07 及作业 04 的知识点关联表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>关联模块</th><th>对应课程章节 / 作业</th><th>在作业 05 中的具体映射与落地应用</th><th>期末考试映射题型</th></tr></thead><tbody><tr><td><strong>上游数据输入</strong></td><td><strong>作业 04（Pandas 股票分析）</strong></td><td>提供清洗后的日交易数据（<code class="inline-code">trade_date</code>、<code class="inline-code">open</code>、<code class="inline-code">close</code>、<code class="inline-code">high</code>、<code class="inline-code">low</code>、<code class="inline-code">volume</code>）、衍生指标（<strong>日收益率 <code class="inline-code">ret</code></strong>、<strong>MA5/MA20 移动均线</strong>、<strong>多股对比表</strong>、<strong>相关性分析结果</strong>）</td><td>案例大题“清洗与分析→可视化”数据结构衔接</td></tr><tr><td><strong>静态图表与四层架构</strong></td><td><strong>Unit 06（第 7 章 Matplotlib）</strong></td><td>覆盖 <strong>13 类图表</strong>中的双轴组合图（<code class="inline-code">twinx()</code>）、散点回归图（<code class="inline-code">scatter</code>+<code class="inline-code">LinearRegression</code>）、直方图（<code class="inline-code">hist</code>）、箱形图（<code class="inline-code">boxplot</code>）；严格落实<strong>七大要素</strong>与 <strong><code class="inline-code">plt.subplots(2, 2)</code></strong> 多子图排版</td><td>名词解释、简答题（直方图 vs 柱形图、<code class="inline-code">twinx()</code>）、30 分伪代码</td></tr><tr><td><strong>全局配置与输出规范</strong></td><td><strong>Unit 06（第 7 章 Matplotlib）</strong></td><td>必写 <strong><code class="inline-code">rcParams['font.sans-serif']</code></strong> 与 <strong><code class="inline-code">rcParams['axes.unicode_minus'] = False</code></strong> 解决中文与负号乱码；遵守 <strong><code class="inline-code">plt.tight_layout()</code> → <code class="inline-code">plt.savefig(..., dpi=300)</code> → <code class="inline-code">plt.show()</code></strong> 顺序</td><td>代码题固定采分点（漏写中文/顺序颠倒必扣分）</td></tr><tr><td><strong>交互配置项体系</strong></td><td><strong>Unit 07（第 8 章 PyEcharts）</strong></td><td>灵活组合初始化配置 <strong><code class="inline-code">InitOpts(theme=ThemeType.DARK)</code></strong>、全局配置 <strong><code class="inline-code">set_global_opts()</code></strong>（<code class="inline-code">TitleOpts</code>/<code class="inline-code">AxisOpts</code>/<code class="inline-code">TooltipOpts</code>/<code class="inline-code">ToolboxOpts</code>/<code class="inline-code">DataZoomOpts</code>）与系列配置 <strong><code class="inline-code">set_series_opts()</code></strong>（<code class="inline-code">MarkPointOpts</code>/<code class="inline-code">MarkLineOpts</code>）</td><td>名词解释、简答题（配置项体系与双库对比）</td></tr><tr><td><strong>金融高级图与大屏集成</strong></td><td><strong>Unit 07（第 8 章 PyEcharts）</strong></td><td>落地金融证券 <strong><code class="inline-code">Kline</code> 日 K 线图</strong>、均线 <strong><code class="inline-code">Line</code></strong>、胜率/达标率 <strong><code class="inline-code">Liquid</code>/<code class="inline-code">Gauge</code></strong>、量价异动 <strong><code class="inline-code">EffectScatter</code></strong>；用 <strong><code class="inline-code">Tab()</code></strong> 集成为多页签交互网页，调用 <strong><code class="inline-code">render()</code></strong> 输出 <code class="inline-code">.html</code></td><td>60 分商业案例大题“结果呈现与决策支持”高分模板</td></tr></tbody></table></div>
+<div class="callout exam"><p><strong>考情提示</strong>：作业 05 直接对应期末闭卷试卷中 <strong>Unit 06 与 Unit 07 的双核联动考点</strong>！不仅常考 <strong>Matplotlib 与 PyEcharts 对比简答题</strong>，更是 60 分商业案例大题中<strong>“图表选型矩阵 + 核心绘图伪代码 + 图形解读与风控建议”</strong>的标准实战蓝本。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>方案总览：数据字段与商务选型矩阵</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>承接作业 04 输出的 <code class="inline-code">stock_analysis_result.xlsx</code>（单股明细表含 <code class="inline-code">trade_date</code>、<code class="inline-code">open</code>、<code class="inline-code">close</code>、<code class="inline-code">high</code>、<code class="inline-code">low</code>、<code class="inline-code">volume</code>、<code class="inline-code">ret</code>、<code class="inline-code">mkt_ret</code>、<code class="inline-code">MA5</code>、<code class="inline-code">MA20</code>；多股对比表 <code class="inline-code">df_multi</code> 含 <code class="inline-code">ret_A</code>、<code class="inline-code">ret_B</code>、<code class="inline-code">ret_C</code>），Matplotlib 侧精选 <strong>4 种互补图表</strong>覆盖“趋势联动、双变量相关、单变量分布、多组风险对比”四大分析维度：</p>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>图表类型</th><th>核心 API</th><th>股票业务分析目标</th><th>必含可视化要素</th></tr></thead><tbody><tr><td><strong>图 1</strong></td><td><strong>双轴组合图</strong></td><td><code class="inline-code">ax.bar()</code> + <code class="inline-code">ax.twinx().plot()</code></td><td>揭示<strong>收盘价趋势与成交量</strong>的量价配合/背离关系</td><td>主/次 Y 轴独立标签、错开双图例、日期刻度旋转</td></tr><tr><td><strong>图 2</strong></td><td><strong>散点回归图</strong></td><td><code class="inline-code">plt.scatter()</code> + <code class="inline-code">LinearRegression</code></td><td>检验<strong>个股与大盘（或双股）收益率相关性</strong>与 Beta 斜率</td><td>散点边缘描边、线性拟合趋势线、<span class="math-inline">R<sup>2</sup></span>/斜率公式标注</td></tr><tr><td><strong>图 3</strong></td><td><strong>日收益率直方图</strong></td><td><code class="inline-code">plt.hist(x, bins=20)</code></td><td>观察日收益率<strong>分布形态</strong>（正态/偏态/尖峰厚尾特征）</td><td>紧邻无间隙分箱、零轴/均值垂直参考线 <code class="inline-code">axvline</code>、Y 轴网格</td></tr><tr><td><strong>图 4</strong></td><td><strong>多股对比箱形图</strong></td><td><code class="inline-code">plt.boxplot(..., showmeans=True)</code></td><td>横向对比<strong>多只股票波动区间、中位数与极端异常交易日</strong></td><td>五数概括箱体、均值三角标、异常离群点、股票名称标签</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>环境配置与四类图表核心实现代码</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 全局中文与负号配置（必写采分点）</h4>
+<pre class="ascii-diagram">import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+  # 1. 全局中文字体与负号配置（解决中文方框与坐标轴负号乱码）
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+  # 2. 读取作业 04 预处理输出的股票数据
+df = pd.read_excel(&#x27;stock_analysis_result.xlsx&#x27;, sheet_name=&#x27;单股明细&#x27;)
+df_multi = pd.read_excel(&#x27;stock_analysis_result.xlsx&#x27;, sheet_name=&#x27;多股收益率&#x27;)
+df[&#x27;trade_date&#x27;] = pd.to_datetime(df[&#x27;trade_date&#x27;])</pre>
+<h4>2. 图 ①：股价与成交量 <code class="inline-code">twinx()</code> 双轴组合图（量价联动）</h4>
+<ul>
+<li><strong>选型理由</strong>：收盘价（几十元）与成交量（数万至数百万手）<strong>量纲不同且数量级悬殊</strong>，必须调用 <strong><code class="inline-code">twinx()</code></strong> 创建共享 X 轴的右侧次坐标轴，避免收盘价折线被压扁在底部。</li>
+</ul>
+<pre class="ascii-diagram">fig, ax1 = plt.subplots(figsize=(10, 5))
+
+  # 主轴（左轴）：绘制成交量柱形图
+ax1.bar(df[&#x27;trade_date&#x27;], df[&#x27;volume&#x27;], color=&#x27;skyblue&#x27;, alpha=0.65, width=0.8, label=&#x27;成交量(手)&#x27;)
+ax1.set_xlabel(&#x27;交易日期&#x27;, fontsize=12)
+ax1.set_ylabel(&#x27;成交量(手)&#x27;, color=&#x27;steelblue&#x27;, fontsize=12)
+ax1.tick_params(axis=&#x27;x&#x27;, rotation=30)
+ax1.grid(visible=True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;, alpha=0.7)
+ax1.legend(loc=&#x27;upper left&#x27;, fontsize=11)
+
+  # 次轴（右轴）：调用 twinx() 绘制收盘价折线图
+ax2 = ax1.twinx()
+ax2.plot(df[&#x27;trade_date&#x27;], df[&#x27;close&#x27;], color=&#x27;crimson&#x27;, linewidth=2, marker=&#x27;o&#x27;, markersize=3, label=&#x27;收盘价(元)&#x27;)
+ax2.set_ylabel(&#x27;收盘价(元)&#x27;, color=&#x27;crimson&#x27;, fontsize=12)
+ax2.legend(loc=&#x27;upper right&#x27;, fontsize=11)  # 图例位置与主轴错开，防止重叠
+
+plt.title(&#x27;股票收盘价与成交量双轴联动趋势图&#x27;, fontsize=15, pad=12)
+plt.tight_layout()
+plt.savefig(&#x27;mpl_01_price_volume_twinx.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<h4>3. 图 ②：双股收益率散点回归图（相关性与 Beta 分析）</h4>
+<ul>
+<li><strong>选型理由</strong>：散点图擅长探索<strong>两个连续变量的相关性</strong>；叠加 <code class="inline-code">sklearn.linear_model.LinearRegression</code> 拟合线可直观展示个股相对基准股（或大盘）的联动弹性（斜率 <span class="math-inline">β</span>）与离群交易日。</li>
+</ul>
+<pre class="ascii-diagram">fig, ax = plt.subplots(figsize=(8, 6))
+
+x = df[&#x27;mkt_ret&#x27;].values.reshape(-1, 1)  # 基准股/大盘日收益率(%)
+y = df[&#x27;ret&#x27;].values                      # 目标个股日收益率(%)
+model = LinearRegression().fit(x, y)
+y_pred = model.predict(x)
+r2 = model.score(x, y)
+
+ax.scatter(x, y, s=45, color=&#x27;coral&#x27;, edgecolor=&#x27;black&#x27;, alpha=0.75, label=&#x27;交易日样本点&#x27;)
+ax.plot(x, y_pred, color=&#x27;navy&#x27;, linewidth=2.2, label=f&#x27;线性回归线 (β={model.coef_[0]:.2f}, R²={r2:.2f})&#x27;)
+ax.axhline(0, color=&#x27;gray&#x27;, linestyle=&#x27;--&#x27;, linewidth=1)
+ax.axvline(0, color=&#x27;gray&#x27;, linestyle=&#x27;--&#x27;, linewidth=1)
+
+ax.set_title(&#x27;个股与基准股日收益率相关性散点回归图&#x27;, fontsize=14)
+ax.set_xlabel(&#x27;基准股/大盘日收益率 (%)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;目标个股日收益率 (%)&#x27;, fontsize=12)
+ax.legend(loc=&#x27;upper left&#x27;, fontsize=11)
+ax.grid(visible=True, linestyle=&#x27;dotted&#x27;, alpha=0.7)
+
+plt.tight_layout()
+plt.savefig(&#x27;mpl_02_return_scatter_reg.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<h4>4. 图 ③：日收益率分布直方图（收益分布与风险尾部）</h4>
+<ul>
+<li><strong>选型理由</strong>：日收益率为<strong>连续型数值变量</strong>，必须使用<strong>直方图 <code class="inline-code">plt.hist()</code></strong>（相邻矩形无间隙）而非柱形图，以判断收益率是否近似正态分布、是否存在左偏下跌风险或尖峰厚尾现象。</li>
+</ul>
+<pre class="ascii-diagram">fig, ax = plt.subplots(figsize=(8, 5))
+
+ret_clean = df[&#x27;ret&#x27;].dropna()
+mean_val = ret_clean.mean()
+
+ax.hist(ret_clean, bins=20, color=&#x27;teal&#x27;, alpha=0.75, edgecolor=&#x27;white&#x27;, label=&#x27;日收益率频数&#x27;)
+ax.axvline(0, color=&#x27;black&#x27;, linestyle=&#x27;--&#x27;, linewidth=1.2, label=&#x27;零收益线 (0%)&#x27;)
+ax.axvline(mean_val, color=&#x27;crimson&#x27;, linestyle=&#x27;-&#x27;, linewidth=2, label=f&#x27;均值线 ({mean_val:.2f}%)&#x27;)
+
+ax.set_title(&#x27;股票日收益率分布直方图&#x27;, fontsize=14)
+ax.set_xlabel(&#x27;日收益率 (%)&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;交易日频数 (天)&#x27;, fontsize=12)
+ax.legend(loc=&#x27;upper right&#x27;, fontsize=11)
+ax.grid(visible=True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;, alpha=0.7)
+
+plt.tight_layout()
+plt.savefig(&#x27;mpl_03_return_hist.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<h4>5. 图 ④：多股波动对比箱形图（风险横向评估与异常值识别）</h4>
+<ul>
+<li><strong>选型理由</strong>：箱形图基于<strong>五数概括</strong>（下边缘、<span class="math-inline">Q<sub>1</sub></span>、中位数 <span class="math-inline">Q<sub>2</sub></span>、<span class="math-inline">Q<sub>3</sub></span>、上边缘）与四分位距 <span class="math-inline">IQR</span>，抗极端值干扰，可在同一坐标系中并行对比多只股票的<strong>波动幅度（箱体高度）</strong>与<strong>极端涨跌停异常日</strong>。</li>
+</ul>
+<pre class="ascii-diagram">fig, ax = plt.subplots(figsize=(8, 5))
+
+data_list = [df_multi[&#x27;ret_A&#x27;].dropna(), df_multi[&#x27;ret_B&#x27;].dropna(), df_multi[&#x27;ret_C&#x27;].dropna()]
+labels = [&#x27;股票A（科技）&#x27;, &#x27;股票B（消费）&#x27;, &#x27;股票C（金融）&#x27;]
+
+ax.boxplot(data_list, vert=True, widths=0.45, labels=labels, showmeans=True,
+           patch_artist=True, boxprops=dict(facecolor=&#x27;lightsteelblue&#x27;, color=&#x27;navy&#x27;))
+ax.axhline(0, color=&#x27;gray&#x27;, linestyle=&#x27;--&#x27;, linewidth=1)
+
+ax.set_title(&#x27;多只股票日收益率波动性与异常值对比箱形图&#x27;, fontsize=14)
+ax.set_xlabel(&#x27;标的股票&#x27;, fontsize=12)
+ax.set_ylabel(&#x27;日收益率 (%)&#x27;, fontsize=12)
+ax.grid(visible=True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;, alpha=0.7)
+
+plt.tight_layout()
+plt.savefig(&#x27;mpl_04_multi_stock_boxplot.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>进阶整合：<code class="inline-code">plt.subplots(2, 2)</code> 股票综合分析仪表盘</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>若需将上述 4 张图一键合并输出为高分辨率汇报总图，使用面向对象接口 <strong><code class="inline-code">fig, axes = plt.subplots(2, 2, figsize=(14, 10))</code></strong> 统一排版：</p>
+<pre class="ascii-diagram">fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+fig.suptitle(&#x27;股票交易数据多维可视化分析仪表盘（Matplotlib）&#x27;, fontsize=17, fontweight=&#x27;bold&#x27;)
+
+  # (0, 0) 左上：双轴量价组合图
+ax1 = axes[0, 0]
+ax1.bar(df[&#x27;trade_date&#x27;], df[&#x27;volume&#x27;], color=&#x27;skyblue&#x27;, alpha=0.6, label=&#x27;成交量&#x27;)
+ax1.set_ylabel(&#x27;成交量(手)&#x27;); ax1.legend(loc=&#x27;upper left&#x27;)
+ax1_r = ax1.twinx()
+ax1_r.plot(df[&#x27;trade_date&#x27;], df[&#x27;close&#x27;], color=&#x27;crimson&#x27;, linewidth=1.8, label=&#x27;收盘价&#x27;)
+ax1_r.set_ylabel(&#x27;收盘价(元)&#x27;); ax1_r.legend(loc=&#x27;upper right&#x27;)
+ax1.set_title(&#x27;① 收盘价与成交量双轴联动&#x27;)
+
+  # (0, 1) 右上：散点回归图
+axes[0, 1].scatter(x, y, s=35, color=&#x27;coral&#x27;, edgecolor=&#x27;k&#x27;, alpha=0.7, label=&#x27;样本日&#x27;)
+axes[0, 1].plot(x, y_pred, color=&#x27;navy&#x27;, linewidth=2, label=&#x27;线性趋势线&#x27;)
+axes[0, 1].set_title(&#x27;② 双股日收益率散点回归&#x27;); axes[0, 1].legend()
+
+  # (1, 0) 左下：日收益率直方图
+axes[1, 0].hist(ret_clean, bins=20, color=&#x27;teal&#x27;, edgecolor=&#x27;white&#x27;)
+axes[1, 0].axvline(0, color=&#x27;k&#x27;, linestyle=&#x27;--&#x27;)
+axes[1, 0].set_title(&#x27;③ 日收益率频数分布直方图&#x27;)
+
+  # (1, 1) 右下：多股波动箱形图
+axes[1, 1].boxplot(data_list, widths=0.45, labels=[&#x27;股票A&#x27;, &#x27;股票B&#x27;, &#x27;股票C&#x27;], showmeans=True)
+axes[1, 1].set_title(&#x27;④ 多股波动性与异常值箱形图&#x27;)
+
+plt.tight_layout(rect=[0, 0, 1, 0.96])  # 为总标题 suptitle 留出顶部间距
+plt.savefig(&#x27;stock_mpl_dashboard.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<div class="callout warn"><p><strong>易错避坑（Matplotlib 必记红线）</strong>：</p>
+<ol>
+<li><strong><code class="inline-code">savefig()</code> 必须在 <code class="inline-code">show()</code> 之前</strong>：<code class="inline-code">plt.show()</code> 会清空画布缓存，颠倒顺序将保存<strong>空白图片</strong>；</li>
+<li><strong>双轴图例必须分轴调用并错开 <code class="inline-code">loc</code></strong>：主轴设 <code class="inline-code">upper left</code>，次轴设 <code class="inline-code">upper right</code>，否则两个图例重叠遮挡；</li>
+<li><strong><code class="inline-code">subplot()</code> 索引从 <code class="inline-code">1</code> 开始</strong>，而 <code class="inline-code">subplots()</code> 返回的二维数组 <code class="inline-code">axes[row, col]</code> 索引从 <strong><code class="inline-code">0</code> 开始</strong>，切勿混淆。</li>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>PyEcharts 数据预处理规范与图表选型</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p>PyEcharts 基于 ECharts 生成交互式 HTML，天然支持中文与商业主题，但在对接作业 04 的 Pandas DataFrame 时必须严守以下<strong>三条数据格式铁律</strong>：</p>
+<ol>
+<li><strong>原生列表转换</strong>：传入 <code class="inline-code">add_xaxis()</code> / <code class="inline-code">add_yaxis()</code> 的 Pandas <code class="inline-code">Series</code> 必须调用 <strong><code class="inline-code">.tolist()</code></strong>（日期先转为字符串列表 <code class="inline-code">.dt.strftime('%Y-%m-%d').tolist()</code>），防止浏览器渲染空白；</li>
+<li><strong>K 线四价严格排序</strong>：<code class="inline-code">Kline</code> 的 Y 轴数据必须是二维列表，且每条记录严格按 <strong><code class="inline-code">[open, close, lowest, highest]</code>（开盘、收盘、最低、最高）</strong> 顺序打包；</li>
+<li><strong>非直角坐标系图传参格式</strong>：<code class="inline-code">Liquid</code> 传 <strong><code class="inline-code">0~1</code> 区间小数列表</strong>（如 <code class="inline-code">[0.58]</code>），<code class="inline-code">Gauge</code> 传<strong>二元组列表</strong>（如 <code class="inline-code">[('正收益胜率', 58.4)]</code>）。</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>编号</th><th>PyEcharts 图表</th><th>核心类</th><th>交互特性与配置项亮点</th><th>股票业务分析价值</th></tr></thead><tbody><tr><td><strong>图 1</strong></td><td><strong>证券日 K 线图</strong></td><td><code class="inline-code">Kline</code></td><td><code class="inline-code">DataZoomOpts</code>（滑块+滚轮双缩放）+ <code class="inline-code">AxisOpts(is_scale=True)</code></td><td>精准复盘每日开/收/低/高四价博弈与阳线/阴线形态</td></tr><tr><td><strong>图 2</strong></td><td><strong>均线趋势折线图</strong></td><td><code class="inline-code">Line</code></td><td><code class="inline-code">TooltipOpts(trigger='axis')</code> 十字准星 + <code class="inline-code">MarkPointOpts</code>/<code class="inline-code">MarkLineOpts</code></td><td>对比收盘价与 <strong>MA5/MA20 均线</strong>，捕捉金叉/死叉买卖信号</td></tr><tr><td><strong>图 3</strong></td><td><strong>胜率水球图 / 达标仪表盘</strong></td><td><code class="inline-code">Liquid</code> / <code class="inline-code">Gauge</code></td><td>动态波浪液面 / 分段警戒刻度，直出单个核心 KPI 百分比</td><td>直观呈现<strong>正收益交易日占比（胜率）</strong>或年度目标达成率</td></tr><tr><td><strong>图 4</strong></td><td><strong>量价异动涟漪散点图</strong></td><td><code class="inline-code">EffectScatter</code></td><td>动态水波纹特效 + <code class="inline-code">AxisOpts(type_='value')</code> 双数值轴</td><td>高亮识别<strong>放量暴涨/放量暴跌的异动交易日</strong></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>四类交互图表与 <code class="inline-code">Tab</code> 大屏集成完整代码</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">import pandas as pd
+from pyecharts.charts import Kline, Line, Liquid, Gauge, EffectScatter, Tab
+from pyecharts import options as opts
+from pyecharts.globals import ThemeType
+
+  # 1. 读取作业 04 数据并转换为 PyEcharts 规范原生列表
+df = pd.read_excel(&#x27;stock_analysis_result.xlsx&#x27;, sheet_name=&#x27;单股明细&#x27;)
+dates = pd.to_datetime(df[&#x27;trade_date&#x27;]).dt.strftime(&#x27;%Y-%m-%d&#x27;).tolist()
+
+  # K 线图数据：严格按 [open, close, low, high] 顺序打包
+kline_data = df[[&#x27;open&#x27;, &#x27;close&#x27;, &#x27;low&#x27;, &#x27;high&#x27;]].values.tolist()
+
+  # 均线与收益率数据（Series 必须 .tolist()）
+close_list = df[&#x27;close&#x27;].round(2).tolist()
+ma5_list = df[&#x27;MA5&#x27;].round(2).tolist()
+ma20_list = df[&#x27;MA20&#x27;].round(2).tolist()
+vol_list = (df[&#x27;volume&#x27;] / 10000).round(2).tolist()  # 换算为万手
+ret_list = df[&#x27;ret&#x27;].round(2).tolist()
+
+  # 计算核心 KPI：正收益交易日占比（胜率，范围 0~1）
+win_rate = round(float((df[&#x27;ret&#x27;] &gt; 0).mean()), 4)
+
+  # ============================================================
+  # 图 ①：证券日 K 线图（Kline + DataZoomOpts 双重区域缩放）
+  # ============================================================
+kline_chart = (
+    Kline(init_opts=opts.InitOpts(theme=ThemeType.DARK, width=&#x27;1000px&#x27;, height=&#x27;520px&#x27;))
+    .add_xaxis(dates)
+    .add_yaxis(&#x27;日K线&#x27;, kline_data)
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;股票历史日 K 线交互图&#x27;, subtitle=&#x27;支持滑块拖动与鼠标滚轮缩放&#x27;),
+        xaxis_opts=opts.AxisOpts(name=&#x27;交易日期&#x27;, is_scale=True),
+        yaxis_opts=opts.AxisOpts(
+            name=&#x27;股价(元)&#x27;,
+            is_scale=True,  # 脱离 0 值比例，放大价格波动细节
+            splitarea_opts=opts.SplitAreaOpts(is_show=True, areastyle_opts=opts.AreaStyleOpts(opacity=1))
+        ),
+        tooltip_opts=opts.TooltipOpts(trigger=&#x27;axis&#x27;, axis_pointer_type=&#x27;cross&#x27;),
+        toolbox_opts=opts.ToolboxOpts(is_show=True),
+        datazoom_opts=[
+            opts.DataZoomOpts(is_show=True, type_=&#x27;slider&#x27;, range_start=50, range_end=100),
+            opts.DataZoomOpts(is_show=True, type_=&#x27;inside&#x27;)
+        ]
+    )
+)
+
+  # ============================================================
+  # 图 ②：收盘价与 MA5 / MA20 均线趋势折线图（Line）
+  # ============================================================
+line_chart = (
+    Line(init_opts=opts.InitOpts(theme=ThemeType.DARK, width=&#x27;1000px&#x27;, height=&#x27;520px&#x27;))
+    .add_xaxis(dates)
+    .add_yaxis(
+        &#x27;收盘价&#x27;, close_list, is_smooth=False,
+        markpoint_opts=opts.MarkPointOpts(data=[
+            opts.MarkPointItem(type_=&#x27;max&#x27;, name=&#x27;区间最高价&#x27;),
+            opts.MarkPointItem(type_=&#x27;min&#x27;, name=&#x27;区间最低价&#x27;)
+        ]),
+        markline_opts=opts.MarkLineOpts(data=[opts.MarkLineItem(type_=&#x27;average&#x27;, name=&#x27;均价线&#x27;)])
+    )
+    .add_yaxis(&#x27;5日均线(MA5)&#x27;, ma5_list, is_smooth=True, label_opts=opts.LabelOpts(is_show=False))
+    .add_yaxis(&#x27;20日均线(MA20)&#x27;, ma20_list, is_smooth=True, label_opts=opts.LabelOpts(is_show=False))
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;收盘价与多周期均线趋势图（MA5 / MA20）&#x27;),
+        xaxis_opts=opts.AxisOpts(name=&#x27;交易日期&#x27;),
+        yaxis_opts=opts.AxisOpts(name=&#x27;价格(元)&#x27;, is_scale=True),
+        tooltip_opts=opts.TooltipOpts(trigger=&#x27;axis&#x27;),
+        toolbox_opts=opts.ToolboxOpts(is_show=True),
+        datazoom_opts=[opts.DataZoomOpts(is_show=True, type_=&#x27;slider&#x27;)]
+    )
+)
+
+  # ============================================================
+  # 图 ③：正收益胜率水球图（Liquid）与达标仪表盘（Gauge）
+  # ============================================================
+liquid_chart = (
+    Liquid(init_opts=opts.InitOpts(theme=ThemeType.DARK, width=&#x27;700px&#x27;, height=&#x27;480px&#x27;))
+    .add(&#x27;正收益胜率&#x27;, [win_rate], shape=&#x27;circle&#x27;)  # 注意：必须传 0~1 小数列表
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;股票交易日正收益胜率（水球图）&#x27;, pos_left=&#x27;center&#x27;)
+    )
+)
+
+gauge_chart = (
+    Gauge(init_opts=opts.InitOpts(theme=ThemeType.DARK, width=&#x27;700px&#x27;, height=&#x27;480px&#x27;))
+    .add(&#x27;胜率评估&#x27;, [(&#x27;正收益占比&#x27;, round(win_rate * 100, 2))], split_number=10, radius=&#x27;80%&#x27;)
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;股票正收益达标仪表盘&#x27;, pos_left=&#x27;center&#x27;),
+        legend_opts=opts.LegendOpts(is_show=False)
+    )
+)
+
+  # ============================================================
+  # 图 ④：成交量 vs 日收益率涟漪散点图（EffectScatter）
+  # ============================================================
+scatter_chart = (
+    EffectScatter(init_opts=opts.InitOpts(theme=ThemeType.DARK, width=&#x27;1000px&#x27;, height=&#x27;520px&#x27;))
+    .add_xaxis(vol_list)
+    .add_yaxis(&#x27;交易日量价分布&#x27;, ret_list, symbol_size=12, label_opts=opts.LabelOpts(is_show=False))
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;成交量与日收益率异动涟漪散点图&#x27;),
+        xaxis_opts=opts.AxisOpts(name=&#x27;成交量(万手)&#x27;, type_=&#x27;value&#x27;, is_scale=True),
+        yaxis_opts=opts.AxisOpts(name=&#x27;日收益率(%)&#x27;, type_=&#x27;value&#x27;, is_scale=True),
+        tooltip_opts=opts.TooltipOpts(trigger=&#x27;item&#x27;, formatter=&#x27;{a}&lt;br/&gt;成交量:{b}万手&lt;br/&gt;收益率:{c}%&#x27;),
+        visualmap_opts=opts.VisualMapOpts(is_show=True, min_=-10, max_=10, dimension=1)
+    )
+)
+
+  # ============================================================
+  # 最终集成：使用 Tab() 选项卡大屏输出独立 HTML 交互网页
+  # ============================================================
+tab = Tab(page_title=&#x27;作业05 · 股票交易数据交互式分析大屏&#x27;)
+tab.add(kline_chart, &#x27;① 日K线走势&#x27;)
+tab.add(line_chart, &#x27;② 均线趋势分析&#x27;)
+tab.add(liquid_chart, &#x27;③ 胜率水球图&#x27;)
+tab.add(gauge_chart, &#x27;④ 达标仪表盘&#x27;)
+tab.add(scatter_chart, &#x27;⑤ 量价涟漪散点&#x27;)
+tab.render(&#x27;stock_viz_dashboard.html&#x27;)</pre>
+<div class="callout term"><p><strong>术语与组件速记</strong>：PyEcharts 三大组合容器对比——<strong><code class="inline-code">Tab()</code></strong>（选项卡切换，最适合多图单屏清爽汇报）、<strong><code class="inline-code">Page()</code></strong>（顺序平铺/可拖拽布局，适合长图文大屏）、<strong><code class="inline-code">Grid()</code></strong>（同一画布内并行排版，如上 K 线 + 下成交量联动）。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · 双库对比与选型</span></div>
+  <div class="qa-question"><p><strong>1. 在作业 05 股票交易数据可视化中，为什么要求同时使用 Matplotlib 与 PyEcharts 实现？请从底层引擎、输出格式、交互能力、美观与中文支持及典型场景五个维度对比二者的核心区别。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>双库并用的原因</strong>：Matplotlib 适合科研与统计探索（如精确拟合回归线、箱形图统计分析与高分辨率静态论文/报告插图）；PyEcharts 适合金融交互复盘与管理层汇报（如可缩放 K 线图、悬停数值提示、多页签 Web 大屏），二者互补覆盖完整商务分析闭环。</li>
+<li><strong>五维度核心对比</strong>：</li>
+<ul>
+<li><strong>底层引擎</strong>：Matplotlib 为 Python 原生绘图库（底层 C/Agg 渲染）；PyEcharts 基于纯 JavaScript 商业级图表库 <strong>ECharts</strong>。</li>
+<li><strong>输出格式</strong>：Matplotlib 输出静态图片（<code class="inline-code">.png</code>/<code class="inline-code">.jpg</code>/<code class="inline-code">.pdf</code>/<code class="inline-code">.svg</code>）；PyEcharts 输出<strong>交互式网页文件（<code class="inline-code">.html</code>）</strong>或 Notebook 内嵌图。</li>
+<li><strong>交互能力</strong>：Matplotlib 以静态图为主、交互弱；PyEcharts 支持<strong>鼠标悬停提示（Tooltip）、区域缩放（DataZoom）、图例开关、工具箱下载与视觉映射</strong>。</li>
+<li><strong>美观与中文支持</strong>：Matplotlib 默认偏学术，需手动配置 <code class="inline-code">rcParams</code> 中文字体与负号；PyEcharts 内置商业主题（<code class="inline-code">ThemeType</code>）、<strong>天然支持中文</strong>，内置 K 线/水球/仪表盘/漏斗/词云等商业图表。</li>
+<li><strong>典型场景</strong>：Matplotlib 用于统计分析与静态报告；PyEcharts 用于商业 BI 仪表板与 Web 交互汇报。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong>双库互补定位（1 分）；五个对比维度各占 1 分，答全且准确得满分（共 6 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · Matplotlib 规范与避坑</span></div>
+  <div class="qa-question"><p><strong>2. 在使用 Matplotlib 绘制股票“收盘价与成交量双轴组合图”和“日收益率直方图”时，请回答：（1）为何必须使用 <code class="inline-code">twinx()</code> 且图例需特别处理？（2）为何日收益率分布应选直方图而非柱形图？（3）列举 3 条 Matplotlib 代码规范红线。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong><code class="inline-code">twinx()</code> 与图例处理</strong>：收盘价（几十元）与成交量（数万至数百万手）<strong>量纲不同且数量级悬殊</strong>，共用单 Y 轴会导致小量级指标被压缩成直线无法观察；调用 <code class="inline-code">twinx()</code> 可创建共享 X 轴、独立右侧 Y 轴的次坐标系。主轴与次轴需<strong>分别调用 <code class="inline-code">ylabel()</code> 与 <code class="inline-code">legend()</code></strong>，且图例位置必须错开（如 <code class="inline-code">'upper left'</code> 与 <code class="inline-code">'upper right'</code>）防止重叠。</li>
+<li><strong>直方图 vs 柱形图</strong>：日收益率为<strong>连续型数值数据</strong>，直方图（<code class="inline-code">plt.hist()</code>）横轴为连续分箱区间（<code class="inline-code">bins</code>）、纵轴为频数、<strong>相邻矩形无间隙</strong>，适合观察偏态与尖峰厚尾分布；而柱形图（<code class="inline-code">plt.bar()</code>）用于离散类别大小对比、柱间有间隙，不适合表达连续概率分布。</li>
+<li><strong>三大代码规范红线</strong>：</li>
+<ul>
+<li>开头必写 <code class="inline-code">plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']</code> 与 <code class="inline-code">plt.rcParams['axes.unicode_minus'] = False</code> 防中文/负号乱码；</li>
+<li><strong><code class="inline-code">plt.savefig(..., dpi=300)</code> 必须写在 <code class="inline-code">plt.show()</code> 之前</strong>（否则保存空白图）；</li>
+<li>多子图排版调用 <code class="inline-code">plt.tight_layout()</code> 防标题/刻度重叠，且牢记 <code class="inline-code">subplot()</code> 索引从 <code class="inline-code">1</code> 开始。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong><code class="inline-code">twinx()</code> 量纲原因与双图例错位（2 分）；直方图连续无间隙 vs 柱形图离散有间隙（2 分）；3 条规范红线（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 · PyEcharts 数据格式与配置项</span></div>
+  <div class="qa-question"><p><strong>3. 使用 PyEcharts 为作业 04 的股票 DataFrame 绘制 <code class="inline-code">Kline</code> 日 K 线图、<code class="inline-code">Liquid</code> 胜率水球图并集成至 <code class="inline-code">Tab</code> 网页时，常见哪些数据格式与配置项易错点？请写出 4 点关键注意事项。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>Pandas <code class="inline-code">Series</code> 转换</strong>：不能直接将 DataFrame 的 <code class="inline-code">Series</code> 列传给 <code class="inline-code">add_xaxis()</code>/<code class="inline-code">add_yaxis()</code>，必须调用 <strong><code class="inline-code">.tolist()</code></strong>（日期列先 <code class="inline-code">.dt.strftime('%Y-%m-%d').tolist()</code>）转为 Python 原生列表，否则网页易渲染空白。</li>
+<li><strong>K 线图四价顺序</strong>：<code class="inline-code">Kline</code> 的 Y 轴二维列表每项必须严格按 <strong><code class="inline-code">[open, close, lowest, highest]</code>（开盘、收盘、最低、最高）</strong> 排序，若误写为“开高低收”会导致 K 线实体与影线完全失真。</li>
+<li><strong>K 线比例与缩放配置</strong>：在 <code class="inline-code">set_global_opts()</code> 中，Y 轴需设 <strong><code class="inline-code">AxisOpts(is_scale=True)</code></strong> 脱离 0 值比例以凸显股价波动，并配置 <strong><code class="inline-code">DataZoomOpts(type_='slider')</code> / <code class="inline-code">type_='inside'</code></strong> 支持长周期缩放浏览。</li>
+<li><strong>水球图数值与渲染</strong>：<code class="inline-code">Liquid</code> 的 <code class="inline-code">data</code> 必须传入 <strong><code class="inline-code">0~1</code> 之间的小数列表</strong>（如胜率 58% 传 <code class="inline-code">[0.58]</code>，传 <code class="inline-code">[58]</code> 会满屏溢出）；全部图表加入 <code class="inline-code">Tab().add(chart, '标签名')</code> 后，最后调用 <strong><code class="inline-code">tab.render('xxx.html')</code></strong> 生成独立可交互网页。</li>
+</ol>
+<p><strong>采分点：</strong><code class="inline-code">.tolist()</code> 转换（1.5 分）；K 线 <code class="inline-code">[open, close, lowest, highest]</code> 顺序（1.5 分）；<code class="inline-code">is_scale=True</code> 与 <code class="inline-code">DataZoomOpts</code>（1.5 分）；<code class="inline-code">Liquid</code> 小数范围与 <code class="inline-code">Tab.render()</code>（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">编程逻辑 · Matplotlib 综合实战</span></div>
+  <div class="qa-question"><p><strong>4. 请编写核心 Python 代码：基于作业 04 输出的 <code class="inline-code">df</code>（含 <code class="inline-code">trade_date</code>、<code class="inline-code">close</code>、<code class="inline-code">volume</code>、<code class="inline-code">ret</code>、<code class="inline-code">mkt_ret</code>），利用 <code class="inline-code">plt.subplots(1, 2, figsize=(12, 5))</code> 在同一画布中左侧绘制“收盘价与成交量双轴组合图”，右侧绘制“日收益率分布直方图（含 0% 参考线）”，并按规范保存为 300 dpi 的 PNG 图片。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import matplotlib.pyplot as plt
+
+  # 1. 全局中文与负号配置
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+  # 2. 创建 1 行 2 列子图画布
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+  # 左图：双轴量价组合图
+ax1 = axes[0]
+ax1.bar(df[&#x27;trade_date&#x27;], df[&#x27;volume&#x27;], color=&#x27;skyblue&#x27;, alpha=0.6, label=&#x27;成交量(手)&#x27;)
+ax1.set_xlabel(&#x27;交易日期&#x27;)
+ax1.set_ylabel(&#x27;成交量(手)&#x27;)
+ax1.legend(loc=&#x27;upper left&#x27;)
+
+ax1_r = ax1.twinx()
+ax1_r.plot(df[&#x27;trade_date&#x27;], df[&#x27;close&#x27;], color=&#x27;crimson&#x27;, linewidth=2, label=&#x27;收盘价(元)&#x27;)
+ax1_r.set_ylabel(&#x27;收盘价(元)&#x27;)
+ax1_r.legend(loc=&#x27;upper right&#x27;)
+ax1.set_title(&#x27;股票量价双轴组合图&#x27;)
+
+  # 右图：日收益率分布直方图
+ax2 = axes[1]
+ax2.hist(df[&#x27;ret&#x27;].dropna(), bins=20, color=&#x27;teal&#x27;, edgecolor=&#x27;white&#x27;, label=&#x27;日收益率频数&#x27;)
+ax2.axvline(0, color=&#x27;black&#x27;, linestyle=&#x27;--&#x27;, linewidth=1.2, label=&#x27;零收益线&#x27;)
+ax2.set_xlabel(&#x27;日收益率(%)&#x27;)
+ax2.set_ylabel(&#x27;频数&#x27;)
+ax2.set_title(&#x27;股票日收益率分布直方图&#x27;)
+ax2.legend(loc=&#x27;upper right&#x27;)
+ax2.grid(visible=True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;)
+
+  # 3. 防重叠排版，先保存后展示
+plt.tight_layout()
+plt.savefig(&#x27;stock_two_panel.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<p><strong>采分点：</strong>中文与负号全局配置（1.5 分）；<code class="inline-code">subplots(1, 2)</code> 布局与 <code class="inline-code">twinx()</code> 双轴及双图例错开（3 分）；直方图与 <code class="inline-code">axvline(0)</code> 及要素齐全（2 分）；<code class="inline-code">tight_layout()</code> + 先 <code class="inline-code">savefig(dpi=300)</code> 后 <code class="inline-code">show()</code>（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">编程逻辑 · PyEcharts K线与Tab集成</span></div>
+  <div class="qa-question"><p><strong>5. 请编写 PyEcharts 核心代码：基于 <code class="inline-code">df</code>（含 <code class="inline-code">trade_date</code>、<code class="inline-code">open</code>、<code class="inline-code">close</code>、<code class="inline-code">low</code>、<code class="inline-code">high</code>、<code class="inline-code">MA5</code>），分别构建带区域缩放的日 K 线图 <code class="inline-code">Kline</code> 与收盘价/MA5 对比折线图 <code class="inline-code">Line</code>，并使用 <code class="inline-code">Tab()</code> 集成为 <code class="inline-code">stock_tab.html</code> 输出。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import pandas as pd
+from pyecharts.charts import Kline, Line, Tab
+from pyecharts import options as opts
+from pyecharts.globals import ThemeType
+
+  # 1. 准备原生列表数据（K 线严格按 开、收、低、高 顺序）
+dates = pd.to_datetime(df[&#x27;trade_date&#x27;]).dt.strftime(&#x27;%Y-%m-%d&#x27;).tolist()
+k_data = df[[&#x27;open&#x27;, &#x27;close&#x27;, &#x27;low&#x27;, &#x27;high&#x27;]].values.tolist()
+close_y = df[&#x27;close&#x27;].round(2).tolist()
+ma5_y = df[&#x27;MA5&#x27;].round(2).tolist()
+
+  # 2. 构建日 K 线图（含脱离0值比例与双缩放）
+c_kline = (
+    Kline(init_opts=opts.InitOpts(theme=ThemeType.DARK))
+    .add_xaxis(dates)
+    .add_yaxis(&#x27;日K线&#x27;, k_data)
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;股票日 K 线图&#x27;),
+        yaxis_opts=opts.AxisOpts(name=&#x27;股价(元)&#x27;, is_scale=True),
+        tooltip_opts=opts.TooltipOpts(trigger=&#x27;axis&#x27;, axis_pointer_type=&#x27;cross&#x27;),
+        datazoom_opts=[opts.DataZoomOpts(type_=&#x27;slider&#x27;), opts.DataZoomOpts(type_=&#x27;inside&#x27;)]
+    )
+)
+
+  # 3. 构建收盘价与 MA5 均线折线图
+c_line = (
+    Line(init_opts=opts.InitOpts(theme=ThemeType.DARK))
+    .add_xaxis(dates)
+    .add_yaxis(&#x27;收盘价&#x27;, close_y)
+    .add_yaxis(&#x27;MA5均线&#x27;, ma5_y, is_smooth=True)
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&#x27;收盘价与 MA5 均线走势&#x27;),
+        yaxis_opts=opts.AxisOpts(name=&#x27;股价(元)&#x27;, is_scale=True),
+        tooltip_opts=opts.TooltipOpts(trigger=&#x27;axis&#x27;)
+    )
+)
+
+  # 4. 使用 Tab() 集成并渲染为 HTML
+tab = Tab(page_title=&#x27;股票交易交互分析&#x27;)
+tab.add(c_kline, &#x27;日K线图&#x27;)
+tab.add(c_line, &#x27;均线趋势&#x27;)
+tab.render(&#x27;stock_tab.html&#x27;)</pre>
+<p><strong>采分点：</strong><code class="inline-code">.tolist()</code> 与 <code class="inline-code">[open, close, low, high]</code> 打包（2 分）；<code class="inline-code">Kline</code> 配置 <code class="inline-code">is_scale=True</code> 与 <code class="inline-code">DataZoomOpts</code>（2.5 分）；<code class="inline-code">Line</code> 绑定双序列与全局配置（2 分）；<code class="inline-code">Tab().add()</code> 与 <code class="inline-code">.render('stock_tab.html')</code>（1.5 分）。</p></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 05 需求文档（原始 Word DOCX）</div>
+    <div class="dl-only-note">原件文件（05-股票交易数据分析可视化-- Matplotlib综合练习.docx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/05-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%8F%AF%E8%A7%86%E5%8C%96--%20Matplotlib%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.docx" download="05-股票交易数据分析可视化-- Matplotlib综合练习.docx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 05 文本版（Markdown）</div>
+    <div class="dl-only-note">原件文件（练习05-股票交易数据分析可视化-Matplotlib综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A005-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%8F%AF%E8%A7%86%E5%8C%96-Matplotlib%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习05-股票交易数据分析可视化-Matplotlib综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

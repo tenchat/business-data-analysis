@@ -640,9 +640,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
   
 /* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
 .mermaid .cluster rect {
-  fill: #f5f9ff !important;
-  stroke: #b8d4f5 !important;
-  stroke-width: 1.4px !important;
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
   rx: 12px !important;
   ry: 12px !important;
 }
@@ -650,8 +650,8 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
 .mermaid .cluster-label span,
 .mermaid .cluster-label p,
 .mermaid .cluster-label div {
-  color: #004999 !important;
-  fill: #004999 !important;
+  color: #003366 !important;
+  fill: #003366 !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
 }
@@ -684,8 +684,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
 <button class="nav-tab" type="button" data-target="tab2">✨ PyEcharts 交互可视化</button>
 <button class="nav-tab" type="button" data-target="tab3">📑 Excel 数据透视分析</button>
 <button class="nav-tab" type="button" data-target="tab4">🏆 60分案例五步满分模板</button>
-<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
-<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="tab5">💻 第12章配套源码精讲</button>
+<button class="nav-tab" type="button" data-target="tab6">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab7">📝 章节巩固练习</button>
 <button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
       </div>
       <div class="star-filter" aria-label="按重要程度筛选考点">
@@ -987,6 +988,177 @@ chart.render(&quot;图表配置项.html&quot;)</pre>
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
 <section class="section" id="section-tab5">
+<div class="card"><div class="callout tip"><p>本板块完整收纳教材第 12 章全部 <strong>7 个</strong> PyEcharts 交互可视化配套源码脚本（可在顶部「学习资料」栏直接查看任意 <code class="inline-code">.py</code> 原文件），逐一拆解 <code class="inline-code">InitOpts</code>、七大全局配置项及 6 类商业高频交互图表的标准写法。</p></div></div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>12.1 图表配置项（全局七件套 + 暗黑主题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">12.1 图表配置项.py</code></li>
+<li><strong>配置要点</strong>：</li>
+<ul>
+<li>初始化主题：<code class="inline-code">Bar(init_opts=opts.InitOpts(theme=ThemeType.DARK))</code>；</li>
+<li><code class="inline-code">set_global_opts(...)</code> 一站式配齐 <strong>7 大全局组件</strong>：<code class="inline-code">TitleOpts</code>（标题）、<code class="inline-code">AxisOpts</code>（X/Y 轴名与 <code class="inline-code">name_location</code>）、<code class="inline-code">TooltipOpts</code>（<code class="inline-code">formatter='{a}<br>{b}:{c}'</code> 提示框）、<code class="inline-code">LegendOpts</code>（图例显隐）、<code class="inline-code">ToolboxOpts</code>（工具箱导出/切换）、<code class="inline-code">VisualMapOpts</code>（颜色映射 <code class="inline-code">min_=0, max_=100</code>）、<code class="inline-code">DataZoomOpts</code>（滑块缩放 <code class="inline-code">type_='slider'</code>）。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 12.1 PyEcharts 主题初始化 + 七大全局配置项全集
+from pyecharts import options as opts
+from pyecharts.charts import Bar
+from pyecharts.globals import ThemeType
+
+x = [&#x27;连衣裙&#x27;, &#x27;短裤&#x27;, &#x27;运动套装&#x27;, &#x27;牛仔裤&#x27;, &#x27;针织衫&#x27;, &#x27;半身裙&#x27;, &#x27;衬衫&#x27;, &#x27;阔腿裤&#x27;, &#x27;打底裤&#x27;]
+y1 = [36, 56, 60, 78, 90, 20, 50, 70, 10]
+y2 = [16, 30, 50, 90, 45, 10, 60, 54, 40]
+
+chart = Bar(init_opts=opts.InitOpts(theme=ThemeType.DARK))
+chart.add_xaxis(x)
+chart.add_yaxis(&#x27;分店A&#x27;, y1)
+chart.add_yaxis(&#x27;分店B&#x27;, y2)
+chart.set_global_opts(
+    title_opts=opts.TitleOpts(title=&#x27;产品销售额对比图&#x27;, pos_left=&#x27;left&#x27;),
+    yaxis_opts=opts.AxisOpts(name=&#x27;销售业绩(元)&#x27;, name_location=&#x27;end&#x27;),
+    xaxis_opts=opts.AxisOpts(name=&#x27;产品&#x27;, name_location=&#x27;end&#x27;),
+    tooltip_opts=opts.TooltipOpts(is_show=True, formatter=&#x27;{a}&lt;br/&gt;{b}:{c}&#x27;,
+                                  background_color=&#x27;black&#x27;, border_width=15),
+    legend_opts=opts.LegendOpts(is_show=False),
+    toolbox_opts=opts.ToolboxOpts(is_show=True, orient=&#x27;horizontal&#x27;),
+    visualmap_opts=opts.VisualMapOpts(is_show=True, type_=&#x27;color&#x27;, min_=0, max_=100, orient=&#x27;vertical&#x27;),
+    datazoom_opts=opts.DataZoomOpts(is_show=True, type_=&#x27;slider&#x27;),
+)
+chart.render(&#x27;图表配置项.html&#x27;)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>12.2 漏斗图 &amp; 12.3 涟漪特效散点图</h2>
+    <span class="star-badge s4">★★★★☆ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">12.2 绘制漏斗图.py</code>、<code class="inline-code">12.3 绘制涟漪特效散点图.py</code></li>
+<li><strong>配置要点</strong>：</li>
+<ul>
+<li><strong>漏斗图（<code class="inline-code">Funnel</code>）</strong>：输入为 <code class="inline-code">data_pair = [i for i in zip(x, y)]</code>；通过 <code class="inline-code">sort_='ascending'</code> 可切换金字塔形，<code class="inline-code">gap=15</code> 调节各层间距，<code class="inline-code">label_opts=opts.LabelOpts(position='inside')</code> 将标签置入漏斗内部。</li>
+<li><strong>涟漪特效散点图（<code class="inline-code">EffectScatter</code>）</strong>：Pandas 列需先 <code class="inline-code">.tolist()</code> 转原生列表；数值型 X 轴必须显式指定 <code class="inline-code">xaxis_opts=opts.AxisOpts(type_='value')</code>（否则默认按类目轴等距排列），<code class="inline-code">symbol_size=15</code> 控制涟漪点大小。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 12.2 电商流量转化漏斗图（支持 sort_=&#x27;ascending&#x27; 与 gap 间距）
+import pyecharts.options as opts
+from pyecharts.charts import Funnel
+
+x = [&#x27;浏览商品&#x27;, &#x27;放入购物车&#x27;, &#x27;生成订单&#x27;, &#x27;支付订单&#x27;, &#x27;完成交易&#x27;]
+y = [1000, 900, 400, 360, 320]
+data = [i for i in zip(x, y)]
+(
+    Funnel()
+    .add(series_name=&#x27;人数&#x27;, data_pair=data, sort_=&#x27;ascending&#x27;, gap=15,
+         label_opts=opts.LabelOpts(is_show=True, position=&#x27;inside&#x27;),
+         tooltip_opts=opts.TooltipOpts(trigger=&#x27;item&#x27;, formatter=&#x27;{a}:{c}&#x27;))
+    .set_global_opts(title_opts=opts.TitleOpts(title=&#x27;电商网站流量转化漏斗图&#x27;, pos_left=&#x27;center&#x27;),
+                     legend_opts=opts.LegendOpts(is_show=False))
+    .render(&#x27;漏斗图.html&#x27;)
+)
+
+  # 12.3 客户购买力涟漪特效散点图（双数值轴 type_=&#x27;value&#x27;）
+import pandas as pd
+from pyecharts.charts import EffectScatter
+
+df = pd.read_excel(&#x27;客户购买力统计表.xlsx&#x27;)
+chart = EffectScatter()
+chart.add_xaxis(df[&#x27;年龄&#x27;].tolist())
+chart.add_yaxis(series_name=&#x27;年龄,消费金额(元)&#x27;, y_axis=df[&#x27;消费金额(元)&#x27;].tolist(),
+                label_opts=opts.LabelOpts(is_show=False), symbol_size=15)
+chart.set_global_opts(
+    title_opts=opts.TitleOpts(title=&#x27;客户购买力散点图&#x27;),
+    yaxis_opts=opts.AxisOpts(type_=&#x27;value&#x27;, name=&#x27;消费金额(元)&#x27;, name_location=&#x27;middle&#x27;, name_gap=40),
+    xaxis_opts=opts.AxisOpts(type_=&#x27;value&#x27;, name=&#x27;年龄&#x27;, name_location=&#x27;middle&#x27;, name_gap=40),
+    tooltip_opts=opts.TooltipOpts(trigger=&#x27;item&#x27;, formatter=&#x27;{a}:{c}&#x27;),
+)
+chart.render(&#x27;涟漪特效散点图.html&#x27;)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>12.4 水球图、12.5 仪表盘与 12.6 词云图</h2>
+    <span class="star-badge s4">★★★★☆ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">12.4 绘制水球图.py</code>、<code class="inline-code">12.5 绘制仪表盘.py</code>、<code class="inline-code">12.6 绘制词云图.py</code></li>
+<li><strong>配置要点</strong>：</li>
+<ul>
+<li><strong>水球图（<code class="inline-code">Liquid</code>）</strong>：<code class="inline-code">data=[a / t]</code> 传入 0~1 小数（可超 1 表示超额达成）；<code class="inline-code">shape='rect'</code> 改方形轮廓；多次 <code class="inline-code">.add(..., center=['20%', '50%'])</code> 可在同一画布横向并排多个 KPI 水球。</li>
+<li><strong>仪表盘（<code class="inline-code">Gauge</code>）</strong>：<code class="inline-code">data_pair=[('完成率', '62.25')]</code>，<code class="inline-code">split_number=10</code> 设 10 等分刻度，<code class="inline-code">radius='80%'</code> 控半径，<code class="inline-code">title_label_opts</code> 美化指标文字。</li>
+<li><strong>词云图（<code class="inline-code">WordCloud</code>）</strong>：<code class="inline-code">data_pair=[z for z in zip(name, value)]</code>，<code class="inline-code">word_size_range=[6, 66]</code> 控制字号区间，<code class="inline-code">shape='star'</code> 切换星形轮廓。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 12.4 多水球并排（也支持单水球 shape=&#x27;rect&#x27;）
+from pyecharts.charts import Liquid, Gauge, WordCloud
+
+liq = Liquid()
+liq.set_global_opts(title_opts=opts.TitleOpts(title=&#x27;产品销售业绩达成率&#x27;, pos_left=&#x27;center&#x27;))
+liq.add(series_name=&#x27;商品A&#x27;, data=[68 / 100], center=[&#x27;20%&#x27;, &#x27;50%&#x27;])
+liq.add(series_name=&#x27;商品B&#x27;, data=[120 / 100], center=[&#x27;50%&#x27;, &#x27;50%&#x27;])
+liq.add(series_name=&#x27;商品C&#x27;, data=[37 / 100], center=[&#x27;80%&#x27;, &#x27;50%&#x27;])
+liq.render(&#x27;水球图.html&#x27;)
+
+  # 12.5 KPI 完成率仪表盘
+gauge = Gauge()
+gauge.add(series_name=&#x27;业务指标&#x27;, data_pair=[(&#x27;完成率&#x27;, &#x27;62.25&#x27;)],
+          split_number=10, radius=&#x27;80%&#x27;,
+          title_label_opts=opts.LabelOpts(font_size=30, color=&#x27;red&#x27;, font_family=&#x27;Microsoft YaHei&#x27;))
+gauge.set_global_opts(legend_opts=opts.LegendOpts(is_show=False),
+                      tooltip_opts=opts.TooltipOpts(is_show=True, formatter=&#x27;{a}&lt;br/&gt;{b}:{c}%&#x27;))
+gauge.render(&#x27;仪表盘.html&#x27;)
+
+  # 12.6 电影票房词云图（shape=&#x27;star&#x27; 轮廓 + 字号范围）
+box_df = pd.read_excel(&#x27;电影票房统计.xlsx&#x27;)
+wc_data = [z for z in zip(box_df[&#x27;电影名称&#x27;], box_df[&#x27;总票房(亿元)&#x27;])]
+wc = WordCloud()
+wc.add(&#x27;总票房(亿元)&#x27;, data_pair=wc_data, shape=&#x27;star&#x27;, word_size_range=[6, 66])
+wc.set_global_opts(
+    title_opts=opts.TitleOpts(title=&#x27;电影票房分析&#x27;, title_textstyle_opts=opts.TextStyleOpts(font_size=30)),
+    tooltip_opts=opts.TooltipOpts(is_show=True),
+)
+wc.render(&#x27;词云图.html&#x27;)</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>12.7 K 线图（Tushare 采集 + 金融交互缩放）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">12.7 绘制K线图.py</code></li>
+<li><strong>必背顺序陷阱</strong>：PyEcharts <code class="inline-code">Kline</code> 的 <code class="inline-code">y</code> 数据每条记录必须严格按 <strong><code class="inline-code">[open, close, low, high]</code>（开盘、收盘、最低、最高）</strong> 顺序打包为二维列表 <code class="inline-code">[list(z) for z in zip(open, close, lowest, highest)]</code>！</li>
+<li><strong>交互配置</strong>：坐标轴开 <code class="inline-code">is_scale=True</code>（脱离 0 刻度自适应价格区间），Y 轴加 <code class="inline-code">SplitAreaOpts</code> 分隔阴影，配合 <code class="inline-code">datazoom_opts=[opts.DataZoomOpts(type_='inside')]</code> 实现滚轮/拖拽缩放十年历史股价。</li>
+</ul>
+<pre class="ascii-diagram">  # 12.7 获取股票历史行情并绘制交互式 K 线图
+import tushare as ts
+import pandas as pd
+from pyecharts import options as opts
+from pyecharts.charts import Kline
+
+ts.get_k_data(&#x27;000005&#x27;, start=&#x27;2010-01-01&#x27;, end=&#x27;2020-01-01&#x27;).to_excel(&#x27;股价数据.xlsx&#x27;, index=False)
+
+data = pd.read_excel(&#x27;股价数据.xlsx&#x27;)
+x = list(data[&#x27;date&#x27;])
+  # 注意 Kline 固定顺序：[open, close, low, high]
+y = [list(z) for z in zip(data[&#x27;open&#x27;], data[&#x27;close&#x27;], data[&#x27;low&#x27;], data[&#x27;high&#x27;])]
+
+chart = Kline()
+chart.add_xaxis(x)
+chart.add_yaxis(&#x27;股价&#x27;, y)
+chart.set_global_opts(
+    xaxis_opts=opts.AxisOpts(is_scale=True),
+    yaxis_opts=opts.AxisOpts(
+        is_scale=True,
+        splitarea_opts=opts.SplitAreaOpts(is_show=True, areastyle_opts=opts.AreaStyleOpts(opacity=1)),
+    ),
+    datazoom_opts=[opts.DataZoomOpts(type_=&#x27;inside&#x27;)],
+    title_opts=opts.TitleOpts(title=&#x27;股价走势图&#x27;),
+)
+chart.render(&#x27;K线图.html&#x27;)</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab6">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1101,7 +1273,7 @@ liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
 </ol></div>
 </article>
 </section>
-<section class="section" id="section-tab6">
+<section class="section" id="section-tab7">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1239,7 +1411,25 @@ print(f&quot;高危机器清单:\n{alert_machines}\n批量与次品率相关: r=
 <section class="section" id="section-raw-materials">
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 第8章 PyEcharts 数据可视化编程</div>
+    <div class="pdf-name">📝 第8章 PyEcharts 数据可视化编程（原始 PPTX）</div>
+    <div class="dl-only-note">原件文件（Python-Chapter 08 - PyEcharts数据可视化编程.pptx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/Python-Chapter%2008%20-%20PyEcharts%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E7%BC%96%E7%A8%8B.pptx" download="Python-Chapter 08 - PyEcharts数据可视化编程.pptx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 Excel 数据分析练习（原始 Word DOC）</div>
+    <div class="dl-only-note">原件文件（Excel 数据分析练习.doc）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/Excel%20%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E7%BB%83%E4%B9%A0.doc" download="Excel 数据分析练习.doc">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第8章 文本版（Markdown）</div>
     <div class="dl-only-note">原件文件（08-PyEcharts数据可视化编程.md）</div>
   </div>
   <div class="pdf-actions">
@@ -1248,20 +1438,65 @@ print(f&quot;高危机器清单:\n{alert_machines}\n批量与次品率相关: r=
 </div>
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 练习06 短视频平台数据综合分析</div>
-    <div class="dl-only-note">原件文件（练习06-短视频平台数据综合分析.md）</div>
+    <div class="pdf-name">📝 第12章源码：12.1 图表配置项.py</div>
+    <div class="dl-only-note">原件文件（12.1 图表配置项.py）</div>
   </div>
   <div class="pdf-actions">
-    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A006-%E7%9F%AD%E8%A7%86%E9%A2%91%E5%B9%B3%E5%8F%B0%E6%95%B0%E6%8D%AE%E7%BB%BC%E5%90%88%E5%88%86%E6%9E%90.md" download="练习06-短视频平台数据综合分析.md">↓ 下载 / 打开原件</a>
+    <a class="pdf-btn primary" href="../code/ch12/12.1%20%E5%9B%BE%E8%A1%A8%E9%85%8D%E7%BD%AE%E9%A1%B9.py" download="12.1 图表配置项.py">↓ 下载 / 打开原件</a>
   </div>
 </div>
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 练习07 Excel 数据分析练习</div>
-    <div class="dl-only-note">原件文件（练习07-Excel数据分析练习.md）</div>
+    <div class="pdf-name">📝 第12章源码：12.2 绘制漏斗图.py</div>
+    <div class="dl-only-note">原件文件（12.2 绘制漏斗图.py）</div>
   </div>
   <div class="pdf-actions">
-    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A007-Excel%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E7%BB%83%E4%B9%A0.md" download="练习07-Excel数据分析练习.md">↓ 下载 / 打开原件</a>
+    <a class="pdf-btn primary" href="../code/ch12/12.2%20%E7%BB%98%E5%88%B6%E6%BC%8F%E6%96%97%E5%9B%BE.py" download="12.2 绘制漏斗图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第12章源码：12.3 绘制涟漪特效散点图.py</div>
+    <div class="dl-only-note">原件文件（12.3 绘制涟漪特效散点图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch12/12.3%20%E7%BB%98%E5%88%B6%E6%B6%9F%E6%BC%AA%E7%89%B9%E6%95%88%E6%95%A3%E7%82%B9%E5%9B%BE.py" download="12.3 绘制涟漪特效散点图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第12章源码：12.4 绘制水球图.py</div>
+    <div class="dl-only-note">原件文件（12.4 绘制水球图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch12/12.4%20%E7%BB%98%E5%88%B6%E6%B0%B4%E7%90%83%E5%9B%BE.py" download="12.4 绘制水球图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第12章源码：12.5 绘制仪表盘.py</div>
+    <div class="dl-only-note">原件文件（12.5 绘制仪表盘.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch12/12.5%20%E7%BB%98%E5%88%B6%E4%BB%AA%E8%A1%A8%E7%9B%98.py" download="12.5 绘制仪表盘.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第12章源码：12.6 绘制词云图.py</div>
+    <div class="dl-only-note">原件文件（12.6 绘制词云图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch12/12.6%20%E7%BB%98%E5%88%B6%E8%AF%8D%E4%BA%91%E5%9B%BE.py" download="12.6 绘制词云图.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第12章源码：12.7 绘制K线图.py</div>
+    <div class="dl-only-note">原件文件（12.7 绘制K线图.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch12/12.7%20%E7%BB%98%E5%88%B6K%E7%BA%BF%E5%9B%BE.py" download="12.7 绘制K线图.py">↓ 下载 / 打开原件</a>
   </div>
 </div>
 </section>

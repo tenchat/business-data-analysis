@@ -1,0 +1,1305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>作业 01 · 成绩管理系统（Python 基础语法综合练习）</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #003366 !important;
+  fill: #003366 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="hw1">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">HW 01 · 综合实战</span>
+        <span class="hero-star-pill s4">★★★★☆ 关联 Unit 01 + Unit 02</span>
+      </div>
+      <h1>作业 01 · 成绩管理系统（Python 基础语法综合练习）</h1>
+      <div class="hero-tags"><span class="hero-tag">🧱 关联 Unit 01 基础语法</span>
+        <span class="hero-tag">📁 关联 Unit 02 函数与文件</span>
+        <span class="hero-tag">💾 三表持久化</span>
+        <span class="hero-tag">📝 期末案例建模练手</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 作业总览与知识点关联</button>
+<button class="nav-tab" type="button" data-target="tab2">🗂️ 需求与三表数据结构</button>
+<button class="nav-tab" type="button" data-target="tab3">💻 核心模块编程逻辑与伪代码</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 作业考点自测</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业定位与期末大题映射</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout tip"><p><strong>实战价值提示</strong>：《作业 01 · 成绩管理系统》是本课程<strong>第一个全链路系统设计与编程综合实战</strong>，直接对应期末闭卷笔试 <strong>60 分商业案例分析与系统设计大题</strong>的标准范式——涵盖<strong>需求拆解 → 文件/内存双层数据结构设计 → 完整性约束校验 → 核心模块精细伪代码（30 分）→ 统计汇总输出</strong>。吃透本作业，即可打通 Unit 01（基础语法与组合数据类型）与 Unit 02（函数、文件与异常处理）的全部实战壁垒。</p></div>
+<h4>系统四大模块与三表持久化联动架构</h4>
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph MOD[&quot;四大核心业务模块（窗口 Tkinter / 网页 Flask·Django 任选）&quot;]
+    direction LR
+    M1[&quot;1. 学生信息管理&lt;br/&gt;增删改查 / 学号不可改&quot;]:::s4
+    M2[&quot;2. 课程信息管理&lt;br/&gt;增删改查 / 课程号不可改&quot;]:::s4
+    M3[&quot;3. 成绩信息管理&lt;br/&gt;选课 / 批量录入与暂存 / 补录 / 单删&quot;]:::s5
+    M4[&quot;4. 统计分析模块&lt;br/&gt;个人成绩单 / 课程五级分段统计&quot;]:::s5
+  end
+
+  subgraph DB[&quot;同目录相对路径持久化层（TXT 内部格式 · *.dat / *.csv）&quot;]
+    direction LR
+    F1[(&quot;student.dat&lt;br/&gt;主键：学号(8位)&quot;)]:::db
+    F2[(&quot;course.dat&lt;br/&gt;主键：课程号(8位)&quot;)]:::db
+    F3[(&quot;score.dat&lt;br/&gt;复合键：(学号, 课程号)&quot;)]:::db
+  end
+
+  M1 &lt;--&gt;|&quot;增删改即刻写盘&quot;| F1
+  M2 &lt;--&gt;|&quot;增删改即刻写盘&quot;| F2
+  M3 &lt;--&gt;|&quot;外键校验 + 读写&quot;| F3
+  F1 -.-&gt;|&quot;校验学号/姓名存在&quot;| M3
+  F2 -.-&gt;|&quot;校验课程号/名称存在&quot;| M3
+  F1 --&gt;|&quot;关联专业/学院&quot;| M4
+  F2 --&gt;|&quot;关联学分&quot;| M4
+  F3 --&gt;|&quot;聚合计算/五级分桶&quot;| M4
+
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef db fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.5px,color:#092627,font-weight:bold</div></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>与前置知识点显式关联表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>作业业务环节</th><th>关联单元</th><th>精确对应前置知识点</th><th>本作业中的落地方式</th></tr></thead><tbody><tr><td><strong>编码格式与字段校验</strong></td><td><strong>Unit 01</strong></td><td>字符串 <code class="inline-code">str</code> 切片、<code class="inline-code">len()</code>、<code class="inline-code">isdigit()</code>、<code class="inline-code">startswith()</code>、成员检测 <code class="inline-code">in</code></td><td>校验 8 位学号（前 4 位年份 + 后 4 位顺序号）、8 位课程号前缀（<code class="inline-code">JCKC/ZYBX/ZYXX/BYSJ</code>）、性别（<code class="inline-code">男/女/M/F</code>）</td></tr><tr><td><strong>内存核心容器设计</strong></td><td><strong>Unit 01</strong></td><td>字典 <code class="inline-code">dict</code>、不可变元组 <code class="inline-code">tuple</code>、列表 <code class="inline-code">list</code></td><td><code class="inline-code">students</code>/<code class="inline-code">courses</code> 用字典嵌套字典实现 O(1) 主键检索；<code class="inline-code">scores</code> 用不可变元组 <code class="inline-code">(学号, 课程号)</code> 作复合键天然防重复选课</td></tr><tr><td><strong>查询筛选与五级统计</strong></td><td><strong>Unit 01</strong></td><td><code class="inline-code">if-elif-else</code> 分支、<code class="inline-code">for</code>/<code class="inline-code">while</code> 循环、列表推导式、<code class="inline-code">max()</code>/<code class="inline-code">min()</code>/<code class="inline-code">sum()</code></td><td>按专业/学院批量查学生、个人成绩单极值与均分、课程五级分段（优秀/良好/中等/及格/不及格）人数统计</td></tr><tr><td><strong>成绩单与统计表对齐</strong></td><td><strong>Unit 01</strong></td><td>字符串 <code class="inline-code">format()</code> 格式控制标记（对齐、宽度、<code class="inline-code">.2f</code> 定点小数）</td><td>输出定点 2 位小数成绩、对齐打印个人成绩单与课程分段人数表</td></tr><tr><td><strong>模块化与参数设计</strong></td><td><strong>Unit 02</strong></td><td>函数 <code class="inline-code">def</code> 封装、参数传递、多返回值（元组解包）、局部变量与作用域</td><td>将增删改查、选课、批量录入、统计分析拆分为高内聚独立函数，返回 <code class="inline-code">(ok, msg)</code> 状态元组</td></tr><tr><td><strong>三表文件持久化</strong></td><td><strong>Unit 02</strong></td><td>文件读写 <code class="inline-code">open()</code>、<code class="inline-code">with</code> 上下文管理器、<code class="inline-code">r</code>/<code class="inline-code">w</code> 模式、<code class="inline-code">utf-8</code> 编码、<code class="inline-code">csv</code> 模块与相对路径</td><td>读写同目录下的 <code class="inline-code">student.dat</code>、<code class="inline-code">course.dat</code>、<code class="inline-code">score.dat</code>；所有增删改操作<strong>即刻生效写回文件</strong></td></tr><tr><td><strong>容错与输入健壮性</strong></td><td><strong>Unit 02</strong></td><td><code class="inline-code">try-except-else-finally</code> 异常处理（<code class="inline-code">FileNotFoundError</code>、<code class="inline-code">ValueError</code>、<code class="inline-code">KeyError</code>）</td><td>首次启动数据文件不存在时自动初始化空表；捕获非法数字成绩（非浮点或超出 <code class="inline-code">0~100</code>）防止程序崩溃</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>总体工程与界面规范</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <ul>
+<li><strong>存储格式与路径</strong>：所有数据保存在数据文件中，文件内部为 <strong>TXT 纯文本格式</strong>（推荐逗号分隔），文件名后缀统一为 <code class="inline-code"><em>.dat</code>（或 <code class="inline-code"></em>.csv</code>），即 <code class="inline-code">student.dat</code>、<code class="inline-code">course.dat</code>、<code class="inline-code">score.dat</code>；整个系统存于同一文件夹，<strong>文件路径必须使用相对路径</strong>（如 <code class="inline-code">./student.dat</code>）。</li>
+<li><strong>实时持久化原则</strong>：学生、课程、成绩的<strong>增加、删除、修改结果必须即刻生效保存在数据文件中</strong>；数据查询既可将数据文件装入内存检索，也可直接逐行检索数据文件。</li>
+<li><strong>编程界面要求（二选一）</strong>：</li>
+<ol>
+<li><strong>窗口桌面界面</strong>：如 Python 内置 <code class="inline-code">Tkinter</code> 图形界面；</li>
+<li><strong>网页 Web 界面</strong>：如 Python <code class="inline-code">Django</code>、<code class="inline-code">Flask</code>、<code class="inline-code">Pyramid</code> 等 Web 框架。</li>
+</ol>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>一、持久化文件三表结构规范（<code class="inline-code"><em>.dat</code> / <code class="inline-code"></em>.csv</code>）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 学生数据表（<code class="inline-code">student.dat</code>）</h4>
+<div class="table-wrap"><table><thead><tr><th>字段名</th><th>数据类型与长度</th><th>主键 / 约束</th><th>业务规则与示例</th></tr></thead><tbody><tr><td><strong>学号</strong></td><td>字符型（8 位）</td><td><strong>主键（不可修改）</strong></td><td>前 4 位为入学年份 + 后 4 位为顺序号，如 <code class="inline-code">20200001</code></td></tr><tr><td><strong>姓名</strong></td><td>字符型（20 位）</td><td>必填</td><td>中英文均可，如 <code class="inline-code">李中华</code></td></tr><tr><td><strong>性别</strong></td><td>字符型（4 位）</td><td>枚举约束</td><td>仅允许 <code class="inline-code">男</code>/<code class="inline-code">女</code> 或 <code class="inline-code">M</code>/<code class="inline-code">F</code></td></tr><tr><td><strong>出生日期</strong></td><td>日期型（10 位）</td><td>格式约束</td><td><code class="inline-code">YYYY-MM-DD</code>，如 <code class="inline-code">2002-05-01</code></td></tr><tr><td><strong>专业</strong></td><td>字符型（20 位）</td><td>必填</td><td>支持按专业批量查询所有学生（列表展示）</td></tr><tr><td><strong>学院</strong></td><td>字符型（20 位）</td><td>必填</td><td>支持按学院批量查询所有学生（列表展示）</td></tr></tbody></table></div>
+<h4>2. 课程数据表（<code class="inline-code">course.dat</code>）</h4>
+<div class="table-wrap"><table><thead><tr><th>字段名</th><th>数据类型与长度</th><th>主键 / 约束</th><th>业务规则与示例</th></tr></thead><tbody><tr><td><strong>课程号</strong></td><td>字符型（8 位）</td><td><strong>主键（不可修改）</strong></td><td>前 4 位为课程类别代号 + 后 4 位顺序号，如 <code class="inline-code">ZYBX0001</code></td></tr><tr><td><strong>课程名称</strong></td><td>字符型（20 位）</td><td>必填</td><td>中英文均可，如 <code class="inline-code">C语言程序设计</code>；支持按课程名查询</td></tr><tr><td><strong>学分</strong></td><td>整型（<code class="inline-code">int</code>）</td><td>正整数约束</td><td>参与学生个人成绩单输出（如 <code class="inline-code">4</code>）</td></tr></tbody></table></div>
+<div class="callout tip"><p><strong>课程号前 4 位类别代号清单（必背）</strong>：</p>
+<ul>
+<li><code class="inline-code">JCKC</code>：基础课程</li>
+<li><code class="inline-code">ZYBX</code>：专业必修</li>
+<li><code class="inline-code">ZYXX</code>：专业选修</li>
+<li><code class="inline-code">BYSJ</code>：毕业设计</li>
+</ul></div>
+<h4>3. 成绩数据表（<code class="inline-code">score.dat</code>）</h4>
+<div class="table-wrap"><table><thead><tr><th>字段名</th><th>数据类型与长度</th><th>键与参照完整性约束</th><th>业务规则与示例</th></tr></thead><tbody><tr><td><strong>学号</strong></td><td>字符型（8 位）</td><td><strong>复合主键 + 外键</strong></td><td>必须在 <code class="inline-code">student.dat</code> 中存在，且与姓名一致；<strong>修改成绩时不可修改</strong></td></tr><tr><td><strong>姓名</strong></td><td>字符型（20 位）</td><td>冗余外键一致</td><td>必须与学生表中对应学号的姓名一致</td></tr><tr><td><strong>课程号</strong></td><td>字符型（8 位）</td><td><strong>复合主键 + 外键</strong></td><td>必须在 <code class="inline-code">course.dat</code> 中存在，且与课程名称一致；<strong>修改成绩时不可修改</strong></td></tr><tr><td><strong>课程名称</strong></td><td>字符型（20 位）</td><td>冗余外键一致</td><td>必须与课程表中对应课程号的课程名称一致</td></tr><tr><td><strong>成绩</strong></td><td>定点实数（2 位小数）</td><td>数值区间约束</td><td>保留 2 位小数（如 <code class="inline-code">92.50</code>）；选课后待录阶段可暂为空（<code class="inline-code">None</code> / <code class="inline-code">""</code>）</td></tr><tr><td><strong>日期</strong></td><td>日期型（10 位）</td><td>自动/手动更新</td><td>记录<strong>成绩录入时或最后一次修改时的日期</strong>（<code class="inline-code">YYYY-MM-DD</code>）</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>二、业务完整性与操作红线约束</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>约束类别</th><th>核心业务红线</th><th>违背后果与防御措施</th></tr></thead><tbody><tr><td><strong>主键不可变性</strong></td><td>学生表<strong>学号不可改</strong>；课程表<strong>课程号不可改</strong>；成绩表<strong>学生和课程信息不可改</strong>（只能改成绩并更新日期）</td><td>防止三表关联断裂；更新函数接口禁止修改主键值</td></tr><tr><td><strong>外键存在性校验</strong></td><td>写入或补录 <code class="inline-code">score.dat</code> 前，必须校验 <code class="inline-code">(学号, 姓名)</code> 在学生表存在、<code class="inline-code">(课程号, 课程名称)</code> 在课程表存在</td><td>杜绝“幽灵学生/幽灵课程”脏数据；优先按学号/课程号从主表自动带出姓名/课程名</td></tr><tr><td><strong>删除保护规则</strong></td><td>成绩信息删除<strong>一次只能删除一条，不支持批量删除</strong>（须同时输入学号和课程号精准定位）</td><td>防止误操作清空整门课成绩；删除学生/课程前建议检查 <code class="inline-code">score.dat</code> 是否存在关联记录</td></tr><tr><td><strong>即刻持久化</strong></td><td>任何增、删、改完成后立即将最新数据写回对应 <code class="inline-code">.dat</code> 文件</td><td>防止程序异常退出导致内存修改丢失</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>三、内存运行层数据结构选型（Python 组合类型）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="callout tip"><p><strong>期末大题拿分要点</strong>：不仅要写出文件表字段，还要明确<strong>内存加载后的 Python 容器选型及理由</strong>。</p></div>
+<pre class="ascii-diagram">  # 1. 学生表内存结构：字典嵌套字典 {学号: {属性字典}}
+  # 理由：以 8 位学号为键，实现 O(1) 主键查重、修改与删除
+students = {
+    &quot;20200001&quot;: {
+        &quot;name&quot;: &quot;李中华&quot;,
+        &quot;gender&quot;: &quot;男&quot;,
+        &quot;birth&quot;: &quot;2002-05-01&quot;,
+        &quot;major&quot;: &quot;信息管理&quot;,
+        &quot;college&quot;: &quot;经管学院&quot;
+    }
+}
+
+  # 2. 课程表内存结构：字典嵌套字典 {课程号: {属性字典}}
+courses = {
+    &quot;ZYBX0001&quot;: {
+        &quot;course_name&quot;: &quot;C语言程序设计&quot;,
+        &quot;credit&quot;: 4
+    }
+}
+
+  # 3. 成绩/选课表内存结构：以不可变元组 (学号, 课程号) 为复合主键的字典
+  # 理由：元组可哈希，天然保证“同一学生同一课程”唯一性，防止重复选课
+scores = {
+    (&quot;20200001&quot;, &quot;ZYBX0001&quot;): {
+        &quot;stu_id&quot;: &quot;20200001&quot;,
+        &quot;stu_name&quot;: &quot;李中华&quot;,
+        &quot;course_id&quot;: &quot;ZYBX0001&quot;,
+        &quot;course_name&quot;: &quot;C语言程序设计&quot;,
+        &quot;score&quot;: 92.50,          # 选课未录入成绩时为 None
+        &quot;date&quot;: &quot;2026-06-20&quot;
+    }
+}</pre>
+<h4>两种数据查询模式对比</h4>
+<div class="table-wrap"><table><thead><tr><th>查询方式</th><th>实现机制</th><th>优点</th><th>缺点与适用场景</th></tr></thead><tbody><tr><td><strong>装入内存查询（推荐）</strong></td><td>启动时将 <code class="inline-code">.dat</code> 全部读入 <code class="inline-code">dict</code>，查询直接遍历内存字典</td><td>检索速度极快（主键 O(1)），便于多表联合统计分析</td><td>占用少量内存；适用于中小型教务数据与高频交互</td></tr><tr><td><strong>直接检索数据文件</strong></td><td>每次查询 <code class="inline-code">with open()</code> 逐行扫描 <code class="inline-code">.dat</code> 匹配条件</td><td>内存占用恒为 O(1)，始终读取磁盘最新状态</td><td>磁盘 I/O 频繁，多表联查代码繁琐；适用于超大日志文件</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<div class="card"><div class="callout exam"><p><strong>写作规范</strong>：以下 4 个核心模块均按期末 <strong>30 分编程逻辑/伪代码大题</strong>高分标准编写，包含<strong>参数校验、外键联动、边界处理、文件即刻持久化与格式化输出</strong>。</p></div></div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>模块一：数据加载与持久化保存（相对路径 + 异常处理）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">import csv
+import os
+from datetime import date
+
+  # 统一相对路径常量（三表均与程序同目录）
+STU_FILE = &quot;student.dat&quot;
+CRS_FILE = &quot;course.dat&quot;
+SCR_FILE = &quot;score.dat&quot;
+
+def load_students(filepath=STU_FILE):
+    students = {}
+    if not os.path.exists(filepath):
+        return students
+    try:
+        with open(filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                sid = row[&quot;stu_id&quot;].strip()
+                students[sid] = {
+                    &quot;name&quot;: row[&quot;name&quot;].strip(),
+                    &quot;gender&quot;: row[&quot;gender&quot;].strip(),
+                    &quot;birth&quot;: row[&quot;birth&quot;].strip(),
+                    &quot;major&quot;: row[&quot;major&quot;].strip(),
+                    &quot;college&quot;: row[&quot;college&quot;].strip(),
+                }
+    except (OSError, KeyError) as e:
+        print(f&quot;读取学生文件失败：{e}&quot;)
+    return students
+
+def save_students(students, filepath=STU_FILE):
+    fields = [&quot;stu_id&quot;, &quot;name&quot;, &quot;gender&quot;, &quot;birth&quot;, &quot;major&quot;, &quot;college&quot;]
+    with open(filepath, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for sid, info in students.items():
+            writer.writerow({&quot;stu_id&quot;: sid, **info})
+
+def load_courses(filepath=CRS_FILE):
+    courses = {}
+    if not os.path.exists(filepath):
+        return courses
+    with open(filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        for row in csv.DictReader(f):
+            cid = row[&quot;course_id&quot;].strip()
+            courses[cid] = {
+                &quot;course_name&quot;: row[&quot;course_name&quot;].strip(),
+                &quot;credit&quot;: int(row[&quot;credit&quot;])
+            }
+    return courses
+
+def save_courses(courses, filepath=CRS_FILE):
+    fields = [&quot;course_id&quot;, &quot;course_name&quot;, &quot;credit&quot;]
+    with open(filepath, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for cid, info in courses.items():
+            writer.writerow({&quot;course_id&quot;: cid, **info})
+
+def load_scores(filepath=SCR_FILE):
+    scores = {}
+    if not os.path.exists(filepath):
+        return scores
+    with open(filepath, &quot;r&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        for row in csv.DictReader(f):
+            key = (row[&quot;stu_id&quot;].strip(), row[&quot;course_id&quot;].strip())
+            raw_score = row[&quot;score&quot;].strip()
+            scores[key] = {
+                &quot;stu_id&quot;: key[0],
+                &quot;stu_name&quot;: row[&quot;stu_name&quot;].strip(),
+                &quot;course_id&quot;: key[1],
+                &quot;course_name&quot;: row[&quot;course_name&quot;].strip(),
+                &quot;score&quot;: round(float(raw_score), 2) if raw_score != &quot;&quot; else None,
+                &quot;date&quot;: row[&quot;date&quot;].strip()
+            }
+    return scores
+
+def save_scores(scores, filepath=SCR_FILE):
+    fields = [&quot;stu_id&quot;, &quot;stu_name&quot;, &quot;course_id&quot;, &quot;course_name&quot;, &quot;score&quot;, &quot;date&quot;]
+    with open(filepath, &quot;w&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;) as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for rec in scores.values():
+            out = rec.copy()
+            out[&quot;score&quot;] = f&quot;{rec[&#x27;score&#x27;]:.2f}&quot; if rec[&quot;score&quot;] is not None else &quot;&quot;
+            writer.writerow(out)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>模块二：学生与课程信息管理（增删改查 + 编码校验）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <pre class="ascii-diagram">VALID_COURSE_PREFIX = (&quot;JCKC&quot;, &quot;ZYBX&quot;, &quot;ZYXX&quot;, &quot;BYSJ&quot;)
+
+  # ---------- 1. 学生信息增删改查 ----------
+def add_student(students, stu_id, name, gender, birth, major, college):
+    # 校验：学号 8 位数字（前4位入学年份+后4位顺序号）、主键唯一、性别合法
+    if len(stu_id) != 8 or not stu_id.isdigit():
+        return False, &quot;学号必须为 8 位数字（前4位年份+后4位顺序号）&quot;
+    if stu_id in students:
+        return False, f&quot;学号 {stu_id} 已存在&quot;
+    if gender not in (&quot;男&quot;, &quot;女&quot;, &quot;M&quot;, &quot;F&quot;):
+        return False, &quot;性别仅允许 男/女 或 M/F&quot;
+    students[stu_id] = {
+        &quot;name&quot;: name, &quot;gender&quot;: gender, &quot;birth&quot;: birth,
+        &quot;major&quot;: major, &quot;college&quot;: college
+    }
+    save_students(students)   # 即刻写盘生效
+    return True, &quot;学生录入成功&quot;
+
+def update_student(students, stu_id, **new_fields):
+    if stu_id not in students:
+        return False, &quot;学生不存在&quot;
+    # 硬约束：学号不可修改，仅允许更新其余属性字段
+    allowed = {&quot;name&quot;, &quot;gender&quot;, &quot;birth&quot;, &quot;major&quot;, &quot;college&quot;}
+    for k, v in new_fields.items():
+        if k in allowed and v is not None:
+            students[stu_id][k] = v
+    save_students(students)
+    return True, &quot;学生信息修改成功&quot;
+
+def delete_student(students, scores, stu_id):
+    if stu_id not in students:
+        return False, &quot;学生不存在&quot;
+    # 参照完整性保护：若成绩表存在关联记录则阻止删除
+    if any(sid == stu_id for sid, _ in scores):
+        return False, &quot;该学生存在选课/成绩记录，禁止直接删除&quot;
+    del students[stu_id]
+    save_students(students)
+    return True, &quot;学生删除成功&quot;
+
+def query_students(students, field, keyword):
+    # 支持：field=&#x27;name&#x27;（按姓名查单个）、field=&#x27;major&#x27;（按专业查列表）、field=&#x27;college&#x27;（按学院查列表）
+    return [{&quot;stu_id&quot;: sid, **info}
+            for sid, info in students.items() if info.get(field) == keyword]
+
+  # ---------- 2. 课程信息增删改查 ----------
+def add_course(courses, course_id, course_name, credit):
+    # 校验：课程号 8 位（前4位类别代号 + 后4位数字顺序号）、学分为正整数
+    if len(course_id) != 8 or course_id[:4] not in VALID_COURSE_PREFIX or not course_id[4:].isdigit():
+        return False, &quot;课程号格式错误（示例：ZYBX0001）&quot;
+    if course_id in courses:
+        return False, f&quot;课程号 {course_id} 已存在&quot;
+    if not isinstance(credit, int) or credit &lt;= 0:
+        return False, &quot;学分必须为正整数&quot;
+    courses[course_id] = {&quot;course_name&quot;: course_name, &quot;credit&quot;: credit}
+    save_courses(courses)
+    return True, &quot;课程录入成功&quot;
+
+def update_course(courses, course_id, course_name=None, credit=None):
+    if course_id not in courses:
+        return False, &quot;课程不存在&quot;
+    # 硬约束：课程号不可修改
+    if course_name is not None:
+        courses[course_id][&quot;course_name&quot;] = course_name
+    if credit is not None:
+        courses[course_id][&quot;credit&quot;] = int(credit)
+    save_courses(courses)
+    return True, &quot;课程修改成功&quot;
+
+def query_course_by_name(courses, course_name):
+    for cid, info in courses.items():
+        if info[&quot;course_name&quot;] == course_name:
+            return {&quot;course_id&quot;: cid, **info}
+    return None</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>模块三：选课管理、批量/补录成绩与单条删除</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">  # ---------- 1. 学生视角选课信息管理 ----------
+def enroll_courses_for_student(students, courses, scores, stu_id, selected_cids):
+    if stu_id not in students:
+        return False, &quot;学号在学生表中不存在&quot;
+    stu_name = students[stu_id][&quot;name&quot;]
+    added = 0
+    for cid in selected_cids:
+        if cid not in courses:
+            continue
+        key = (stu_id, cid)
+        if key not in scores:   # 元组主键防重复选课
+            scores[key] = {
+                &quot;stu_id&quot;: stu_id,
+                &quot;stu_name&quot;: stu_name,
+                &quot;course_id&quot;: cid,
+                &quot;course_name&quot;: courses[cid][&quot;course_name&quot;],
+                &quot;score&quot;: None,
+                &quot;date&quot;: &quot;&quot;
+            }
+            added += 1
+    save_scores(scores)
+    return True, f&quot;选课提交成功，新增 {added} 门课程&quot;
+
+  # ---------- 2. 按课程批量录入成绩（支持暂存 SAVE） ----------
+def batch_input_scores(courses, scores, course_name):
+    # Step 1：按课程名称自动检索课程号
+    crs = query_course_by_name(courses, course_name)
+    if crs is None:
+        print(&quot;课程号不存在，请重新输入课程名称！&quot;)
+        return False
+    cid = crs[&quot;course_id&quot;]
+    today = date.today().isoformat()   # 默认当前日期 YYYY-MM-DD
+
+    # Step 2：检索所有选修该课程的学生记录
+    enrolled_keys = [k for k in scores if k[1] == cid]
+    if not enrolled_keys:
+        print(f&quot;课程 {cid} ({course_name}) 暂无选课学生&quot;)
+        return False
+
+    print(f&quot;=== 正在录入 [{cid}] {course_name} 成绩（输入 SAVE 可暂存退出）===&quot;)
+    for key in enrolled_keys:
+        rec = scores[key]
+        while True:
+            raw = input(f&quot;学号 {rec[&#x27;stu_id&#x27;]} 姓名 {rec[&#x27;stu_name&#x27;]} 成绩：&quot;).strip()
+            if raw.upper() == &quot;SAVE&quot;:
+                save_scores(scores)    # 暂存已录入成绩
+                print(&quot;已暂存当前已录入成绩，下次可继续录入。&quot;)
+                return True
+            try:
+                val = round(float(raw), 2)
+                if not (0 &lt;= val &lt;= 100):
+                    raise ValueError(&quot;成绩超出 0~100 范围&quot;)
+                rec[&quot;score&quot;] = val
+                rec[&quot;date&quot;] = today
+                break
+            except ValueError:
+                print(&quot;输入无效，请输入 0~100 的数字或 SAVE 暂存。&quot;)
+
+    # Step 3：全部录入完毕，提交写盘
+    save_scores(scores)
+    print(&quot;该课程成绩批量提交成功！&quot;)
+    return True
+
+  # ---------- 3. 补录单个学生成绩（严格外键校验） ----------
+def supplement_score(students, courses, scores, stu_id, course_id, score_val, record_date=None):
+    if stu_id not in students or course_id not in courses:
+        return False, &quot;外键校验失败：学号或课程号在主表中不存在&quot;
+    try:
+        val = round(float(score_val), 2)
+        if not (0 &lt;= val &lt;= 100):
+            return False, &quot;成绩必须在 0~100 之间&quot;
+    except ValueError:
+        return False, &quot;成绩必须为合法数字&quot;
+    key = (stu_id, course_id)
+    scores[key] = {
+        &quot;stu_id&quot;: stu_id,
+        &quot;stu_name&quot;: students[stu_id][&quot;name&quot;],
+        &quot;course_id&quot;: course_id,
+        &quot;course_name&quot;: courses[course_id][&quot;course_name&quot;],
+        &quot;score&quot;: val,
+        &quot;date&quot;: record_date or date.today().isoformat()
+    }
+    save_scores(scores)
+    return True, &quot;补录成绩成功&quot;
+
+  # ---------- 4. 成绩修改（仅改成绩与日期） &amp; 单条删除（禁批量） ----------
+def update_score(scores, stu_id, course_id, new_score):
+    key = (stu_id, course_id)
+    if key not in scores:
+        return False, &quot;未找到该条成绩记录&quot;
+    scores[key][&quot;score&quot;] = round(float(new_score), 2)
+    scores[key][&quot;date&quot;] = date.today().isoformat()   # 刷新最后修改日期
+    save_scores(scores)
+    return True, &quot;成绩修改成功&quot;
+
+def delete_single_score(scores, stu_id, course_id):
+    # 需求红线：一次只能删除一条成绩，不支持批量删除
+    key = (stu_id, course_id)
+    if key not in scores:
+        return False, &quot;未找到该条成绩记录&quot;
+    del scores[key]
+    save_scores(scores)
+    return True, &quot;单条成绩删除成功&quot;
+
+  # ---------- 5. 三维成绩查询（按课程 / 按学生 / 按学生+课程） ----------
+def query_scores(scores, stu_key=None, course_key=None):
+    result = []
+    for rec in scores.values():
+        match_stu = (stu_key is None or rec[&quot;stu_id&quot;] == stu_key or rec[&quot;stu_name&quot;] == stu_key)
+        match_crs = (course_key is None or rec[&quot;course_id&quot;] == course_key or rec[&quot;course_name&quot;] == course_key)
+        if match_stu and match_crs:
+            result.append(rec)
+    return result</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>模块四：个人成绩单与课程五级分段统计分析</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <pre class="ascii-diagram">  # ---------- 1. 学生个人成绩单（含最高/最低/总平均分） ----------
+def student_transcript(courses, scores, stu_key):
+    # 筛选该学生所有已录入成绩的记录
+    recs = [r for r in scores.values()
+            if (r[&quot;stu_id&quot;] == stu_key or r[&quot;stu_name&quot;] == stu_key) and r[&quot;score&quot;] is not None]
+    if not recs:
+        print(f&quot;提示：未查询到学生 [{stu_key}] 的有效成绩记录。&quot;)
+        return None
+
+    print(&quot;-&quot; * 58)
+    print(&quot;{:&lt;10}{:&lt;18}{:&lt;6}{:&lt;8}{:&lt;12}&quot;.format(&quot;课程号&quot;, &quot;课程名称&quot;, &quot;学分&quot;, &quot;成绩&quot;, &quot;日期&quot;))
+    print(&quot;-&quot; * 58)
+    for r in recs:
+        credit = courses[r[&quot;course_id&quot;]][&quot;credit&quot;]   # 关联课程表取学分
+        print(&quot;{:&lt;10}{:&lt;18}{:&lt;6}{:&lt;8.2f}{:&lt;12}&quot;.format(
+            r[&quot;course_id&quot;], r[&quot;course_name&quot;], credit, r[&quot;score&quot;], r[&quot;date&quot;]))
+    print(&quot;-&quot; * 58)
+
+    max_rec = max(recs, key=lambda x: x[&quot;score&quot;])
+    min_rec = min(recs, key=lambda x: x[&quot;score&quot;])
+    avg_score = sum(r[&quot;score&quot;] for r in recs) / len(recs)
+    print(f&quot;最高成绩：{max_rec[&#x27;course_name&#x27;]}（{max_rec[&#x27;score&#x27;]:.2f}）&quot;)
+    print(f&quot;最低成绩：{min_rec[&#x27;course_name&#x27;]}（{min_rec[&#x27;score&#x27;]:.2f}）&quot;)
+    print(f&quot;总平均成绩：{avg_score:.2f}&quot;)
+    return {&quot;max&quot;: max_rec, &quot;min&quot;: min_rec, &quot;avg&quot;: round(avg_score, 2)}
+
+  # ---------- 2. 课程成绩统计分析（明细表 + 五级分段人数统计） ----------
+def course_score_analysis(students, scores, course_key):
+    recs = [r for r in scores.values()
+            if (r[&quot;course_id&quot;] == course_key or r[&quot;course_name&quot;] == course_key) and r[&quot;score&quot;] is not None]
+    if not recs:
+        print(f&quot;提示：课程 [{course_key}] 暂无有效成绩记录。&quot;)
+        return None
+
+    # 输出明细表（关联学生表获取专业、学院）
+    print(&quot;-&quot; * 74)
+    print(&quot;{:&lt;10}{:&lt;10}{:&lt;14}{:&lt;14}{:&lt;8}{:&lt;12}&quot;.format(
+        &quot;学号&quot;, &quot;姓名&quot;, &quot;专业&quot;, &quot;学院&quot;, &quot;成绩&quot;, &quot;日期&quot;))
+    print(&quot;-&quot; * 74)
+    for r in recs:
+        s_info = students[r[&quot;stu_id&quot;]]
+        print(&quot;{:&lt;10}{:&lt;10}{:&lt;14}{:&lt;14}{:&lt;8.2f}{:&lt;12}&quot;.format(
+            r[&quot;stu_id&quot;], r[&quot;stu_name&quot;], s_info[&quot;major&quot;], s_info[&quot;college&quot;], r[&quot;score&quot;], r[&quot;date&quot;]))
+
+    # 五级分段统计：优秀&gt;=90 / 良好80-89 / 中等70-79 / 及格60-69 / 不及格&lt;60
+    levels = {
+        &quot;优秀（90以上）&quot;: 0,
+        &quot;良好（80-89）&quot;: 0,
+        &quot;中等（70-79）&quot;: 0,
+        &quot;及格（60-69）&quot;: 0,
+        &quot;不及格（60以下）&quot;: 0
+    }
+    for r in recs:
+        s = r[&quot;score&quot;]
+        if s &gt;= 90:
+            levels[&quot;优秀（90以上）&quot;] += 1
+        elif s &gt;= 80:
+            levels[&quot;良好（80-89）&quot;] += 1
+        elif s &gt;= 70:
+            levels[&quot;中等（70-79）&quot;] += 1
+        elif s &gt;= 60:
+            levels[&quot;及格（60-69）&quot;] += 1
+        else:
+            levels[&quot;不及格（60以下）&quot;] += 1
+
+    print(&quot;-&quot; * 30)
+    print(&quot;{:&lt;18}{}&quot;.format(&quot;成绩等级&quot;, &quot;人数&quot;))
+    print(&quot;-&quot; * 30)
+    for lvl, cnt in levels.items():
+        print(&quot;{:&lt;18}{}&quot;.format(lvl, cnt))
+    return levels</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">作业自测 1 · 外键校验与主键不可变性</span></div>
+  <div class="qa-question"><p><strong>1. 在《成绩管理系统》三表架构中，为什么规定学生表“学号不可修改”、课程表“课程号不可修改”，且写入 <code class="inline-code">score.dat</code> 前必须执行外键存在性校验？删除学生记录时应如何保护数据一致性？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>主键不可修改的原因</strong>：学号和课程号是跨表关联的唯一标识（主键），<code class="inline-code">score.dat</code> 通过学号与课程号引用学生表与课程表。若允许直接修改主表主键，会导致 <code class="inline-code">score.dat</code> 中的历史成绩变成无法关联的“孤儿记录”，破坏三表参照完整性。</li>
+<li><strong>外键存在性校验的作用</strong>：确保成绩表中录入或补录的 <code class="inline-code">(学号, 姓名)</code> 真实存在于 <code class="inline-code">student.dat</code>、<code class="inline-code">(课程号, 课程名称)</code> 真实存在于 <code class="inline-code">course.dat</code>，从源头杜绝错录、幻读和统计汇总（如联表查学分、专业、学院）时触发 <code class="inline-code">KeyError</code>。</li>
+<li><strong>删除保护策略</strong>：删除学生或课程前，应先检索 <code class="inline-code">scores</code> 中是否存在对应 <code class="inline-code">stu_id</code> 或 <code class="inline-code">course_id</code> 的选课/成绩记录；若存在则<strong>拒绝删除并提示</strong>（限制删除），或经二次确认后级联清理关联记录。</li>
+</ol>
+<p><strong>采分点：</strong>主键作为跨表关联标识不可改（2 分）；外键校验防脏数据与联表 <code class="inline-code">KeyError</code>（2 分）；删除前检查关联记录的保护机制（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">作业自测 2 · 内存数据结构选型</span></div>
+  <div class="qa-question"><p><strong>2. 成绩管理系统内存运行阶段，为什么推荐用“字典嵌套字典”存储学生表和课程表，而用“以 <code class="inline-code">(学号, 课程号)</code> 元组为键的字典”存储成绩表，而不是全部用列表（<code class="inline-code">list</code>）存储？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>检索与查重效率</strong>：列表按学号或课程号查找、查重、修改、删除都需要线性扫描，时间复杂度为 O(n)；字典底层基于哈希表，以学号/课程号为键可实现 <strong>O(1)</strong> 常数级精准定位与主键查重。</li>
+<li><strong>复合主键防重复选课</strong>：成绩表由“学生 + 课程”共同决定唯一记录。Python <strong>元组（<code class="inline-code">tuple</code>）不可变且可哈希</strong>，将 <code class="inline-code">(stu_id, course_id)</code> 作为字典键，可天然防止同一学生重复选修同一门课程，同时也支持 O(1) 精准修改单条成绩或执行“一次仅删一条成绩”的删除规则。</li>
+</ol>
+<p><strong>采分点：</strong>列表 O(n) 与字典 O(1) 哈希查找效率对比（2 分）；元组不可变可哈希特性（2 分）；复合键天然防重复选课与精准单条删改（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">作业自测 3 · 五级分段统计边界与逻辑</span></div>
+  <div class="qa-question"><p><strong>3. 编写课程成绩五级分段统计逻辑时，某同学将分支写成 <code class="inline-code">if s &gt; 90 ... elif s &gt; 80 ... elif s &gt; 70 ... elif s &gt; 60 ... else ...</code>，请指出其中的边界缺陷并给出正确写法；若某学生选了课但尚未录入成绩（<code class="inline-code">score</code> 为 <code class="inline-code">None</code>），统计时应如何处理？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>边界缺陷</strong>：使用严格大于 <code class="inline-code">&gt;</code> 会导致 <strong>90、80、70、60 四个临界分数全部掉入下一档</strong>（例如 60.00 分会被误判为“不及格”，90.00 分会被误判为“良好”）。正确写法必须使用<strong>闭区间 <code class="inline-code">&gt;=</code></strong>：<code class="inline-code">s &gt;= 90</code>（优秀）、<code class="inline-code">elif s &gt;= 80</code>（良好）、<code class="inline-code">elif s &gt;= 70</code>（中等）、<code class="inline-code">elif s &gt;= 60</code>（及格）、<code class="inline-code">else</code>（不及格）。</li>
+<li><strong>空成绩边界处理</strong>：在筛选该课程记录阶段，必须先过滤 <code class="inline-code">r["score"] is not None</code>（只统计已录入有效成绩的学生），否则执行 <code class="inline-code">s &gt;= 90</code> 会抛出 <code class="inline-code">TypeError: '&gt;=' not supported between instances of 'NoneType' and 'int'</code>；同时若过滤后有效列表为空，需提前提示“暂无成绩记录”并 <code class="inline-code">return</code>，避免后续求平均分触发 <code class="inline-code">ZeroDivisionError</code>。</li>
+</ol>
+<p><strong>采分点：</strong>指出 <code class="inline-code">&gt;</code> 导致 90/80/70/60 临界值降档错误并改为 <code class="inline-code">&gt;=</code>（3 分）；过滤 <code class="inline-code">None</code> 防 <code class="inline-code">TypeError</code> 及空列表防除零错误（3 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">作业自测 4 · 文件持久化与异常处理</span></div>
+  <div class="qa-question"><p>**4. 作业要求数据文件内部为 TXT 格式、后缀为 <code class="inline-code">*.dat</code>，使用相对路径同目录存放，且“增删改结果即刻生效”。请说明用 Python 实现该持久化机制时的 4 个关键工程要点。**</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>相对路径定位</strong>：直接使用 <code class="inline-code">"student.dat"</code> 等相对路径（或基于 <code class="inline-code">os.path.dirname(__file__)</code> 拼接），确保整个系统文件夹拷贝到任意电脑均可直接运行，不依赖绝对盘符路径。</li>
+<li><strong><code class="inline-code">with</code> 上下文管理器与编码统一</strong>：所有读写均使用 <code class="inline-code">with open(path, mode, encoding="utf-8", newline="") as f</code>，保证异常退出时自动关闭文件句柄、防止中文字段乱码及 Windows 下 <code class="inline-code">csv</code> 写入产生多余空行。</li>
+<li><strong>增删改即刻写盘</strong>：在 <code class="inline-code">add_<em></code>、<code class="inline-code">update_</em></code>、<code class="inline-code">delete_<em></code> 及批量录入的 <code class="inline-code">SAVE</code> 暂存分支末尾立即调用 <code class="inline-code">save_</em>()</code> 将最新内存字典序列化写回 <code class="inline-code">.dat</code> 文件，防止断电或崩溃丢失数据。</li>
+<li><strong>冷启动与异常容错</strong>：加载文件前先用 <code class="inline-code">os.path.exists()</code> 判断或捕获 <code class="inline-code">FileNotFoundError</code>，首次运行无文件时安全返回空字典 <code class="inline-code">{}</code> 而非报错崩溃。</li>
+</ol>
+<p><strong>采分点：</strong>相对路径可移植性（1.5 分）；<code class="inline-code">with</code> + <code class="inline-code">utf-8</code> 编码规范（1.5 分）；增删改/暂存即刻写盘（1.5 分）；文件不存在冷启动容错（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">作业自测 5 · 批量录入暂存与个人成绩单联表逻辑</span></div>
+  <div class="qa-question"><p><strong>5. 简述“按课程批量录入成绩（支持暂存）”与“学生个人成绩单”两个功能的数据流转步骤，指出各自需要关联哪几张数据表。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>按课程批量录入成绩（关联 <code class="inline-code">course.dat</code> + <code class="inline-code">score.dat</code>）</strong>：</li>
+<ul>
+<li>第一步：输入或选择课程名称，检索 <code class="inline-code">course.dat</code> 自动带出课程号；若不存在则提示重新输入。</li>
+<li>第二步：按课程号筛选 <code class="inline-code">score.dat</code> 中所有已选修该课程的学生学号与姓名列表。</li>
+<li>第三步：逐一输入成绩（校验 0~100 并保留 2 位小数），自动填充当前系统日期；若中途触发“暂存（<code class="inline-code">SAVE</code>）”，立即将当前已录进度写回 <code class="inline-code">score.dat</code> 并退出，全部录完后最终提交写盘。</li>
+</ul>
+<li><strong>学生个人成绩单（关联 <code class="inline-code">score.dat</code> + <code class="inline-code">course.dat</code>）</strong>：</li>
+<ul>
+<li>第一步：按学号或姓名从 <code class="inline-code">score.dat</code> 筛选该学生所有已录入成绩的记录。</li>
+<li>第二步：逐条按 <code class="inline-code">course_id</code> 关联 <code class="inline-code">course.dat</code> 查出对应<strong>学分</strong>，按“课程号、课程名称、学分、成绩、日期”格式输出成绩明细表。</li>
+<li>第三步：基于筛选出的有效成绩列表计算并输出<strong>最高成绩课程及分数、最低成绩课程及分数、总平均成绩</strong>（保留 2 位小数）。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong>批量录入关联两表及“查课→列选课生→暂存/提交”流程（3 分）；个人成绩单关联两表取学分及三项统计指标输出（3 分）。</p></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 01 需求文档（原始 Word DOCX）</div>
+    <div class="dl-only-note">原件文件（01-成绩管理系统-python基础语法部分综合练习.docx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/01-%E6%88%90%E7%BB%A9%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E9%83%A8%E5%88%86%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.docx" download="01-成绩管理系统-python基础语法部分综合练习.docx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 01 文本版（Markdown）</div>
+    <div class="dl-only-note">原件文件（练习01-成绩管理系统-Python基础语法综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A001-%E6%88%90%E7%BB%A9%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F-Python%E5%9F%BA%E7%A1%80%E8%AF%AD%E6%B3%95%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习01-成绩管理系统-Python基础语法综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

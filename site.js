@@ -53,32 +53,92 @@ const units = [
   {
     id: '5',
     badge: 'Ch06',
-    title: 'Pandas 数据分析与统计检验',
+    title: 'Pandas 数据分析与统计检验（含第6章源码）',
     file: 'unit/5.html',
     icon: '05',
     stars: '★★★★★ 压轴核心',
     core: true,
-    desc: 'Series/DataFrame 与 loc/iloc、缺失/重复/异常值清洗、merge/groupby/pivot_table、时间序列 resample/rolling、相关性/t检验/ANOVA/回归。'
+    desc: 'Series/DataFrame 与清洗透视、时间序列、相关性/t检验/ANOVA/回归，内含第6章全部 10 个配套 Python 源码精讲。'
   },
   {
     id: '6',
     badge: 'Ch07',
-    title: 'Matplotlib 数据可视化编程',
+    title: 'Matplotlib 可视化编程（含第11章源码）',
     file: 'unit/6.html',
     icon: '06',
     stars: '★★★★☆ 呈现关键',
     core: false,
-    desc: 'Figure/Axes/Axis/Artist 四层架构、中文与负号 rcParams 配置、13 类图表 API 与五大商务分析目标选型、双轴组合图与多子图。'
+    desc: '四层架构、中文与负号配置、13 类图表 API 与五大商务选型，内含第11章全部 17 个配套 Matplotlib 源码精讲。'
   },
   {
     id: '7',
     badge: 'Ch08+案例',
-    title: 'PyEcharts、Excel 与 60 分大题模板',
+    title: 'PyEcharts、Excel 与大题模板（含第12章源码）',
     file: 'unit/7.html',
     icon: '07',
     stars: '★★★★★ 决胜大题',
     core: true,
-    desc: 'PyEcharts 链式调用与全局/系列配置项、漏斗/词云/水球/仪表盘/K线图、Excel 数据透视表、期末 60 分案例五步满分伪代码模板。'
+    desc: 'PyEcharts 配置项与高级图表、Excel 数据透视表、60 分案例五步模板，内含第12章全部 7 个 PyEcharts 源码精讲。'
+  },
+  {
+    id: 'hw1',
+    badge: '作业 01',
+    title: '综合实战 01 · 成绩管理系统（Python 基础）',
+    file: 'unit/hw1.html',
+    icon: 'W1',
+    stars: '★★★★☆ 关联 U1+U2',
+    core: false,
+    desc: '关联 Unit 01 基础语法与 Unit 02 文件操作：student/course/score 三表持久化、增删改查、选课批录与五级分段统计。'
+  },
+  {
+    id: 'hw2',
+    badge: '作业 02',
+    title: '综合实战 02 · 上市公司分红数据爬虫',
+    file: 'unit/hw2.html',
+    icon: 'W2',
+    stars: '★★★★★ 关联 U3+U2',
+    core: true,
+    desc: '关联 Unit 03 网络爬虫与 Unit 02 存储：东方财富分红与基本信息双表爬取、“10转4/10派5.5”正则数值化与多选查询。'
+  },
+  {
+    id: 'hw3',
+    badge: '作业 03',
+    title: '综合实战 03 · 地区 GDP 分析与线性方程组',
+    file: 'unit/hw3.html',
+    icon: 'W3',
+    stars: '★★★★☆ 关联 U4',
+    core: false,
+    desc: '关联 Unit 04 NumPy：2015–2021 GDP 矩阵 argsort 联动排名、矢量化增长率写 Excel、转置直方图与线性方程组秩判定求解。'
+  },
+  {
+    id: 'hw4',
+    badge: '作业 04',
+    title: '综合实战 04 · 股票交易数据分析处理',
+    file: 'unit/hw4.html',
+    icon: 'W4',
+    stars: '★★★★★ 关联 U5',
+    core: true,
+    desc: '关联 Unit 05 Pandas 与第 6 章源码：Tushare/东方财富数据获取、Excel 清洗预处理、相关性/t 检验/ANOVA/回归评估。'
+  },
+  {
+    id: 'hw5',
+    badge: '作业 05',
+    title: '综合实战 05 · 股票交易数据可视化',
+    file: 'unit/hw5.html',
+    icon: 'W5',
+    stars: '★★★★☆ 关联 U6+U7',
+    core: false,
+    desc: '关联 Unit 06/07 与作业 04：分别使用 Matplotlib（4+图）与 PyEcharts（4+图+Tab大屏）实现要素齐全的多维股票可视化。'
+  },
+  {
+    id: 'hw6',
+    badge: '作业 06',
+    title: '综合实战 06 · 短视频平台数据综合分析',
+    file: 'unit/hw6.html',
+    icon: 'W6',
+    stars: '★★★★★ 压轴大题原型',
+    core: true,
+    desc: '串联全书 Unit 01–07：500+账号与10000+视频采集、描述/相关/对比/时间/词云全链路分析与网页集成，直击期末 60 分大题。'
   },
   {
     id: 'mindmap',

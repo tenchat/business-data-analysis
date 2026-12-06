@@ -640,9 +640,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
   
 /* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
 .mermaid .cluster rect {
-  fill: #f5f9ff !important;
-  stroke: #b8d4f5 !important;
-  stroke-width: 1.4px !important;
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
   rx: 12px !important;
   ry: 12px !important;
 }
@@ -650,8 +650,8 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
 .mermaid .cluster-label span,
 .mermaid .cluster-label p,
 .mermaid .cluster-label div {
-  color: #004999 !important;
-  fill: #004999 !important;
+  color: #003366 !important;
+  fill: #003366 !important;
   font-size: 14.5px !important;
   font-weight: 700 !important;
 }
@@ -684,8 +684,9 @@ body.recite-mode .page-wrap .qa-answer strong.revealed {
 <button class="nav-tab" type="button" data-target="tab2">🧹 数据结构与清洗预处理</button>
 <button class="nav-tab" type="button" data-target="tab3">🔄 合并分组透视与时间序列</button>
 <button class="nav-tab" type="button" data-target="tab4">📈 统计检验与回归分析</button>
-<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
-<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="tab5">💻 第6章配套源码精讲</button>
+<button class="nav-tab" type="button" data-target="tab6">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab7">📝 章节巩固练习</button>
 <button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
       </div>
       <div class="star-filter" aria-label="按重要程度筛选考点">
@@ -1007,6 +1008,212 @@ pred = reg.predict([[50, 20, 60]])                          # 预算优化预测
 <div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
 </section>
 <section class="section" id="section-tab5">
+<div class="card"><div class="callout tip"><p>本板块完整收纳教材第 6 章全部 <strong>10 个</strong>配套 Python 实战脚本（可在顶部「学习资料」栏直接打开原始 <code class="inline-code">.py</code> 文件），涵盖数据采集与合并、相关性与 <span class="math-inline">t</span> 检验、手写与调用 <code class="inline-code">statsmodels</code> 实现单/双因素方差分析、描述性统计分布可视化及一元/多元线性回归。</p></div></div>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>一、股价获取与合并（6.1.1–6.1.2）</h2>
+    <span class="star-badge s4">★★★★☆ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">6.1.1 获取股价数据.py</code>、<code class="inline-code">6.1.2 合并股价数据.py</code></li>
+<li><strong>核心 API 与参数要点</strong>：</li>
+<ul>
+<li><code class="inline-code">tushare.get_hist_data(code, start, end, ktype)</code>：获取个股/指数历史行情（<code class="inline-code">ktype='5'</code> 为 5 分钟 K 线）；<code class="inline-code">get_realtime_quotes()</code> 获取实时分笔；<code class="inline-code">get_tick_data(code, date, src='tt')</code> 获取历史分笔；<code class="inline-code">get_index()</code> 获取大盘指数列表。</li>
+<li><code class="inline-code">pd.set_option('display.max_columns', None)</code>：取消 Pandas 打印列数折叠。</li>
+<li><code class="inline-code">df.rename(columns={'old': 'new'})</code>：对同名收盘价列重命名，避免合并后自动加 <code class="inline-code">_x</code> / <code class="inline-code">_y</code> 后缀。</li>
+<li><code class="inline-code">pd.merge(stock, stock1, on='date', how='inner')</code>：按交易日期做<strong>内连接</strong>，对齐两只标的的共同交易日；导出时设 <code class="inline-code">index=False</code> 去除默认行索引。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 6.1.1 获取股价数据（Tushare 常用行情接口速览）
+import tushare as ts
+import pandas as pd
+
+pd.set_option(&#x27;display.max_columns&#x27;, None)
+  # 历史日线 / 5分钟线 / 实时行情 / 历史分笔 / 大盘指数
+  # hist = ts.get_hist_data(&#x27;000061&#x27;, start=&#x27;2018-01-01&#x27;, end=&#x27;2019-01-01&#x27;)
+  # hist_5m = ts.get_hist_data(&#x27;000061&#x27;, ktype=&#x27;5&#x27;)
+  # rt = ts.get_realtime_quotes([&#x27;000061&#x27;, &#x27;000002&#x27;, &#x27;000006&#x27;])[[&#x27;code&#x27;, &#x27;name&#x27;, &#x27;price&#x27;, &#x27;volume&#x27;, &#x27;date&#x27;]]
+  # tick = ts.get_tick_data(&#x27;000061&#x27;, date=&#x27;2018-12-12&#x27;, src=&#x27;tt&#x27;)
+index_df = ts.get_index()
+print(index_df.head(10))
+
+  # 6.1.2 获取并内连接合并两只标的收盘价
+ts.get_hist_data(&#x27;000061&#x27;, start=&#x27;2018-01-01&#x27;, end=&#x27;2019-01-01&#x27;).to_excel(&#x27;农产品.xlsx&#x27;)
+ts.get_hist_data(&#x27;399300&#x27;, start=&#x27;2018-01-01&#x27;, end=&#x27;2019-01-01&#x27;).to_excel(&#x27;沪深300.xlsx&#x27;)
+
+stock = pd.read_excel(&#x27;农产品.xlsx&#x27;)[[&#x27;date&#x27;, &#x27;close&#x27;]].rename(columns={&#x27;close&#x27;: &#x27;price_农产品&#x27;})
+stock1 = pd.read_excel(&#x27;沪深300.xlsx&#x27;)[[&#x27;date&#x27;, &#x27;close&#x27;]].rename(columns={&#x27;close&#x27;: &#x27;price_沪深300&#x27;})
+data_merge = pd.merge(stock, stock1, on=&#x27;date&#x27;, how=&#x27;inner&#x27;)
+data_merge.to_excel(&#x27;合并股价数据.xlsx&#x27;, index=False)</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>二、相关性与假设检验（6.1.3 / 6.2）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">6.1.3 股价数据相关性分析.py</code>、<code class="inline-code">6.2 假设检验.py</code></li>
+<li><strong>核心 API 与参数要点</strong>：</li>
+<ul>
+<li><code class="inline-code">scipy.stats.pearsonr(x, y)</code>：返回二元组 <code class="inline-code">(r, p)</code>，<code class="inline-code">corr[0]</code> 为 Pearson 相关系数 <span class="math-inline">r \in [-1, 1]</span>，<code class="inline-code">corr[1]</code> 为双侧检验显著性水平 <span class="math-inline">p</span> 值（<span class="math-inline">p &lt; 0.05</span> 说明线性相关显著）。</li>
+<li><code class="inline-code">scipy.stats.ttest_ind(x, y)</code>：双独立样本 <span class="math-inline">t</span> 检验，先通过布尔索引 <code class="inline-code">data[data['品种'] == 'A']['产量']</code> 拆分两组样本，再检验两组均值是否存在显著差异（返回 <code class="inline-code">statistic</code> 与 <code class="inline-code">pvalue</code>）。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 6.1.3 股价数据 Pearson 相关性分析
+import pandas as pd
+from scipy.stats import pearsonr
+
+data = pd.read_excel(&#x27;合并股价数据.xlsx&#x27;)
+corr = pearsonr(data[&#x27;price_农产品&#x27;], data[&#x27;price_沪深300&#x27;])
+print(&#x27;相关系数r值为&#x27; + str(corr[0]) + &#x27;，显著性水平P值为&#x27; + str(corr[1]))
+
+  # 6.2 双独立样本 t 检验（比较品种 A 与品种 B 产量均值差异）
+from scipy.stats import ttest_ind
+
+sample = pd.read_excel(&#x27;样本数据.xlsx&#x27;)
+x = sample[sample[&#x27;品种&#x27;] == &#x27;A&#x27;][&#x27;产量&#x27;]
+y = sample[sample[&#x27;品种&#x27;] == &#x27;B&#x27;][&#x27;产量&#x27;]
+print(ttest_ind(x, y))</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>三、单因素与双因素方差分析（6.3.2–6.3.4）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">6.3.2 单因素方差分析的代码实现.py</code>、<code class="inline-code">6.3.3 双因素方差分析的代码实现.py</code>、<code class="inline-code">6.3.4 利用第三方模块快速完成方差分析.py</code></li>
+<li><strong>核心公式与 API 解析</strong>：</li>
+<ul>
+<li><strong>手写单因素 ANOVA（6.3.2）</strong>：设数据表有 <span class="math-inline">n</span> 行（试验次数）× <span class="math-inline">m</span> 列（因素水平数），总样本量 <span class="math-inline">nm</span>。总变异 <span class="math-inline">SST = SSA + SSE</span>，组间均方 <span class="math-inline">MSA = (SSA) ÷ (m-1)</span>，组内均方 <span class="math-inline">MSE = (SSE) ÷ (nm-m)</span>，检验统计量 <span class="math-inline">F = (MSA) ÷ (MSE)</span>；对原表转置 <code class="inline-code">data_city.T</code> 即可直接对行因素（月份）做单因素方差分析。</li>
+<li><strong>手写无交互双因素 ANOVA（6.3.3）</strong>：同时分解行因素平方和 <span class="math-inline">SSR</span> 与列因素平方和 <span class="math-inline">SSC</span>，随机误差平方和 <span class="math-inline">SSE = SST - SSR - SSC</span>；对应自由度分别为 <span class="math-inline">n-1</span>、<span class="math-inline">m-1</span>、<span class="math-inline">(n-1)(m-1)</span>，分别计算 <span class="math-inline">F<sub>R</sub> = MSR / MSE</span> 与 <span class="math-inline">F<sub>C</sub> = MSC / MSE</span>。</li>
+<li><strong>Statsmodels 一键实现（6.3.4，高频考点）</strong>：先用 <code class="inline-code">data.melt(var_name=..., value_name=...)</code>（单因素）或 <code class="inline-code">data.stack().reset_index()</code>（双因素）将宽表转为长表，再用公式接口 <code class="inline-code">ols('销量~C(城市)', df).fit()</code> 或 <code class="inline-code">ols('销量~C(月份) + C(城市)', df).fit()</code> 拟合，最后传给 <code class="inline-code">anova_lm(model)</code> 输出完整方差分析表（含 <code class="inline-code">df</code>、<code class="inline-code">sum_sq</code>、<code class="inline-code">mean_sq</code>、<code class="inline-code">F</code>、<code class="inline-code">PR(&gt;F)</code>）。</li>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 6.3.2 手写单因素方差分析核心函数
+import pandas as pd
+
+def ONE_WAY_ANOVA(data):
+    col_mean = data.mean()                             # 各水平样本均值
+    data_mean = col_mean.mean()                        # 所有样本总均值
+    n, m = data.shape[0], data.shape[1]                # 试验次数 n、水平数 m
+    nm = n * m
+    SST = ((data - data_mean) ** 2).sum().sum()        # 总误差平方和
+    SSA = ((col_mean - data_mean) ** 2 * n).sum()      # 组间误差平方和
+    SSE = ((data - col_mean) ** 2).sum().sum()         # 组内误差平方和
+    MSA, MSE = SSA / (m - 1), SSE / (nm - m)
+    F = MSA / MSE
+    print(f&#x27;SST={SST:.2f}, SSA={SSA:.2f}, SSE={SSE:.2f}, F={F:.4f}&#x27;)
+
+data_city = pd.read_excel(&#x27;销量统计.xlsx&#x27;, index_col=&#x27;月份&#x27;)
+ONE_WAY_ANOVA(data_city)                               # 城市因素
+ONE_WAY_ANOVA(data_city.T)                             # 转置后测月份因素
+
+  # 6.3.3 手写双因素方差分析核心计算
+row_mean = data_city.T.mean()
+col_mean = data_city.mean()
+data_mean = col_mean.mean()
+n, m = data_city.shape
+SST = ((data_city - data_mean) ** 2).sum().sum()
+SSR = ((row_mean - data_mean) ** 2 * m).sum()          # 行因素（月份）平方和
+SSC = ((col_mean - data_mean) ** 2 * n).sum()          # 列因素（城市）平方和
+SSE = SST - SSR - SSC                                  # 随机误差平方和
+MSR, MSC = SSR / (n - 1), SSC / (m - 1)
+MSE = SSE / ((n - 1) * (m - 1))
+FR, FC = MSR / MSE, MSC / MSE
+
+  # 6.3.4 使用 statsmodels 快速完成单因素 &amp; 双因素方差分析
+from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+
+df_city = data_city.melt(var_name=&#x27;城市&#x27;, value_name=&#x27;销量&#x27;)
+print(anova_lm(ols(&#x27;销量~C(城市)&#x27;, df_city).fit()))
+
+df_month = data_city.T.melt(var_name=&#x27;月份&#x27;, value_name=&#x27;销量&#x27;)
+print(anova_lm(ols(&#x27;销量~C(月份)&#x27;, df_month).fit()))
+
+df_twoway = data_city.stack().reset_index()
+df_twoway.columns = [&#x27;月份&#x27;, &#x27;城市&#x27;, &#x27;销量&#x27;]
+print(anova_lm(ols(&#x27;销量~C(月份) + C(城市)&#x27;, df_twoway).fit()))</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>四、描述统计与线性回归（6.4 / 6.5.3–6.5.4）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>对应源码</strong>：<code class="inline-code">6.4 描述性统计分析.py</code>、<code class="inline-code">6.5.3 一元线性回归分析.py</code>、<code class="inline-code">6.5.4 多元线性回归分析.py</code></li>
+<li><strong>核心 API 与参数要点</strong>：</li>
+<ul>
+<li><strong>描述性统计（6.4）</strong>：</li>
+<ul>
+<li>集中趋势：<code class="inline-code">numpy.mean</code>（均值）、<code class="inline-code">numpy.median</code>（中位数）、<code class="inline-code">scipy.stats.mode(s)[0][0]</code>（众数）；</li>
+<li>离散程度：<code class="inline-code">numpy.ptp</code>（极差）、<code class="inline-code">numpy.var</code>（方差）、<code class="inline-code">numpy.std</code>（标准差）；</li>
+<li>分布形态：<code class="inline-code">Series.skew()</code>（偏度，标准正态约 0）、<code class="inline-code">Series.kurt()</code>（峰度，标准正态约 0）；</li>
+<li>频数与分布图：<code class="inline-code">value_counts()</code> 计算频数、<code class="inline-code">sns.kdeplot(..., shade=True)</code> 核密度对比、<code class="inline-code">plt.hist(..., bins=9 或自定义区间列表, density=False/True)</code> 切换频数/频率直方图。</li>
+</ul>
+<li><strong>一元与多元线性回归（6.5.3–6.5.4）</strong>：</li>
+<ul>
+<li>特征矩阵 <code class="inline-code">X</code> 必须为<strong>二维 DataFrame</strong>（即使一元也要写双括号 <code class="inline-code">data[['广告费（万元）']]</code>），目标 <code class="inline-code">Y</code> 为一维 Series；</li>
+<li>先用 <code class="inline-code">data.corr()</code> 与 <code class="inline-code">plt.scatter()</code> / <code class="inline-code">sns.pairplot(data, x_vars=..., y_vars=..., kind='reg')</code> 检验线性趋势；</li>
+<li><code class="inline-code">LinearRegression().fit(X, Y)</code> 拟合模型 → <code class="inline-code">Model.score(X, Y)</code> 输出决定系数 <span class="math-inline">R<sup>2</sup></span> → <code class="inline-code">Model.coef_</code>（回归系数数组）与 <code class="inline-code">Model.intercept_</code>（截距项） → <code class="inline-code">Model.predict([[...]])</code>（二维输入）做业务预测。</li>
+</ul>
+</ul>
+</ul>
+<pre class="ascii-diagram">  # 6.4 描述性统计分析与分布可视化
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+from numpy import mean, median, ptp, var, std
+from scipy.stats import mode
+
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;SimHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+sales = pd.read_excel(&#x27;销售业绩统计.xlsx&#x27;, index_col=&#x27;序号&#x27;)[&#x27;销售业绩（万元）&#x27;]
+print(&#x27;均值/中位数/众数:&#x27;, mean(sales), median(sales), mode(sales)[0][0])
+print(&#x27;极差/方差/标准差:&#x27;, ptp(sales), var(sales), std(sales))
+print(&#x27;偏度/峰度:&#x27;, sales.skew(), sales.kurt())
+
+standard_normal = pd.Series(np.random.normal(0, 1, size=1000000))
+sns.kdeplot(standard_normal, shade=True, label=&#x27;标准正态分布&#x27;)
+sns.kdeplot(sales, shade=True, label=&#x27;销售业绩分布&#x27;)
+plt.show()
+
+  # 频数统计与频率直方图（density=False 为频数，True 为频率/组距）
+frequency = sales.value_counts()
+percentage = frequency / len(sales)
+plt.hist(sales, bins=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55],
+         density=True, color=&#x27;g&#x27;, edgecolor=&#x27;k&#x27;, alpha=0.75)
+plt.xlabel(&#x27;销售业绩&#x27;); plt.ylabel(&#x27;频率/组距&#x27;); plt.title(&#x27;销售业绩频率分布直方图&#x27;)
+plt.show()
+
+  # 6.5.3 一元线性回归（单特征双括号保持二维）
+from sklearn.linear_model import LinearRegression
+
+df1 = pd.read_excel(&#x27;广告费与销量统计表.xlsx&#x27;, index_col=&#x27;序号&#x27;)
+X1, Y1 = df1[[&#x27;广告费（万元）&#x27;]], df1[&#x27;销量（万盒）&#x27;]
+m1 = LinearRegression().fit(X1, Y1)
+print(&#x27;R2:&#x27;, m1.score(X1, Y1), &#x27;斜率:&#x27;, m1.coef_[0], &#x27;截距:&#x27;, m1.intercept_)
+print(&#x27;80万广告费预测销量:&#x27;, m1.predict([[80]]))
+plt.scatter(X1, Y1); plt.plot(X1, m1.predict(X1)); plt.show()
+
+  # 6.5.4 多元线性回归（多渠道广告费 -&gt; 销量）
+df2 = pd.read_excel(&#x27;不同广告方式与销量统计表.xlsx&#x27;, index_col=&#x27;序号&#x27;)
+features = [&#x27;电视广告费（万元）&#x27;, &#x27;电梯广告费（万元）&#x27;, &#x27;手机App广告费（万元）&#x27;]
+X2, Y2 = df2[features], df2[&#x27;销量（万盒）&#x27;]
+sns.pairplot(df2, x_vars=features, y_vars=&#x27;销量（万盒）&#x27;, kind=&#x27;reg&#x27;)
+plt.show()
+
+m2 = LinearRegression().fit(X2, Y2)
+print(&#x27;R2:&#x27;, m2.score(X2, Y2), &#x27;截距:&#x27;, m2.intercept_)
+for name, coef in zip(features, m2.coef_):
+    print(name, coef)
+print(&#x27;预算[50, 20, 60]预测销量:&#x27;, m2.predict([[50, 20, 60]]))</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab6">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1132,7 +1339,7 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
 <p><strong>关键采分点</strong>：① 清洗流程完整且显式 <code class="inline-code">inplace=True</code> 或重新赋值；② <code class="inline-code">pivot_table</code> 四大核心参数正确；③ <code class="inline-code">resample</code>/<code class="inline-code">rolling</code> 前先 <code class="inline-code">to_datetime</code> 与 <code class="inline-code">set_index</code>；④ <code class="inline-code">LinearRegression</code> 自变量 <code class="inline-code">X</code> 为二维 DataFrame，输出 <span class="math-inline">R<sup>2</sup></span> 与 <code class="inline-code">coef_</code> 指导广告预算向边际贡献更高的渠道倾斜。</p></div>
 </article>
 </section>
-<section class="section" id="section-tab6">
+<section class="section" id="section-tab7">
 <div class="quiz-toolbar">
   <span>点击每题下方按钮显示或收起答案</span>
   <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
@@ -1256,7 +1463,16 @@ print(model.summary())  # 输出回归系数、t/p值、R^2、Adj.R^2 及 F 检�
 <section class="section" id="section-raw-materials">
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 第6章 Pandas 数据分析编程讲义</div>
+    <div class="pdf-name">📝 第6章 Pandas 数据分析编程（原始 PPTX）</div>
+    <div class="dl-only-note">原件文件（Python-Chapter 06 - Pandas数据分析编程.pptx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/Python-Chapter%2006%20-%20Pandas%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E7%BC%96%E7%A8%8B.pptx" download="Python-Chapter 06 - Pandas数据分析编程.pptx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章 文本版（Markdown）</div>
     <div class="dl-only-note">原件文件（06-Pandas数据分析编程.md）</div>
   </div>
   <div class="pdf-actions">
@@ -1265,11 +1481,92 @@ print(model.summary())  # 输出回归系数、t/p值、R^2、Adj.R^2 及 F 检�
 </div>
 <div class="dl-only">
   <div>
-    <div class="pdf-name">📝 练习04 股票交易数据分析处理综合练习</div>
-    <div class="dl-only-note">原件文件（练习04-股票交易数据分析处理-Pandas综合练习.md）</div>
+    <div class="pdf-name">📝 第6章源码：6.1.1 获取股价数据.py</div>
+    <div class="dl-only-note">原件文件（6.1.1 获取股价数据.py）</div>
   </div>
   <div class="pdf-actions">
-    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A004-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86-Pandas%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习04-股票交易数据分析处理-Pandas综合练习.md">↓ 下载 / 打开原件</a>
+    <a class="pdf-btn primary" href="../code/ch6/6.1.1%20%E8%8E%B7%E5%8F%96%E8%82%A1%E4%BB%B7%E6%95%B0%E6%8D%AE.py" download="6.1.1 获取股价数据.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.1.2 合并股价数据.py</div>
+    <div class="dl-only-note">原件文件（6.1.2 合并股价数据.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.1.2%20%E5%90%88%E5%B9%B6%E8%82%A1%E4%BB%B7%E6%95%B0%E6%8D%AE.py" download="6.1.2 合并股价数据.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.1.3 股价数据相关性分析.py</div>
+    <div class="dl-only-note">原件文件（6.1.3 股价数据相关性分析.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.1.3%20%E8%82%A1%E4%BB%B7%E6%95%B0%E6%8D%AE%E7%9B%B8%E5%85%B3%E6%80%A7%E5%88%86%E6%9E%90.py" download="6.1.3 股价数据相关性分析.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.2 假设检验.py</div>
+    <div class="dl-only-note">原件文件（6.2 假设检验.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.2%20%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C.py" download="6.2 假设检验.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.3.2 单因素方差分析的代码实现.py</div>
+    <div class="dl-only-note">原件文件（6.3.2 单因素方差分析的代码实现.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.3.2%20%E5%8D%95%E5%9B%A0%E7%B4%A0%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E7%9A%84%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0.py" download="6.3.2 单因素方差分析的代码实现.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.3.3 双因素方差分析的代码实现.py</div>
+    <div class="dl-only-note">原件文件（6.3.3 双因素方差分析的代码实现.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.3.3%20%E5%8F%8C%E5%9B%A0%E7%B4%A0%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E7%9A%84%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0.py" download="6.3.3 双因素方差分析的代码实现.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.3.4 利用第三方模块快速完成方差分析.py</div>
+    <div class="dl-only-note">原件文件（6.3.4 利用第三方模块快速完成方差分析.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.3.4%20%E5%88%A9%E7%94%A8%E7%AC%AC%E4%B8%89%E6%96%B9%E6%A8%A1%E5%9D%97%E5%BF%AB%E9%80%9F%E5%AE%8C%E6%88%90%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90.py" download="6.3.4 利用第三方模块快速完成方差分析.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.4 描述性统计分析.py</div>
+    <div class="dl-only-note">原件文件（6.4 描述性统计分析.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.4%20%E6%8F%8F%E8%BF%B0%E6%80%A7%E7%BB%9F%E8%AE%A1%E5%88%86%E6%9E%90.py" download="6.4 描述性统计分析.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.5.3 一元线性回归分析.py</div>
+    <div class="dl-only-note">原件文件（6.5.3 一元线性回归分析.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.5.3%20%E4%B8%80%E5%85%83%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90.py" download="6.5.3 一元线性回归分析.py">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章源码：6.5.4 多元线性回归分析.py</div>
+    <div class="dl-only-note">原件文件（6.5.4 多元线性回归分析.py）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../code/ch6/6.5.4%20%E5%A4%9A%E5%85%83%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E5%88%86%E6%9E%90.py" download="6.5.4 多元线性回归分析.py">↓ 下载 / 打开原件</a>
   </div>
 </div>
 </section>

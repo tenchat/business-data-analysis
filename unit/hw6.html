@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>作业 06 · 短视频平台数据综合分析（全书压轴大作业）</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #eef5ff !important;
+  stroke: #3b82f6 !important;
+  stroke-width: 1.5px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #003366 !important;
+  fill: #003366 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="hw6">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">HW 06 · 期末压轴原型</span>
+        <span class="hero-star-pill s5">★★★★★ 关联全书 Unit 01–07</span>
+      </div>
+      <h1>作业 06 · 短视频平台数据综合分析（全书压轴大作业）</h1>
+      <div class="hero-tags"><span class="hero-tag">🏆 关联全书 7 章技术栈</span>
+        <span class="hero-tag">📱 500+账号 &amp; 10000+视频</span>
+        <span class="hero-tag">🔥 60分大题最高频原型</span>
+        <span class="hero-tag">🌐 窗口/网页集成</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 作业总览与全书知识点关联</button>
+<button class="nav-tab" type="button" data-target="tab2">🗂️ 采集指标与五阶段数据结构演进</button>
+<button class="nav-tab" type="button" data-target="tab3">💻 五大分析任务与 60 分大题全链路范例</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 压轴大题演练自测</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>全链路架构与期末 60 分大题双行映射导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph R1[&quot;上半程：选题规划 → 爬虫采集 → 清洗与持久化存储&quot;]
+    direction LR
+    A1[&quot;1. 选题与目标设定&lt;br/&gt;选定平台+唯一品类&lt;br/&gt;对应期末第(1)问 6~8分&quot;]:::s5 --&gt; A2[&quot;2. 双源爬虫采集&lt;br/&gt;≥500账号 + ≥10000视频&lt;br/&gt;含评论/弹幕原始数据&quot;]:::s5
+    A2 --&gt; A3[&quot;3. 清洗与分表存储&lt;br/&gt;去重/去万亿/衍生指标&lt;br/&gt;CSV·Excel·MySQL持久化&quot;]:::s4
+  end
+  subgraph R2[&quot;下半程：双视角分析 → 可视化输出 → 界面集成与商业决策&quot;]
+    direction LR
+    B1[&quot;4. 五大核心分析&lt;br/&gt;描述/相关/对比/时间/词云&lt;br/&gt;NumPy + Pandas + jieba&quot;]:::s5 --&gt; B2[&quot;5. 可视化与界面集成&lt;br/&gt;Matplotlib / PyEcharts&lt;br/&gt;Tab·Page网页或GUI窗口&quot;]:::s4
+    B2 --&gt; B3[&quot;6. 商业管理建议&lt;br/&gt;假设发现→归因→落地&lt;br/&gt;对应期末第(5)问 6~8分&quot;]:::root
+  end
+  R1 --&gt; R2
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold</div></div>
+<div class="callout exam"><p><strong>必考考情 · 老师课堂原话</strong>：李勇教授在期末复习录音中明确指出——<strong>“认真做完这次大作业（短视频平台数据综合分析），比什么复习都管用！”</strong> 本作业不是普通课后题，而是<strong>期末闭卷 60 分商业数据分析综合案例大题的最高频完整原型</strong>：从业务问题提炼、逻辑流程绘制、五阶段数据结构演进，到<strong>独占 30 分的带行号精细伪代码</strong>与设想管理建议，几乎 1:1 复刻考场评分结构。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>作业硬性任务清单与合规红线</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>约束维度</th><th>作业硬性要求</th><th>实操落地与备考提示</th></tr></thead><tbody><tr><td><strong>研究对象（平台）</strong></td><td>国内外主流短视频平台：抖音、好看视频、西瓜视频、快手、B站、小红书（视频类笔记）等</td><td><strong>单平台选题人数 ≤ 20 人</strong>；B站（开放 JSON 接口友好）、西瓜/好看视频（结构清晰）较易快速跑通爬虫</td></tr><tr><td><strong>品类唯一性</strong></td><td>科普、美妆、美食、汽车、登山、户外、游泳、健身、手机等细分垂直品类</td><td><strong>同一平台下每位同学所选账号类别不能重复</strong>（需学习委员核对登记）</td></tr><tr><td><strong>账号数据规模</strong></td><td>爬虫采集目标品类下的短视频账号信息，<strong>数量 ≥ 500 个</strong>（不设上限）</td><td>建议至少涵盖 <strong>8 个核心字段</strong>（ID、名称、认证、等级、建号时间、标签、粉丝数、视频数）</td></tr><tr><td><strong>视频数据规模</strong></td><td>爬虫采集每个账号下的短视频信息，<strong>总条数 ≥ 10,000 条</strong></td><td>建议至少涵盖 <strong>10 个核心字段</strong>，<strong>鼓励同步采集评论与弹幕内容</strong>；视频文件本身可不下载，仅保留 URL</td></tr><tr><td><strong>持久化存储</strong></td><td>文本文件、CSV、Excel 或关系型数据库（MySQL/SQLite）任选</td><td>推荐 <strong>CSV（UTF-8-SIG 编码防乱码）</strong> 或 <strong>MySQL 双表（外键 <code class="inline-code">account_id</code> 关联）</strong></td></tr><tr><td><strong>分析与可视化</strong></td><td>以<strong>账号 + 视频双视角</strong>完成 5+1 项分析；处理用 <strong>NumPy / Pandas</strong>，绘图用 <strong>Matplotlib / PyEcharts</strong></td><td>必须覆盖描述统计、相关性、对比、时间线与自定亮点（如词云图）</td></tr><tr><td><strong>最终集成形态</strong></td><td><strong>采用窗口（GUI）或网页（Web）集成所有功能界面</strong></td><td>最轻量化推荐 PyEcharts <code class="inline-code">Tab()</code> / <code class="inline-code">Page()</code> 单页交互网页；进阶可用 <code class="inline-code">Tkinter</code> / <code class="inline-code">Streamlit</code> / <code class="inline-code">Flask</code></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>全书 Unit 01–07 知识点在本大作业中的逐环节落点映射表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>课程单元</th><th>核心知识模块</th><th>在作业 06（短视频综合分析）中的具体落点</th><th>期末 60 分大题对应得分环节</th></tr></thead><tbody><tr><td><strong>Unit 01 · Python 基础语法</strong></td><td>列表/字典/元组/集合、循环与推导式、字符串 <code class="inline-code">strip</code>/<code class="inline-code">split</code>/切片</td><td>封装单条账号/视频字典 <code class="inline-code">dict</code>、列表 <code class="inline-code">append</code> 聚合、用 <code class="inline-code">set</code> 对账号 ID 去重、清洗“1.2万”等字符串数值</td><td>第 (3) 问基础数据类型 + 第 (4) 问循环与容器逻辑</td></tr><tr><td><strong>Unit 02 · 函数/文件/异常/数据库</strong></td><td><code class="inline-code">def</code> 模块化函数、<code class="inline-code">try-except</code> 容错、CSV/JSON 读写、<code class="inline-code">pymysql</code>/SQL</td><td>封装 <code class="inline-code">parse_num()</code> 数值清洗与 <code class="inline-code">fetch_page()</code> 爬虫函数；<code class="inline-code">try-except</code> 捕获超时防中断；写入 CSV 或 MySQL 账号表/视频表</td><td>第 (4) 问爬虫异常容错 + 存储层伪代码</td></tr><tr><td><strong>Unit 03 · 网络爬虫编程</strong></td><td>HTTP 请求头 <code class="inline-code">headers</code>、<code class="inline-code">requests.get</code>、状态码 200、<code class="inline-code">re</code>/BeautifulSoup/JSON 解析、<code class="inline-code">time.sleep</code></td><td>构造带 <code class="inline-code">User-Agent</code>/<code class="inline-code">Cookie</code> 的列表页与视频接口请求，校验状态码，解析 500+ 账号与 10000+ 视频及评论，延时防反爬</td><td>第 (2) 问数据获取流程 + 第 (4) 问模块一爬虫伪代码</td></tr><tr><td><strong>Unit 04 · NumPy 数值计算</strong></td><td><code class="inline-code">ndarray</code> 向量化运算、分位数 <code class="inline-code">percentile</code>、均值/标准差、布尔掩码、相关系数 <code class="inline-code">corrcoef</code></td><td>快速计算海量视频播放/点赞的均值、标准差、P25/P50/P75 分位数，利用布尔索引过滤异常值（如负播放量）</td><td>第 (4) 问描述统计与异常过滤逻辑</td></tr><tr><td><strong>Unit 05 · Pandas 数据分析</strong></td><td><code class="inline-code">DataFrame</code> 读写、<code class="inline-code">drop_duplicates</code>/<code class="inline-code">dropna</code>/<code class="inline-code">fillna</code>、<code class="inline-code">pd.to_datetime</code>、<code class="inline-code">pd.cut</code>、<code class="inline-code">merge</code>、<code class="inline-code">groupby</code>、<code class="inline-code">corr</code>、<code class="inline-code">resample</code></td><td><strong>全链路数据处理主力</strong>：双表去重清洗、外键 <code class="inline-code">merge</code> 宽表、粉丝分层 <code class="inline-code">cut</code>、<code class="inline-code">groupby</code> 分组对比、<code class="inline-code">corr()</code> 相关性矩阵、按月/小时 <code class="inline-code">resample</code></td><td>第 (3) 问清洗/分析结构演进 + 第 (4) 问模块二/三主力代码</td></tr><tr><td><strong>Unit 06 · Matplotlib 可视化</strong></td><td><code class="inline-code">plt.subplots</code> 多子图、柱状图/折线图/散点图/箱线图/热力图、<code class="inline-code">rcParams</code> 中文字体配置</td><td>静态探索性分析出图（如视频播放分布箱线图、相关性热力图、账号与视频多子图对比图），辅助实验报告排版</td><td>第 (4) 问静态绘图逻辑 + 简答题工具对比</td></tr><tr><td><strong>Unit 07 · PyEcharts 与综合案例</strong></td><td><code class="inline-code">Bar</code>/<code class="inline-code">Line</code>/<code class="inline-code">EffectScatter</code>/<code class="inline-code">WordCloud</code>、全局/系列配置项、<code class="inline-code">Tab</code>/<code class="inline-code">Page</code> 组合、五步案例模板</td><td>构建交互式对比柱图、可缩放时间折线图、涟漪散点图、评论/弹幕词云图，并通过 <strong><code class="inline-code">Tab()</code> 一键集成多页签交互网页</strong></td><td>第 (1)~(5) 问全套答题框架 + 模块四交互集成伪代码</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>账号数据与视频数据采集指标规范</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 账号维度数据采集规范（≥ 500 个账号，8+ 核心字段）</h4>
+<div class="table-wrap"><table><thead><tr><th>序号</th><th>建议字段（中文）</th><th>规范英文字段名</th><th>原始采集类型</th><th>采集说明与清洗预处理要点</th></tr></thead><tbody><tr><td>1</td><td><strong>账号 ID</strong></td><td><code class="inline-code">account_id</code></td><td><code class="inline-code">str</code></td><td>平台唯一用户标识（UID/SecUID），作为<strong>主表主键</strong>用于去重与关联视频表</td></tr><tr><td>2</td><td><strong>账号名称</strong></td><td><code class="inline-code">account_name</code></td><td><code class="inline-code">str</code></td><td>创作者昵称，需去除首尾空白符与特殊换行符</td></tr><tr><td>3</td><td><strong>账号认证信息</strong></td><td><code class="inline-code">auth_info</code></td><td><code class="inline-code">str</code></td><td>官方认证/个人认证/企业蓝V等，无认证者原始常为空值，清洗时填充 <code class="inline-code">"未认证"</code></td></tr><tr><td>4</td><td><strong>账号等级信息</strong></td><td><code class="inline-code">account_level</code></td><td><code class="inline-code">str</code> / <code class="inline-code">int</code></td><td>平台创作者等级（如 B站 LV0–LV6、抖音创作者等级）</td></tr><tr><td>5</td><td><strong>账号建立时间</strong></td><td><code class="inline-code">create_time</code></td><td><code class="inline-code">str</code></td><td>原始多为文本日期或时间戳，清洗后统一转为 <code class="inline-code">datetime</code> 并可衍生“账号运营天数”</td></tr><tr><td>6</td><td><strong>账号标签</strong></td><td><code class="inline-code">account_tags</code></td><td><code class="inline-code">str</code></td><td>细分领域标签（如 <code class="inline-code">"科普,物理,硬核"</code>），可用逗号拼接存储便于拆分分析</td></tr><tr><td>7</td><td><strong>粉丝数</strong></td><td><code class="inline-code">fans_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>网页常含 <code class="inline-code">"12.5万"</code> / <code class="inline-code">"1.1亿"</code>，<strong>必须清洗单位转为整数型</strong></td></tr><tr><td>8</td><td><strong>视频数</strong></td><td><code class="inline-code">video_count</code></td><td><code class="inline-code">int</code></td><td>账号累计投稿/发布视频总数，用于衡量内容产出活跃度</td></tr></tbody></table></div>
+<h4>2. 视频维度数据采集规范（≥ 10,000 条视频，10+ 核心字段 + 文本扩展）</h4>
+<div class="table-wrap"><table><thead><tr><th>序号</th><th>建议字段（中文）</th><th>规范英文字段名</th><th>原始采集类型</th><th>采集说明与清洗预处理要点</th></tr></thead><tbody><tr><td>1</td><td><strong>视频 ID</strong></td><td><code class="inline-code">video_id</code></td><td><code class="inline-code">str</code></td><td>视频唯一标识（如 BV 号/Aweme ID），作为<strong>视频表主键</strong>去重</td></tr><tr><td>2</td><td><strong>所属账号 ID</strong></td><td><code class="inline-code">account_id</code></td><td><code class="inline-code">str</code></td><td><strong>外键字段</strong>，用于与账号表执行 <code class="inline-code">pd.merge(..., on='account_id')</code> 一对多关联</td></tr><tr><td>3</td><td><strong>视频名称</strong></td><td><code class="inline-code">video_title</code></td><td><code class="inline-code">str</code></td><td>视频标题文本，可辅助做标题长度/关键词对播放量影响分析</td></tr><tr><td>4</td><td><strong>发布时间</strong></td><td><code class="inline-code">publish_time</code></td><td><code class="inline-code">str</code>→<code class="inline-code">datetime</code></td><td>转为标准时间后，可提取<strong>发布年份、月份、星期与小时段</strong>（<code class="inline-code">publish_hour</code>）</td></tr><tr><td>5</td><td><strong>视频长度</strong></td><td><code class="inline-code">duration_sec</code></td><td><code class="inline-code">str</code>/<code class="inline-code">int</code>→<code class="inline-code">int</code></td><td>原始常为 <code class="inline-code">"03:25"</code> 或毫秒数，清洗统一换算为<strong>秒（<code class="inline-code">int</code>）</strong></td></tr><tr><td>6</td><td><strong>播放次数</strong></td><td><code class="inline-code">play_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>核心流量指标；清洗 <code class="inline-code">"万/亿"</code> 后需过滤 <code class="inline-code">&lt;= 0</code> 的异常/失效视频</td></tr><tr><td>7</td><td><strong>点赞数</strong></td><td><code class="inline-code">like_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>浅层正向互动指标，用于计算点赞率 <code class="inline-code">like_count / play_count</code></td></tr><tr><td>8</td><td><strong>收藏数</strong></td><td><code class="inline-code">collect_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>深度价值认可指标（干货类视频高收藏），纳入综合互动率</td></tr><tr><td>9</td><td><strong>转发/分享数</strong></td><td><code class="inline-code">share_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>社交裂变传播指标，反映视频破圈潜力</td></tr><tr><td>10</td><td><strong>评论数</strong></td><td><code class="inline-code">comment_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>话题讨论度指标，常与视频时长做相关性检验</td></tr><tr><td>11</td><td><strong>弹幕数</strong></td><td><code class="inline-code">danmu_count</code></td><td><code class="inline-code">str</code>→<code class="inline-code">int</code></td><td>实时伴随互动指标（B站/西瓜等平台特征明显）</td></tr><tr><td>12</td><td><strong>评论/弹幕内容</strong> <em>(鼓励)</em></td><td><code class="inline-code">comment_text</code></td><td><code class="inline-code">str</code></td><td>采集热门评论/弹幕原文（可单独建评论表 <code class="inline-code">Raw_Comment</code>），供 <strong><code class="inline-code">jieba</code> 分词与词云图</strong>分析</td></tr><tr><td>13</td><td><strong>视频 URL</strong> <em>(可选)</em></td><td><code class="inline-code">video_url</code></td><td><code class="inline-code">str</code></td><td>仅保存链接地址以节省硬盘空间，无需批量下载视频本体</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>五阶段数据结构演进总表（期末第 3 问满分范例）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout warn"><p><strong>易错避坑 · 期末第 (3) 问三大采分铁律</strong>：① 必须写清<strong>数据实体名 + 具体字段名 + 数据类型</strong>（<code class="inline-code">int</code>/<code class="inline-code">float</code>/<code class="inline-code">str</code>/<code class="inline-code">datetime</code>）；② 必须体现<strong>阶段间的结构变化</strong>（如原始含“万”为 <code class="inline-code">str</code> → 清洗转 <code class="inline-code">int</code> 并新增衍生指标 → 分析转为聚合结果表）；③ 若某阶段与上一阶段完全一致，<strong>直接注明“同【XX阶段】”</strong>，切忌无意义抄写浪费考场时间！</p></div>
+<div class="table-wrap"><table><thead><tr><th>演进阶段</th><th>数据实体名</th><th>核心字段与数据类型明细</th><th>相比上一阶段的演进变化说明</th></tr></thead><tbody><tr><td><strong>阶段 1：数据获取（原始层）</strong></td><td><code class="inline-code">Raw_Account</code>（原始账号表）<br><code class="inline-code">Raw_Video</code>（原始视频表）</td><td><strong>Raw_Account</strong>：<code class="inline-code">account_id</code>(str)、<code class="inline-code">account_name</code>(str)、<code class="inline-code">auth_info</code>(str)、<code class="inline-code">account_level</code>(str)、<code class="inline-code">create_time</code>(str)、<code class="inline-code">account_tags</code>(str)、<code class="inline-code">fans_raw</code>(str)、<code class="inline-code">video_count</code>(str)<br><strong>Raw_Video</strong>：<code class="inline-code">video_id</code>(str)、<code class="inline-code">account_id</code>(str)、<code class="inline-code">video_title</code>(str)、<code class="inline-code">publish_time</code>(str)、<code class="inline-code">duration_raw</code>(str)、<code class="inline-code">play_raw</code>/<code class="inline-code">like_raw</code>/<code class="inline-code">collect_raw</code>/<code class="inline-code">share_raw</code>/<code class="inline-code">comment_raw</code>/<code class="inline-code">danmu_raw</code>(str)、<code class="inline-code">comment_text</code>(str)、<code class="inline-code">video_url</code>(str)</td><td>爬虫直接落盘的原始文本形态；存在<strong>“万/亿”单位字符、<code class="inline-code">"mm:ss"</code> 时长文本、空值及重复记录</strong>，所有待清洗数值均暂存为字符型 <code class="inline-code">str</code></td></tr><tr><td><strong>阶段 2：清洗与预处理（规范层）</strong></td><td><code class="inline-code">Clean_Account</code>（规范账号表）<br><code class="inline-code">Clean_Video</code>（规范视频表）</td><td><strong>Clean_Account</strong>：在 <code class="inline-code">Raw_Account</code> 基础上转换 <code class="inline-code">create_time</code>(datetime)、<code class="inline-code">fans_count</code>(int)、<code class="inline-code">video_count</code>(int)；<strong>新增</strong> <code class="inline-code">is_auth</code>(bool)、<code class="inline-code">account_tier</code>(str: 头部/腰部/尾部)<br><strong>Clean_Video</strong>：在 <code class="inline-code">Raw_Video</code> 基础上转换 <code class="inline-code">publish_time</code>(datetime)、<code class="inline-code">duration_sec</code>(int)、<code class="inline-code">play_count</code>~<code class="inline-code">danmu_count</code>(int)；<strong>新增</strong> <code class="inline-code">interact_rate</code>(float)、<code class="inline-code">publish_month</code>(str)、<code class="inline-code">publish_hour</code>(int)</td><td>完成<strong>主键去重、缺失填充/删除、异常值过滤</strong>（如 <code class="inline-code">play_count &gt; 0</code> 且 <code class="inline-code">like_count &lt;= play_count</code>），完成文本到数值/日期的<strong>类型强转</strong>，并构造业务衍生指标</td></tr><tr><td><strong>阶段 3：数据存储（持久层）</strong></td><td><code class="inline-code">t_account</code> / <code class="inline-code">clean_account.csv</code><br><code class="inline-code">t_video</code> / <code class="inline-code">clean_video.csv</code></td><td><strong>数据结构完全同【阶段 2：数据清洗与预处理阶段】</strong>；若使用 MySQL 数据库，则设定 <code class="inline-code">t_account.account_id</code> 为主键（PK），<code class="inline-code">t_video.video_id</code> 为主键（PK），<code class="inline-code">t_video.account_id</code> 为外键（FK）</td><td>数据项与类型保持不变，从内存 <code class="inline-code">DataFrame</code> 持久化为本地 UTF-8-SIG CSV/Excel 文件或 MySQL 关系型分表，实现<strong>一对多关联与可复用存储</strong></td></tr><tr><td><strong>阶段 4：数据分析（指标结果层）</strong></td><td><code class="inline-code">Desc_Summary</code>（描述统计表）<br><code class="inline-code">Tier_Compare</code>（分层对比表）<br><code class="inline-code">Corr_Matrix</code>（相关系数矩阵）<br><code class="inline-code">Time_Trend</code>（时间趋势表）<br><code class="inline-code">Word_Freq</code>（词频统计表）</td><td><strong>Desc_Summary</strong>：<code class="inline-code">metric</code>(str)、<code class="inline-code">mean</code>/<code class="inline-code">std</code>/<code class="inline-code">median</code>/<code class="inline-code">p25</code>/<code class="inline-code">p75</code>/<code class="inline-code">max</code>(float)<br><strong>Tier_Compare</strong>：<code class="inline-code">account_tier</code>(str)、<code class="inline-code">avg_play</code>(float)、<code class="inline-code">median_like</code>(float)、<code class="inline-code">avg_interact_rate</code>(float)<br><strong>Corr_Matrix</strong>：行列均为数值指标名(str)，单元格值为皮尔逊相关系数 <span class="math-inline">r</span>(float, <code class="inline-code">[-1, 1]</code>)<br><strong>Time_Trend</strong>：<code class="inline-code">publish_month</code>/<code class="inline-code">publish_hour</code>(str/int)、<code class="inline-code">video_cnt</code>(int)、<code class="inline-code">avg_play</code>(float)<br><strong>Word_Freq</strong>：<code class="inline-code">word</code>(str)、<code class="inline-code">freq</code>(int)</td><td>通过 <code class="inline-code">merge</code> 关联宽表后，经 <code class="inline-code">describe()</code>、<code class="inline-code">groupby()</code>、<code class="inline-code">corr()</code>、<code class="inline-code">resample()</code> 与 <code class="inline-code">jieba</code>+<code class="inline-code">Counter</code> 聚合降维，从<strong>万级明细表转化为轻量级统计结果表</strong></td></tr><tr><td><strong>阶段 5：可视化与集成（图表输入层）</strong></td><td><code class="inline-code">Bar_Data</code> / <code class="inline-code">Line_Data</code><br><code class="inline-code">Scatter_Data</code> / <code class="inline-code">WC_Data</code></td><td><strong>柱图/折线图</strong>：X 轴为类目/时间列表 <code class="inline-code">list[str]</code>，Y 轴为指标值列表 <code class="inline-code">list[float]</code><br><strong>散点图</strong>：X 轴 <code class="inline-code">duration_sec</code> 列表 <code class="inline-code">list[int]</code>，Y 轴 <code class="inline-code">comment_count</code> 列表 <code class="inline-code">list[int]</code><br><strong>词云图</strong>：二元组列表 <code class="inline-code">list[tuple[str, int]]</code>，即 <code class="inline-code">[(词, 频次), ...]</code></td><td>将 Pandas <code class="inline-code">Series</code>/<code class="inline-code">DataFrame</code> 转为 <strong>Python 原生 <code class="inline-code">list</code> 与二元组 <code class="inline-code">data_pair</code></strong>，满足 PyEcharts 序列化渲染要求，并经 <code class="inline-code">Tab</code> 集成输出 <code class="inline-code">.html</code> 交互文件</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>一、分析问题与业务目标设定（对应期末第 1 问）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <p>针对某短视频平台（如 B站 / 抖音）特定垂直品类（以<strong>“硬核科普”</strong>为例）的创作者增长与平台运营决策需求，从<strong>账号 + 视频双视角</strong>设定以下 <strong>5 个可量化核心管理问题</strong>：</p>
+<ol>
+<li><strong>【描述统计 · 生态现状问题】</strong> 该品类 500+ 账号的粉丝规模、投稿量及 10,000+ 视频的播放量、点赞、收藏、转发、评论、弹幕的整体均值、中位数与离散分布特征如何？是否存在显著马太效应？</li>
+<li><strong>【相关性分析 · 爆款驱动问题】</strong> 视频的客观属性（<strong>视频时长 <code class="inline-code">duration_sec</code>、账号粉丝数 <code class="inline-code">fans_count</code></strong>）与用户深度互动指标（<strong>评论数 <code class="inline-code">comment_count</code>、收藏数、综合互动率</strong>）之间是否存在统计学显著相关？最佳爆款时长区间在哪里？</li>
+<li><strong>【对比分析 · 分层运营问题】</strong> 不同粉丝层级（头部/腰部/尾部）及“已认证 vs 未认证”账号，在单条视频平均播放量、单均互动率与内容更新频次上存在何种结构性差异？</li>
+<li><strong>【时间线分析 · 周期与时段问题】</strong> 按时间线追踪，该品类账号建号增长曲线如何演变？视频发布量与单条平均播放量在<strong>月度趋势</strong>（季节性波动）与<strong>一天 24 小时发布时段</strong>上呈现何种高峰规律？</li>
+<li><strong>【自定亮点 · 评论/弹幕舆情问题】</strong> 观众在评论区与弹幕中高频提及的核心关键词、知识痛点与情绪反馈是什么？如何反哺选题策划与商业变现？</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>二、五大分析任务与窗口/网页集成技术对照表</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>分析/集成任务</th><th>核心指标与业务视角</th><th>核心 Python 库与关键方法</th><th>推荐可视化图表</th></tr></thead><tbody><tr><td><strong>1. 描述统计</strong></td><td>账号粉丝/视频数 + 视频播放/五维互动的均值、中位数、标准差、四分位数</td><td><code class="inline-code">Pandas</code>: <code class="inline-code">df.describe()</code>、<code class="inline-code">median()</code>、<code class="inline-code">quantile()</code><br><code class="inline-code">NumPy</code>: <code class="inline-code">np.mean()</code>、<code class="inline-code">np.std()</code></td><td>分布直方图 / 箱线图（观察长尾偏态）</td></tr><tr><td><strong>2. 相关性分析</strong></td><td>视频时长 vs 评论数；粉丝数 vs 播放/点赞/收藏/转发的线性相关与显著性</td><td><code class="inline-code">Pandas</code>: <code class="inline-code">df[cols].corr(method='pearson')</code><br><code class="inline-code">SciPy</code>: <code class="inline-code">stats.pearsonr(x, y)</code></td><td>涟漪散点图 <code class="inline-code">EffectScatter</code> / 相关性热力图</td></tr><tr><td><strong>3. 对比分析</strong></td><td>头部/腰部/尾部账号对比；认证 vs 未认证账号对比；Top10 账号多维指标对比</td><td><code class="inline-code">Pandas</code>: <code class="inline-code">pd.cut()</code> 分层 + <code class="inline-code">groupby().agg()</code></td><td>分组柱状图 <code class="inline-code">Bar</code> / 雷达图 <code class="inline-code">Radar</code></td></tr><tr><td><strong>4. 时间线趋势分析</strong></td><td>账号建号年份趋势；视频月度发布量与播放趋势；0–23 点发布时段黄金窗口</td><td><code class="inline-code">Pandas</code>: <code class="inline-code">pd.to_datetime()</code>、<code class="inline-code">resample('M')</code>、<code class="inline-code">dt.hour</code></td><td>双轴折线图 <code class="inline-code">Line</code>（配 <code class="inline-code">DataZoomOpts</code> 滑块缩放）</td></tr><tr><td><strong>5. 评论/弹幕词云图</strong></td><td>提取万条视频评论/弹幕 Top100 高频词，识别观众槽点与需求热词</td><td><code class="inline-code">jieba.lcut()</code> 分词 + 停用词过滤 + <code class="inline-code">collections.Counter</code></td><td>交互式词云图 <code class="inline-code">WordCloud</code>（<code class="inline-code">shape='star'</code>）</td></tr><tr><td><strong>6. 窗口/网页集成</strong></td><td>将上述全部图表与关键指标整合至统一交互界面，支持切换浏览</td><td><strong>网页集成（推荐）</strong>：PyEcharts <code class="inline-code">Tab()</code> / <code class="inline-code">Page()</code> 输出单 HTML；进阶用 <code class="inline-code">Streamlit</code><br><strong>窗口集成</strong>：<code class="inline-code">Tkinter</code> / <code class="inline-code">PyQt5</code> 嵌图或调用默认浏览器打开大屏</td><td>多页签看板 <code class="inline-code">Tab</code> / 拖拽式大屏 <code class="inline-code">Page(layout=Page.DraggablePageLayout)</code></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>三、60 分大题核心：带行号全链路精细伪代码（独占 30 分）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>必考提醒</strong>：期末第 (4) 问严禁写“爬取数据→清洗数据→画图”这类空洞功能说明！必须采用下面所示的<strong>带顺序行号、颗粒度等价于真实可执行代码</strong>的精细伪代码，覆盖<strong>获取 → 清洗 → 五大分析 → 可视化与界面集成</strong>四大完整模块。</p></div>
+<h4>模块一：双源网络爬虫数据获取（行 1–16）</h4>
+<pre class="ascii-diagram">1.  导入 requests、json（或 re/BeautifulSoup）、time、random、pandas 模块
+2.  配置目标短视频平台请求头 headers = {&#x27;User-Agent&#x27;: &#x27;...&#x27;, &#x27;Cookie&#x27;: &#x27;...&#x27;}，定义品类账号搜索 API 与视频列表 API 模板
+3.  初始化空列表 account_list = []、video_list = []，初始化已采账号集合 seen_acc = set()
+4.  设置页码 page = 1，当 len(account_list) &lt; 500 时执行 while 循环：
+5.      构造当前页请求 URL，使用 try-except 调用 requests.get(url, headers=headers, timeout=10) 发送 HTTP GET 请求
+6.      若网络超时或响应状态码 response.status_code != 200，记录错误日志，page 自增 1 后 continue 跳过
+7.      调用 data = response.json() 解析 JSON 节点，循环遍历当前页账号条目 item：
+8.          提取 account_id，若 account_id 已在 seen_acc 中则跳过；否则加入 seen_acc
+9.          提取账号名称、认证信息、等级、建号时间、标签、原始粉丝数 fans_raw、视频数，封装为字典追加至 account_list
+10.     调用 time.sleep(random.uniform(1.5, 3.0)) 随机延时防反爬限流，page += 1
+11. 遍历 account_list 中的每个账号 account_id（直至 len(video_list) &gt;= 10000 且覆盖全部账号）：
+12.     分页请求该账号的视频列表接口，校验状态码 200 并解析每条视频的 video_id、标题、发布时间、时长、播放/点赞/收藏/转发/评论/弹幕数及视频 URL
+13.     同步请求该视频的热门评论/弹幕接口（取前 20 条），用空格拼接为 comment_text 字段
+14.     将视频字典（绑定外键 account_id）追加至 video_list，每次翻页执行随机延时
+15. 将 account_list 与 video_list 分别转为 DataFrame（df_acc_raw、df_vid_raw）
+16. 调用 to_csv(&#x27;raw_account.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index=False) 与 to_csv(&#x27;raw_video.csv&#x27;, ...) 落盘保存原始数据</pre>
+<h4>模块二：Pandas 数据清洗、类型转换与持久化存储（行 17–30）</h4>
+<pre class="ascii-diagram">17. 导入 pandas as pd、numpy as np；调用 pd.read_csv() 读取 raw_account.csv 为 df_acc，读取 raw_video.csv 为 df_vid
+18. 主键去重：df_acc 按 account_id 调用 drop_duplicates(subset=[&#x27;account_id&#x27;], keep=&#x27;first&#x27;)；df_vid 按 video_id 同理去重
+19. 缺失值处理：对 df_vid 中 play_raw、duration_raw 为空的记录调用 dropna() 删除；对 auth_info 填充 &#x27;未认证&#x27;，对 comment_text 填充 &#x27;&#x27;
+20. 定义数值标准化函数 parse_num(val)：
+21.     将 val 转为字符串并 strip()；若含 &#x27;万&#x27; 则去字转 float 乘 10000；若含 &#x27;亿&#x27; 则乘 1e8；否则直接转 int，无法解析返回 np.nan
+22. 定义时长换算函数 parse_sec(t)：若含 &#x27;:&#x27; 则按冒号拆分计算 分*60+秒 转为 int，否则直接转 int
+23. 对 df_acc[&#x27;fans_raw&#x27;] 及 df_vid 的播放、点赞、收藏、转发、评论、弹幕列批量 apply(parse_num) 并转为 int；对时长列 apply(parse_sec) 得 duration_sec
+24. 时间标准化：调用 pd.to_datetime() 转换 create_time 与 publish_time，从 publish_time 提取 publish_month（&#x27;%Y-%m&#x27;）与 publish_hour（0~23）
+25. 业务异常值过滤：使用布尔掩码保留 df_vid 中 play_count &gt; 0、duration_sec &gt; 0 且 like_count &lt;= play_count 的合理记录
+26. 构造业务衍生字段：
+27.     在 df_acc 中按粉丝数用 pd.cut(bins=[0, 10000, 100000, np.inf], labels=[&#x27;尾部&#x27;,&#x27;腰部&#x27;,&#x27;头部&#x27;]) 生成账号层级 account_tier
+28.     在 df_acc 中生成布尔字段 is_auth = (df_acc[&#x27;auth_info&#x27;] != &#x27;未认证&#x27;)
+29.     在 df_vid 中计算综合互动率 interact_rate = (like_count + comment_count + collect_count + share_count) / play_count
+30. 将清洗后的 df_acc 与 df_vid 写入 clean_account.csv / clean_video.csv（或通过 pymysql/SQLAlchemy 写入 MySQL 表 t_account、t_video）</pre>
+<h4>模块三：双视角五大核心数据分析（行 31–42）</h4>
+<pre class="ascii-diagram">31. 构建分析宽表：调用 df_all = pd.merge(df_vid, df_acc, on=&#x27;account_id&#x27;, how=&#x27;left&#x27;)，将视频指标与所属账号属性关联
+32. 任务一（描述统计）：分别对 df_acc[[&#x27;fans_count&#x27;,&#x27;video_count&#x27;]] 与 df_vid[[&#x27;duration_sec&#x27;,&#x27;play_count&#x27;,&#x27;like_count&#x27;,&#x27;comment_count&#x27;,&#x27;interact_rate&#x27;]] 调用 .describe()，输出均值、标准差、中位数与四分位数
+33. 任务二（相关性分析）：提取子集 cols = [&#x27;fans_count&#x27;,&#x27;duration_sec&#x27;,&#x27;play_count&#x27;,&#x27;like_count&#x27;,&#x27;collect_count&#x27;,&#x27;share_count&#x27;,&#x27;comment_count&#x27;,&#x27;danmu_count&#x27;]
+34.     调用 corr_mat = df_all[cols].corr(method=&#x27;pearson&#x27;) 计算全量相关系数矩阵
+35.     从 scipy.stats 导入 pearsonr，调用 r_val, p_val = pearsonr(df_all[&#x27;duration_sec&#x27;], df_all[&#x27;comment_count&#x27;]) 检验视频时长与评论数相关性是否显著（p &lt; 0.05）
+36. 任务三（分组对比分析）：对 df_all 按 account_tier 分组 groupby(&#x27;account_tier&#x27;)，聚合 agg 计算各层级的平均播放量 avg_play、中位点赞数 median_like 与平均互动率 avg_interact_rate；同理按 is_auth 分组对比认证与非认证账号差异
+37. 任务四（时间线趋势分析）：
+38.     按 publish_month 分组聚合，统计每月视频发布量 video_cnt 与单条平均播放量 avg_play，按时间升序排列得 monthly_trend
+39.     按 publish_hour（0~23）分组聚合，统计各小时段平均播放量与平均互动率得 hourly_trend；另按 create_time 年份统计账号增长曲线
+40. 任务五（评论/弹幕词云频次分析）：导入 jieba 与 collections.Counter，加载中文停用词集合 stopwords
+41.     拼接 df_vid[&#x27;comment_text&#x27;] 全部非空文本，调用 jieba.lcut() 分词，利用列表推导式过滤长度 &lt; 2 的单字、纯数字及停用词
+42.     调用 word_freq = Counter(valid_words).most_common(100)，生成供词云图使用的 [(词, 频次), ...] 二元组列表</pre>
+<h4>模块四：PyEcharts 交互式可视化与网页集成（行 43–52）</h4>
+<pre class="ascii-diagram">43. 从 pyecharts.charts 导入 Bar、Line、EffectScatter、WordCloud、Tab；从 pyecharts 导入 options as opts；从 pyecharts.globals import ThemeType
+44. 绘制分层对比柱状图 bar_chart：实例化 Bar(init_opts=opts.InitOpts(theme=ThemeType.MACARONS))，add_xaxis(tier_df.index.tolist())，add_yaxis(&#x27;平均播放量&#x27;, tier_df[&#x27;avg_play&#x27;].round(1).tolist())，配置 TitleOpts、AxisOpts、TooltipOpts 与 ToolboxOpts
+45. 绘制时间趋势折线图 line_chart：实例化 Line()，X 轴为 monthly_trend[&#x27;publish_month&#x27;].tolist()，Y 轴为 avg_play 列表，在 set_global_opts 中开启 DataZoomOpts(type_=&#x27;slider&#x27;) 实现时间轴滑块缩放，并添加 MarkPointOpts 标注最高峰值月
+46. 绘制时长-评论相关性散点图 scatter_chart：从 df_all 随机抽样 1500 条防重叠，实例化 EffectScatter()，X 轴传入 duration_sec.tolist()，Y 轴传入 comment_count.tolist()，设置 xaxis_opts=opts.AxisOpts(type_=&#x27;value&#x27;, name=&#x27;视频时长(秒)&#x27;)
+47. 绘制评论/弹幕词云图 wc_chart：实例化 WordCloud()，调用 .add(series_name=&#x27;评论热词&#x27;, data_pair=word_freq, word_size_range=[12, 68], shape=&#x27;star&#x27;)，配置标题与提示框
+48. 网页集成（方案 A · 推荐）：实例化 tab = Tab(page_title=&#x27;短视频平台数据综合分析系统&#x27;)
+49.     依次调用 tab.add(bar_chart, &#x27;📊 账号层级对比&#x27;)、tab.add(line_chart, &#x27;📈 时间趋势演变&#x27;)、tab.add(scatter_chart, &#x27;🔍 时长与评论相关&#x27;)、tab.add(wc_chart, &#x27;☁️ 评论弹幕词云&#x27;)
+50.     调用 tab.render(&#x27;短视频平台综合分析大屏.html&#x27;) 生成单文件离线交互网页
+51. 窗口集成（方案 B · 可选扩展）：若采用桌面窗口展示，可用 Tkinter 创建主窗体与功能按钮，点击按钮分别加载 Matplotlib 画布（FigureCanvasTkAgg）或调用 webbrowser.open(&#x27;短视频平台综合分析大屏.html&#x27;) 启动交互界面
+52. 输出控制台汇总日志，提示各阶段记录数、关键统计指标（r 值、p 值）与最终网页文件路径</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>四、基于设想结果的商业管理建议模板（对应期末第 5 问）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="callout exam"><p><strong>必考提醒</strong>：闭卷考试没有真实运行结果，必须使用<strong>“假设分析结果显示…… → 业务归因 → 具体可落地的管理措施 → 预期商业效果”</strong>四步推演句式，并与第 (1) 问的 5 个管理问题逐一闭环呼应！</p></div>
+<ol>
+<li><strong>【针对生态现状与分层对比（对应问题 1 &amp; 3）】</strong></li>
+<ul>
+<li><em>假设分析结果显示</em>：该品类呈现明显“二八效应”，<strong>头部账号仅占账号总数 8% 却贡献超 65% 的播放量</strong>，但<strong>腰部认证账号的平均综合互动率（8.4%）显著高于头部泛流量账号（4.2%）</strong>。</li>
+<li><strong>管理建议</strong>：品牌投放与 MCN 机构应采用<strong>“头部账号打声量曝光 + 腰部高互动账号做深度种草转化”</strong>的组合预算分配；平台运营方应对高互动、高完播的腰部优质创作者给予流量池加权扶持，防止生态头部固化。</li>
+</ul>
+<li><strong>【针对时长与评论相关性（对应问题 2）】</strong></li>
+<ul>
+<li><em>假设相关性分析表明</em>：视频时长与评论数呈<strong>先升后降的倒 U 型特征</strong>，其中 <strong>90–180 秒</strong>区间内评论数与收藏率达到峰值（<span class="math-inline">r &gt; 0, p &lt; 0.01</span>），超过 5 分钟后因完播率断崖下跌导致互动显著衰减。</li>
+<li><strong>管理建议</strong>：创作者应建立标准化内容 SOP，<strong>将核心结论前置至前 5 秒黄金钩子</strong>，严格将主力视频时长控制在 <strong>1.5–3 分钟</strong>；同时在视频中后段设置开放式争议提问或投票引导，主动撬动评论与转发互动。</li>
+</ul>
+<li><strong>【针对时间线趋势与时段分布（对应问题 4）】</strong></li>
+<ul>
+<li><em>假设时间线分析发现</em>：该品类在<strong>寒暑假及开学季</strong>出现明显播放高峰；在单日 24 小时维度，<strong>晚间 19:00–22:00 与午休 12:00–13:30</strong> 发布视频的单均播放量高出凌晨时段 2.3 倍。</li>
+<li><strong>管理建议</strong>：制定<strong>定频定时发布日历</strong>，将重点策划的精品视频统一卡点在<strong>流量高峰前 30 分钟（11:30 与 18:30）</strong>发布，借冷启动窗口吃满推荐池红利；并提前 2 周布局季节性热点选题。</li>
+</ul>
+<li><strong>【针对评论/弹幕词云舆情（对应问题 5）】</strong></li>
+<ul>
+<li><em>假设评论与弹幕词云高频出现</em>“<strong>干货满满、太快了没听懂、求参考书/链接、下期讲讲 XX</strong>”等关键词。</li>
+<li><strong>管理建议</strong>：一方面建立<strong>“评论区热词反哺选题库”</strong>机制，针对观众高频提问快速推出“慢速保姆级拆解/系列续集”提升粉丝复访率；另一方面对含“求链接”的高意向视频及时挂载商品橱窗或置顶答疑，打通<strong>“内容种草—即时变现”</strong>商业闭环。</li>
+</ul>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">60 分大题拆分训练 · 第 (1) 问（约 8 分）</span></div>
+  <div class="qa-question"><p>结合《作业 06 · 短视频平台数据综合分析》背景（某 MCN 机构拟进军 B站/抖音“科普”垂直赛道，计划采集 ≥500 个账号与 ≥10,000 条视频及评论弹幕数据），请以数据分析项目负责人身份，提炼本项目需要解决的 <strong>4~5 个具体、可量化的核心商业管理问题</strong>。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong> 本项目旨在从<strong>账号与视频双视角</strong>解决以下 5 个核心商业管理问题：</p>
+<ol>
+<li><strong>生态格局摸底问题（描述统计）</strong>：当前该品类 500+ 账号的粉丝规模、投稿频次及 10,000+ 视频的播放、点赞、收藏、转发、评论、弹幕的整体水平、中位数与离散分布特征如何？流量是否高度集中于少数头部账号？</li>
+<li><strong>爆款驱动归因问题（相关性分析）</strong>：视频客观属性（如视频时长、所属账号粉丝基数）与用户互动指标（播放量、评论数、收藏数、综合互动率）之间是否存在显著相关性？哪些因素是撬动高互动的核心杠杆？</li>
+<li><strong>分层绩效对比问题（对比分析）</strong>：不同粉丝层级（头部/腰部/尾部）及“已认证 vs 未认证”账号，在内容产出效率与单条视频平均互动率上存在何种差异？哪类账号性价比最高？</li>
+<li><strong>周期与发布窗口问题（时间线分析）</strong>：按时间线观察，该品类账号入驻趋势如何？视频发布量与热度在月度/季节维度及一天 24 小时发布时段上存在哪些黄金流量窗口？</li>
+<li><strong>观众需求与舆情洞察问题（文本词云分析）</strong>：用户在评论区与弹幕中最常提及的高频热词、知识痛点与消费诉求是什么？应如何指导后续选题与变现？</li>
+</ol>
+<p><strong>采分点：</strong>数量达标（4~5 个，2 分）；问题具体可量化而非空泛口号（2 分）；覆盖账号+视频双视角且与描述、相关、对比、时间、文本分析一一对应（4 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">60 分大题拆分训练 · 第 (2) 问（约 8 分）</span></div>
+  <div class="qa-question"><p>请为《短视频平台数据综合分析》项目设计完整的<strong>数据处理逻辑流程</strong>（要求给出清晰流程图，并对每个阶段的工作内容做简明文字说明）。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong> <strong>1. 数据处理逻辑流程图：</strong></p>
+<pre class="ascii-diagram">[1. 需求定义与指标拆解]
+           ↓
+[2. 双源网络爬虫数据获取]（≥500账号 + ≥10000视频及评论弹幕）
+           ↓
+[3. 数据清洗与特征预处理]（主键去重、缺失/异常治理、万亿转数值、衍生指标）
+           ↓
+[4. 结构化持久化存储]（CSV / Excel / MySQL 账号表与视频表分表关联）
+           ↓
+[5. 双视角多维数据分析]（描述统计 / 相关性 / 分组对比 / 时间趋势 / 词频统计）
+           ↓
+[6. 交互式可视化与界面集成]（Matplotlib / PyEcharts + Tab/Page网页或窗口集成 → 商业决策）</pre>
+<p><strong>2. 各阶段文字说明：</strong></p>
+<ul>
+<li><strong>需求定义与指标拆解</strong>：围绕 MCN 增长目标设定管理问题，明确综合互动率等量化指标与采集字段清单。</li>
+<li><strong>双源数据获取</strong>：利用 <code class="inline-code">requests</code> 编写爬虫采集目标品类 ≥500 个账号与 ≥10,000 条视频及热门评论/弹幕，保存原始数据。</li>
+<li><strong>数据清洗与预处理</strong>：使用 <code class="inline-code">Pandas</code> 执行按主键去重、缺失值删除/填充、异常值过滤、单位换算（“万/亿”转整数）、时间格式化，并构造账号层级与综合互动率等衍生列。</li>
+<li><strong>结构化持久化存储</strong>：将清洗后的规范数据分表写入 CSV 或 MySQL 数据库，通过 <code class="inline-code">account_id</code> 建立一对多关联，保证数据可复用。</li>
+<li><strong>双视角多维数据分析</strong>：基于 <code class="inline-code">NumPy</code>、<code class="inline-code">Pandas</code>、<code class="inline-code">SciPy</code> 与 <code class="inline-code">jieba</code> 开展描述统计、皮尔逊相关检验、分组对比、月度/时段趋势聚合与评论词频统计。</li>
+<li><strong>交互可视化与界面集成</strong>：利用 <code class="inline-code">PyEcharts</code> 绘制柱图、折线图、涟漪散点图与词云图，通过 <code class="inline-code">Tab</code> 集成至统一交互网页支撑管理层决策。</li>
+</ul>
+<p><strong>采分点：</strong>同时包含“流程图 + 分步文字说明”（缺任一项扣一半分，4 分）；完整覆盖 6 大标准闭环环节且贴合短视频业务场景（4 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">60 分大题拆分训练 · 第 (3) 问（约 8 分）</span></div>
+  <div class="qa-question"><p>请按期末考试评分规范，设计本项目中<strong>“数据获取 → 数据清洗 → 数据存储 → 数据分析与可视化”</strong>各阶段的核心数据结构（需写明数据实体名、具体数据项名称与数据类型，并体现阶段演进；若前后一致可规范省略）。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>数据获取阶段（原始层）</strong>：</li>
+<ul>
+<li><strong>原始账号表 <code class="inline-code">Raw_Account</code></strong>：<code class="inline-code">account_id</code>（字符型 <code class="inline-code">str</code>）、<code class="inline-code">account_name</code>（字符型）、<code class="inline-code">auth_info</code>（字符型）、<code class="inline-code">account_level</code>（字符型）、<code class="inline-code">create_time</code>（字符型）、<code class="inline-code">account_tags</code>（字符型）、<code class="inline-code">fans_raw</code>（字符型，含“万/亿”）、<code class="inline-code">video_count</code>（字符型）。</li>
+<li><strong>原始视频表 <code class="inline-code">Raw_Video</code></strong>：<code class="inline-code">video_id</code>（字符型）、<code class="inline-code">account_id</code>（字符型，外键）、<code class="inline-code">video_title</code>（字符型）、<code class="inline-code">publish_time</code>（字符型）、<code class="inline-code">duration_raw</code>（字符型，如 <code class="inline-code">"03:25"</code>）、<code class="inline-code">play_raw</code>/<code class="inline-code">like_raw</code>/<code class="inline-code">collect_raw</code>/<code class="inline-code">share_raw</code>/<code class="inline-code">comment_raw</code>/<code class="inline-code">danmu_raw</code>（均字符型）、<code class="inline-code">comment_text</code>（字符型）、<code class="inline-code">video_url</code>（字符型）。</li>
+</ul>
+<li><strong>数据清洗与预处理阶段（规范层）</strong>：</li>
+<ul>
+<li><strong>规范账号表 <code class="inline-code">Clean_Account</code></strong>：在 <code class="inline-code">Raw_Account</code> 基础上，将 <code class="inline-code">create_time</code> 转为<strong>日期时间型 <code class="inline-code">datetime</code></strong>，<code class="inline-code">fans_count</code>、<code class="inline-code">video_count</code> 转为<strong>整数型 <code class="inline-code">int</code></strong>；新增 <code class="inline-code">is_auth</code>（布尔型 <code class="inline-code">bool</code>）、<code class="inline-code">account_tier</code>（字符型 <code class="inline-code">str</code>：头部/腰部/尾部）。</li>
+<li><strong>规范视频表 <code class="inline-code">Clean_Video</code></strong>：在 <code class="inline-code">Raw_Video</code> 基础上，将 <code class="inline-code">publish_time</code> 转为<strong>日期时间型 <code class="inline-code">datetime</code></strong>，<code class="inline-code">duration_sec</code> 与播放/点赞/收藏/转发/评论/弹幕均转为<strong>整数型 <code class="inline-code">int</code></strong>；新增 <code class="inline-code">interact_rate</code>（实数型 <code class="inline-code">float</code>）、<code class="inline-code">publish_month</code>（字符型 <code class="inline-code">str</code>）、<code class="inline-code">publish_hour</code>（整数型 <code class="inline-code">int</code>）。</li>
+</ul>
+<li><strong>数据存储阶段（持久层）</strong>：</li>
+<ul>
+<li><strong>同【数据清洗与预处理阶段】</strong>，分别以 <code class="inline-code">clean_account.csv</code> 与 <code class="inline-code">clean_video.csv</code>（或 MySQL 表 <code class="inline-code">t_account</code>、<code class="inline-code">t_video</code>）持久化存储，通过外键 <code class="inline-code">account_id</code> 关联。</li>
+</ul>
+<li><strong>数据分析与可视化输出阶段（结果与图表输入层）</strong>：</li>
+<ul>
+<li><strong>分层对比汇总表 <code class="inline-code">Tier_Compare</code></strong>：<code class="inline-code">account_tier</code>（字符型）、<code class="inline-code">avg_play</code>（实数型）、<code class="inline-code">avg_interact_rate</code>（实数型）；</li>
+<li><strong>相关性矩阵表 <code class="inline-code">Corr_Matrix</code></strong>：行列为各数值特征名（字符型），单元格为相关系数 <span class="math-inline">r</span>（实数型 <code class="inline-code">float</code>）；</li>
+<li><strong>时间趋势表 <code class="inline-code">Time_Trend</code></strong>：<code class="inline-code">publish_month</code>/<code class="inline-code">publish_hour</code>（字符/整数型）、<code class="inline-code">video_cnt</code>（整数型）、<code class="inline-code">avg_play</code>（实数型）；</li>
+<li><strong>词频二元组列表 <code class="inline-code">Word_Freq</code></strong>：<code class="inline-code">[(word: str, freq: int), ...]</code>，直接供 PyEcharts <code class="inline-code">WordCloud</code> 渲染，其余图表输入转为 Python 原生 <code class="inline-code">list</code>。</li>
+</ul>
+</ol>
+<p><strong>采分点：</strong>数据实体、字段名、数据类型三要素齐全（3 分）；清晰体现原始文本→数值/日期强转→衍生指标→聚合结果表的阶段演进（3 分）；合理运用“同 XX 阶段”避免冗余且关联外键明确（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">60 分大题拆分训练 · 第 (4) 问（核心 30 分）</span></div>
+  <div class="qa-question"><p>请编写本项目中<strong>“数据清洗与衍生特征构造 + 视频时长与评论数相关性分析 + 评论/弹幕词云图生成及 <code class="inline-code">Tab</code> 网页集成”</strong>的<strong>带顺序行号精细伪代码</strong>（注意：不得用笼统功能说明代替代码级逻辑）。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">1.  导入 pandas as pd、numpy as np、jieba、collections.Counter、scipy.stats.pearsonr
+2.  从 pyecharts.charts 导入 EffectScatter、WordCloud、Tab；从 pyecharts 导入 options as opts
+3.  读取原始视频数据：df_vid = pd.read_csv(&#x27;raw_video.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;)
+4.  主键去重与缺失处理：按 video_id 调用 drop_duplicates(keep=&#x27;first&#x27;)；删除 play_raw、duration_raw 为空的记录；comment_text 缺失值填充为空字符串 &#x27;&#x27;
+5.  定义数值转换函数 parse_num(s)：若 s 含 &#x27;万&#x27; 则去字转 float 乘 10000；若含 &#x27;亿&#x27; 则乘 1e8；否则转 int
+6.  对播放、点赞、收藏、转发、评论、弹幕列依次调用 apply(parse_num) 转为 int；将时长文本按 &#x27;分:秒&#x27; 拆分为整数秒 duration_sec
+7.  异常值过滤：筛选保留 play_count &gt; 0、duration_sec &gt; 0 且 like_count &lt;= play_count 的记录
+8.  构造综合互动率：df_vid[&#x27;interact_rate&#x27;] = (df_vid[&#x27;like_count&#x27;] + df_vid[&#x27;comment_count&#x27;] + df_vid[&#x27;collect_count&#x27;] + df_vid[&#x27;share_count&#x27;]) / df_vid[&#x27;play_count&#x27;]
+9.  相关性分析：提取 [&#x27;duration_sec&#x27;,&#x27;play_count&#x27;,&#x27;like_count&#x27;,&#x27;comment_count&#x27;,&#x27;interact_rate&#x27;] 调用 .corr(method=&#x27;pearson&#x27;) 计算相关系数矩阵
+10. 显著性检验：调用 r_val, p_val = pearsonr(df_vid[&#x27;duration_sec&#x27;], df_vid[&#x27;comment_count&#x27;])，打印 r 值与 p 值判断统计显著性
+11. 评论/弹幕分词词频统计：读取中文停用词表 stopwords；拼接全部非空 comment_text 后调用 jieba.lcut() 分词
+12. 过滤长度 &lt; 2 的单字、纯数字与 stopwords 中的停用词，利用 Counter(valid_words).most_common(100) 生成二元组列表 word_freq
+13. 绘制时长-评论涟漪散点图 scatter_chart：抽样 1500 条，实例化 EffectScatter()，add_xaxis(sample[&#x27;duration_sec&#x27;].tolist())，add_yaxis(&#x27;评论数&#x27;, sample[&#x27;comment_count&#x27;].tolist())，在 set_global_opts 中配置 TitleOpts、AxisOpts(type_=&#x27;value&#x27;) 与 TooltipOpts
+14. 绘制评论热词词云图 wc_chart：实例化 WordCloud()，调用 .add(&#x27;评论热词&#x27;, data_pair=word_freq, word_size_range=[12, 66], shape=&#x27;star&#x27;)，配置标题与工具箱
+15. 网页集成输出：实例化 tab = Tab(page_title=&#x27;短视频数据分析报告&#x27;)，依次调用 tab.add(scatter_chart, &#x27;时长与评论相关&#x27;)、tab.add(wc_chart, &#x27;评论弹幕词云&#x27;)
+16. 调用 tab.render(&#x27;短视频综合分析.html&#x27;) 生成本地交互式集成网页文件</pre>
+<p><strong>采分点：</strong>带顺序行号且颗粒度达代码级，无笼统功能描述（6 分）；清洗去重、单位换算与业务异常过滤逻辑严密（8 分）；相关性计算与 <code class="inline-code">pearsonr</code> 显著性检验正确（5 分）；<code class="inline-code">jieba</code> 分词、去停用词与 <code class="inline-code">Counter</code> 构造二元组完整（5 分）；PyEcharts 列表转换、配置项与 <code class="inline-code">Tab.add</code>/<code class="inline-code">render</code> 网页集成规范（6 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">60 分大题拆分训练 · 第 (5) 问（约 6 分）</span></div>
+  <div class="qa-question"><p>假设你的分析已全部完成，请结合前文设定的管理问题，采用<strong>“假设分析发现 → 业务归因 → 可落地管理措施”</strong>的规范句式，为该短视频 MCN 机构提出 <strong>3 条高质量、可执行的商业运营建议</strong>。</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ol>
+<li><strong>账号矩阵分层投放建议（回应生态与对比问题）</strong>：<em>假设分层对比分析显示</em>，头部账号粉丝基数大但单均互动率偏低，而腰部认证账号的互动率与粉丝粘性最高。<strong>归因</strong>：腰部垂类账号受众精准、内容专业度高。<strong>措施</strong>：MCN 机构在冷启动与商业合作中采取“头部联合破圈引流 + 重点孵化 3~5 个腰部硬核垂直号深耕转化”的矩阵策略，避免将资源单一押注头部。</li>
+<li><strong>爆款内容时长与结构优化建议（回应相关性问题）</strong>：<em>假设相关性与散点分布分析表明</em>，视频时长在 <strong>90–180 秒</strong> 区间内评论数与综合互动率最高，过长视频互动显著下滑。<strong>归因</strong>：短视频用户注意力窗口有限，冗余铺垫导致中途流失。<strong>措施</strong>：建立创作 SOP，要求前 5 秒抛出核心悬念或结论，将主力视频严控在 1.5–3 分钟，并在结尾植入互动问题引导评论与转发。</li>
+<li><strong>发布窗口与舆情反哺选题建议（回应时间线与词云问题）</strong>：<em>假设时间分析发现</em>晚间 <strong>19:00–22:00</strong> 为流量高峰，且评论词云高频出现“太快了、求合集、避坑”等热词。<strong>归因</strong>：用户偏好晚间碎片化深度学习且对结构化干货有强诉求。<strong>措施</strong>：将重点视频统一卡点于 <strong>18:30</strong> 定时发布以抢占冷启动推荐池；同时建立周度评论热词追踪机制，直接将高频痛点转化为“保姆级避坑合集”系列选题并挂载知识付费/商品橱窗实现变现闭环。</li>
+</ol>
+<p><strong>采分点：</strong>严格采用“假设发现→归因→落地措施”推演结构（2 分）；与第 (1) 问管理问题形成逻辑闭环（2 分）；建议具体可执行、紧扣短视频运营实战而非泛泛而谈（2 分）。</p></div>
+</article>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 06 需求文档（原始 Word DOCX）</div>
+    <div class="dl-only-note">原件文件（06-短视频平台数据综合分析.docx）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../courseware/06-%E7%9F%AD%E8%A7%86%E9%A2%91%E5%B9%B3%E5%8F%B0%E6%95%B0%E6%8D%AE%E7%BB%BC%E5%90%88%E5%88%86%E6%9E%90.docx" download="06-短视频平台数据综合分析.docx">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 作业 06 文本版（Markdown）</div>
+    <div class="dl-only-note">原件文件（练习06-短视频平台数据综合分析.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A006-%E7%9F%AD%E8%A7%86%E9%A2%91%E5%B9%B3%E5%8F%B0%E6%95%B0%E6%8D%AE%E7%BB%BC%E5%90%88%E5%88%86%E6%9E%90.md" download="练习06-短视频平台数据综合分析.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>
