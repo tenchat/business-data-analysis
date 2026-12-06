@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>商务数据分析方法与实现 · 期末复习站</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="theme-apple-frost">
+  <header class="header">
+    <div class="header-brand">
+      <div class="brand-mark">数</div>
+      <div class="header-titles">
+        <h1>商务数据分析方法与实现</h1>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="progress-pill">
+        <span>复习进度 <strong id="progressText">0/10</strong></span>
+        <div class="progress-bar-mini"><div class="progress-bar-mini-fill" id="progressFill"></div></div>
+      </div>
+      <div class="exam-date-pill">闭卷笔试 · 20+20+60</div>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <span>🧭</span>
+          <span class="sidebar-title-text">章节与导图导航</span>
+        </div>
+      </div>
+      <nav class="nav-list" id="navList" aria-label="章节导航"></nav>
+      <div class="sidebar-footer">
+        <button class="nav-item nav-collapse" id="collapse" type="button">
+          <span class="nav-icon">◀</span>
+          <span class="nav-text-wrap"><span class="nav-text">收起侧栏</span></span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <div class="welcome" id="welcome">
+        <div class="welcome-inner">
+          <section class="hero-card">
+            <div>
+              <h2>《商务数据分析方法与实现》期末复习总览</h2>
+              <p>紧扣重庆大学李勇教授课堂课件、配套代码例程与 12-04 闭卷考情，提供 7 大核心单元精讲 + 全书 XMind 4 级交互思维导图。支持平行板块切换、星级筛选、离线 Mermaid 流程图、单题自测与默写模式。</p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-jump="0">🎯 先看：考情分析与提纲 28 术语 + 15 简答</button>
+                <button class="btn-secondary" type="button" data-jump="materials">📄 模拟卷与打印资料中心 (15 PDF)</button>
+                <button class="btn-secondary" type="button" data-jump="mindmap">🗺️ 全书 4 级思维导图</button>
+              </div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-title">期末闭卷题型与分值（100 分）</div>
+              <div class="score-grid">
+                <div class="score-item">
+                  <div class="num">20 分</div>
+                  <div class="lbl">名词解释（5题）</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">20 分</div>
+                  <div class="lbl">简答题（4题）</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">案例：问题/流程/结构/建议</div>
+                </div>
+                <div class="score-item">
+                  <div class="num">30 分</div>
+                  <div class="lbl">案例核心：精细伪代码</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-heading">
+            <h3>📚 全部章节与思维导图</h3>
+          </div>
+
+          <section class="chapter-grid" id="chapterGrid"></section>
+        </div>
+      </div>
+
+      <div class="iframe-container" id="frameWrap">
+        <iframe id="frame" title="章节内容"></iframe>
+      </div>
+    </main>
+  </div>
+
+  <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="切换章节导航" aria-expanded="false">☰</button>
+  <script src="site.js"></script>
+</body>
+</html>

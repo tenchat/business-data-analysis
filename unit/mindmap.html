@@ -1,0 +1,4924 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>《商务数据分析方法与实现》4级交互知识思维导图</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --bg-dot: #d6deeb;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --hot: #dc2626;
+    --hot-soft: #fef2f2;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  }
+
+  body.dark {
+    --bg: #0b1120;
+    --bg-dot: #1e293b;
+    --surface: #131c31;
+    --surface-2: #1e293b;
+    --border: #26344d;
+    --text: #f1f5f9;
+    --text-2: #cbd5e1;
+    --text-3: #94a3b8;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+    --accent: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --hot: #f87171;
+    --hot-soft: rgba(239, 68, 68, 0.16);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --ok: #34d399;
+    --ok-soft: rgba(16, 185, 129, 0.16);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Toolbar */
+  .topbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex; flex-direction: column;
+  }
+
+  .toolbar-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px; flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 800; font-size: 14px; letter-spacing: -0.2px;
+    margin-right: 4px; white-space: nowrap;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: #fff; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px;
+  }
+
+  .divider {
+    width: 1px; height: 20px; background: var(--border); margin: 0 2px;
+  }
+
+  .btn-group {
+    display: inline-flex; align-items: center;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 2px; gap: 2px;
+  }
+
+  .tbtn {
+    border: none; background: transparent; color: var(--text-2);
+    font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 9px; border-radius: 6px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease; white-space: nowrap;
+  }
+  .tbtn:hover { background: var(--surface); color: var(--text); }
+  .tbtn.active {
+    background: var(--surface); color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .tbtn.standalone {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 5px 10px;
+  }
+  .tbtn.standalone:hover { border-color: var(--accent); color: var(--accent); }
+  .tbtn.recall-on {
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #fff !important; border-color: transparent;
+    box-shadow: 0 2px 10px rgba(124, 58, 237, 0.32);
+  }
+
+  .search-wrap {
+    position: relative; display: flex; align-items: center;
+    flex: 0 1 200px; min-width: 140px;
+  }
+  .search-wrap input {
+    width: 100%; padding: 5px 26px 5px 28px;
+    border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+    font-size: 12px; font-family: inherit; outline: none;
+    transition: all 0.15s ease;
+  }
+  .search-wrap input:focus {
+    background: var(--surface); border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute; left: 8px; font-size: 12px; pointer-events: none; opacity: 0.65;
+  }
+  .search-clear {
+    position: absolute; right: 6px; border: none; background: transparent;
+    color: var(--text-3); cursor: pointer; font-size: 13px; display: none;
+    padding: 0 3px;
+  }
+  .search-count {
+    font-size: 11px; color: var(--text-3); white-space: nowrap;
+  }
+
+  .mastery-pill {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; color: var(--ok);
+    background: var(--ok-soft); padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Chapter Quick-Jump Row */
+  .chapter-bar {
+    display: flex; align-items: center; gap: 6px;
+    padding: 6px 14px 7px;
+    border-top: 1px solid var(--border);
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .chapter-bar::-webkit-scrollbar { display: none; }
+  .ch-pill {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-2); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 3px 10px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    white-space: nowrap; transition: all 0.15s ease;
+  }
+  .ch-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); color: var(--text); }
+  .ch-pill.active {
+    color: #fff !important; border-color: transparent !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  .ch-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Canvas Stage */
+  #stage {
+    position: fixed; inset: 0;
+    background-image: radial-gradient(var(--bg-dot) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    cursor: grab; overflow: hidden;
+    touch-action: none;
+    -webkit-user-select: none;
+  }
+  #stage.dragging { cursor: grabbing; }
+
+  #viewport {
+    position: absolute; top: 0; left: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  #edges-svg {
+    position: absolute; top: 0; left: 0;
+    overflow: visible; pointer-events: none;
+  }
+
+  #nodes-layer {
+    position: absolute; top: 0; left: 0;
+  }
+
+  /* Mindmap Nodes */
+  .mm-node {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease, transform 0.12s ease;
+    line-height: 1.38;
+    white-space: nowrap;
+  }
+  .mm-node:hover { z-index: 10; }
+
+  /* Level 0: Root */
+  .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 16px;
+    font-size: 18px; font-weight: 800;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28), 0 0 0 3px rgba(37, 99, 235, 0.22);
+    letter-spacing: 0.3px;
+  }
+  body.dark .mm-node.lvl-0 {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    box-shadow: 0 12px 34px rgba(37, 99, 235, 0.42), 0 0 0 3px rgba(96, 165, 250, 0.28);
+  }
+  .mm-node.lvl-0 .node-sub {
+    display: block; font-size: 11px; font-weight: 500; opacity: 0.8; margin-top: 2px;
+  }
+
+  /* Level 1: Chapters */
+  .mm-node.lvl-1 {
+    color: #ffffff;
+    padding: 9px 15px;
+    border-radius: 12px;
+    font-size: 14.5px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+  }
+  .mm-node.lvl-1:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+  /* Level 2: Main Branches */
+  .mm-node.lvl-2 {
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 13px; font-weight: 700;
+    border: 1.5px solid var(--branch-color, var(--border));
+    box-shadow: var(--shadow-sm);
+  }
+  .mm-node.lvl-2:hover { box-shadow: var(--shadow-md); }
+
+  /* Level 3: Core Exam Points (三级考点) */
+  .mm-node.lvl-3 {
+    background: var(--surface);
+    color: var(--text);
+    padding: 5px 11px;
+    border-radius: 7px;
+    font-size: 12.4px; font-weight: 600;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--branch-color, var(--accent));
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  /* Level 4: Concrete Knowledge Points (四级具体知识点) */
+  .mm-node.lvl-4 {
+    background: var(--surface);
+    color: var(--text-2);
+    padding: 5px 11px;
+    border-radius: 6px;
+    font-size: 11.8px; font-weight: 450;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    width: max-content;
+    max-width: 380px;
+    white-space: normal;
+    line-height: 1.45;
+  }
+  .mm-node.lvl-3:hover, .mm-node.lvl-4:hover {
+    border-color: var(--branch-color, var(--accent));
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Selected & Highlighted states */
+  .mm-node.selected {
+    outline: 2.5px solid var(--accent);
+    outline-offset: 2px;
+    z-index: 15;
+  }
+  .mm-node.search-hit {
+    background: #fef08a !important;
+    color: #713f12 !important;
+    border-color: #eab308 !important;
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.35) !important;
+    z-index: 20;
+  }
+  .mm-node.dimmed { opacity: 0.25; }
+
+  /* Mastered check mark */
+  .mm-node.mastered {
+    border-color: var(--ok) !important;
+  }
+  .mm-node.lvl-3.mastered, .mm-node.lvl-4.mastered, .mm-node.lvl-2.mastered {
+    background: var(--ok-soft);
+  }
+  .mastered-badge {
+    font-size: 11px; color: var(--ok); font-weight: 800;
+  }
+
+  /* Tag pills inside nodes */
+  .ntag {
+    font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px;
+    letter-spacing: 0.2px; flex-shrink: 0;
+  }
+  .ntag.hot { background: #fee2e2; color: #b91c1c; }
+  .ntag.star { background: #fef3c7; color: #b45309; }
+  .ntag.trap { background: #ffedd5; color: #c2410c; }
+  .lvl-1 .ntag.hot { background: rgba(255,255,255,0.25); color: #fff; }
+  .lvl-1 .ntag.star { background: rgba(255,255,255,0.22); color: #fff; }
+  body.dark .ntag.hot { background: rgba(239,68,68,0.24); color: #fca5a5; }
+  body.dark .ntag.star { background: rgba(245,158,11,0.24); color: #fcd34d; }
+  body.dark .ntag.trap { background: rgba(249,115,22,0.24); color: #fdba74; }
+
+  /* Recall / Cloze Cram Mode */
+  body.recall-mode .mm-node.is-leaf:not(.revealed) .node-label {
+    filter: blur(5.5px);
+    opacity: 0.45;
+    transition: all 0.2s ease;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed) {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--surface),
+      var(--surface) 6px,
+      var(--surface-2) 6px,
+      var(--surface-2) 12px
+    );
+    border-style: dashed;
+  }
+  body.recall-mode .mm-node.is-leaf:not(.revealed):hover .node-label {
+    opacity: 0.72;
+  }
+  body.recall-mode .mm-node.is-leaf.revealed {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.18);
+  }
+
+  /* Collapse Toggle Dot (XMind style) */
+  .mm-toggle {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 19px; height: 19px; border-radius: 50%;
+    border: 1.5px solid var(--branch-color, #94a3b8);
+    background: var(--surface); color: var(--branch-color, #64748b);
+    font-size: 10px; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 12;
+    transition: all 0.15s ease;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+  }
+  .mm-toggle:hover {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+    transform: translateY(-50%) scale(1.14);
+  }
+  .mm-toggle.right { right: -23px; }
+  .mm-toggle.left { left: -23px; }
+  .mm-toggle.collapsed {
+    background: var(--branch-color, var(--accent));
+    color: #fff;
+  }
+
+  /* Bottom-Left Zoom Controls */
+  .zoom-controls {
+    position: fixed; left: 16px; bottom: 16px; z-index: 25;
+    display: flex; align-items: center; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 4px 6px;
+    box-shadow: var(--shadow-md);
+  }
+  .zbtn {
+    border: none; background: transparent; color: var(--text-2);
+    width: 28px; height: 28px; border-radius: 7px; cursor: pointer;
+    font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .zbtn:hover { background: var(--surface-2); color: var(--text); }
+  .zoom-pct {
+    font-size: 12px; font-weight: 700; min-width: 44px; text-align: center;
+    color: var(--text-2); cursor: pointer;
+  }
+
+  /* Bottom-Right Detail / Memory Card */
+  .detail-card {
+    position: fixed; right: 16px; bottom: 16px; z-index: 26;
+    width: 340px; max-width: calc(100vw - 32px);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(16px); opacity: 0; pointer-events: none;
+    transition: all 0.2s ease;
+  }
+  .detail-card.open {
+    transform: translateY(0); opacity: 1; pointer-events: auto;
+  }
+  .dc-head {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px;
+  }
+  .dc-crumb {
+    font-size: 11px; color: var(--text-3); margin-bottom: 3px;
+  }
+  .dc-title {
+    font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.35;
+  }
+  .dc-close {
+    border: none; background: var(--surface-2); color: var(--text-3);
+    width: 24px; height: 24px; border-radius: 6px; cursor: pointer;
+    font-size: 13px; flex-shrink: 0;
+  }
+  .dc-close:hover { color: var(--text); }
+  .dc-body {
+    font-size: 12.5px; color: var(--text-2); line-height: 1.6;
+    user-select: text;
+    background: var(--surface-2); border-radius: 9px; padding: 9px 11px;
+    margin-bottom: 10px;
+  }
+  .dc-body strong { color: var(--text); }
+  .dc-actions {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .dc-btn {
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 11px; border-radius: 8px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+    transition: all 0.15s ease;
+  }
+  .dc-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .dc-btn.done {
+    background: var(--ok); color: #fff; border-color: var(--ok);
+  }
+
+  /* Helper tip pill */
+  .hint-bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 20; pointer-events: none;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 14px; font-size: 11.5px; color: var(--text-3);
+    box-shadow: var(--shadow-sm); white-space: nowrap;
+  }
+  @media (max-width: 900px) {
+    .hint-bar { display: none; }
+    .mastery-pill { display: none; }
+  }
+</style>
+
+<style id="apple-frost-mindmap-theme">
+  body {
+    background:
+      radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+      radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+      #f5f5f7 !important;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif !important;
+  }
+  .topbar, header {
+    background: rgba(255, 255, 255, 0.82) !important;
+    backdrop-filter: saturate(180%) blur(20px) !important;
+    -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="toolbar-row">
+    <div class="brand">
+      <span class="brand-badge">Apple Frost · XMind 冲刺版</span>
+      <span>《商务数据分析方法与实现》4级交互知识思维导图</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="btn-group" title="切换导图布局">
+      <button class="tbtn active" id="layoutBalanced" type="button">⚖️ 左右导图</button>
+      <button class="tbtn" id="layoutRight" type="button">🌲 逻辑图</button>
+    </div>
+
+    <div class="btn-group" title="按层级展开，快速抓骨架">
+      <button class="tbtn" id="lvl1Btn" type="button">1级章</button>
+      <button class="tbtn active" id="lvl2Btn" type="button">2级骨架</button>
+      <button class="tbtn" id="lvl3Btn" type="button">3级考点</button>
+      <button class="tbtn" id="lvlAllBtn" type="button">4级详情</button>
+    </div>
+
+    <button class="tbtn standalone" id="recallBtn" type="button" title="隐藏所有细节点，点击逐个自测背诵">🧠 背诵遮罩</button>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="搜考点/口诀/案例 (如 VRIO、70%)">
+      <button class="search-clear" id="searchClear" type="button" title="清空">×</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+
+    <div class="mastery-pill" id="masteryPill" title="点击任意节点可标记为已背熟">✅ 已背熟 <span id="masteryText">0/0</span></div>
+
+    <button class="tbtn standalone" id="darkBtn" type="button" title="切换护眼夜间模式">🌙</button>
+    <button class="tbtn standalone" id="fullBtn" type="button" title="全屏专注">⛶</button>
+  </div>
+
+  <div class="chapter-bar" id="chapterBar"></div>
+</header>
+
+<main id="stage">
+  <div id="viewport">
+    <svg id="edges-svg"></svg>
+    <div id="nodes-layer"></div>
+  </div>
+</main>
+
+<div class="zoom-controls">
+  <button class="zbtn" id="zoomOut" type="button" title="缩小">−</button>
+  <span class="zoom-pct" id="zoomPct" title="点击重置为 100%">100%</span>
+  <button class="zbtn" id="zoomIn" type="button" title="放大">+</button>
+  <div class="divider" style="height:16px"></div>
+  <button class="tbtn" id="fitBtn" type="button" style="padding:4px 8px">🎯 适应屏幕</button>
+</div>
+
+<div class="hint-bar">🖱️ 拖拽移动画布 · 滚轮缩放 · 点击节点看速记口诀 · 点击 +/- 折叠分支 · 双击空白适应全图</div>
+
+<aside class="detail-card" id="detailCard">
+  <div class="dc-head">
+    <div>
+      <div class="dc-crumb" id="dcCrumb"></div>
+      <div class="dc-title" id="dcTitle"></div>
+    </div>
+    <button class="dc-close" id="dcClose" type="button">×</button>
+  </div>
+  <div class="dc-body" id="dcBody"></div>
+  <div class="dc-actions">
+    <button class="dc-btn" id="dcMasterBtn" type="button">✅ 标记已背熟</button>
+    <button class="dc-btn" id="dcToggleChildren" type="button">📂 展开/折叠子分支</button>
+    <button class="dc-btn" id="dcFocusBtn" type="button">🎯 居中放大</button>
+  </div>
+</aside>
+
+<script>
+// ============================================================
+// 1. 全书完整知识树数据（严格覆盖第1/2/3/5/6/7/8章 + 考情防踩坑 + 5大经典案例）
+// ============================================================
+const MINDMAP_DATA = {
+  "id": "root",
+  "label": "商务数据分析方法与实现",
+  "sub": "闭卷期末冲刺 · 名词解释20 + 简答20 + 商业案例设计60（精细伪代码30）",
+  "note": "<strong>全局备考策略：</strong>前40分靠高频名词+核心辨析稳拿满分；后60分案例大题紧扣“提问题(6)→画流程(8)→定数据结构(8)→带行号精细伪代码(30)→假设推演提建议(8)”五步闭环！",
+  "children": [
+    {
+      "id": "ch1",
+      "side": "left",
+      "short": "01 Python基础",
+      "color": "#0066cc",
+      "label": "第1章（上）Python 概述与基础语法",
+      "tag": {
+        "type": "star",
+        "text": "★★★★"
+      },
+      "note": "口诀：列可变元不可变，字键唯一集去重；浅拷共享深拷独。",
+      "children": [
+        {
+          "id": "ch1-1",
+          "label": "Python 主体框架与开发环境",
+          "children": [
+            {
+              "id": "ch1-1-1",
+              "label": "Python 语言定位与四大优势",
+              "children": [
+                {
+                  "id": "ch1-1-1-1",
+                  "label": "解释执行的高级跨平台语言，由吉多·范罗苏姆于1989年发明、1991年公开发行"
+                },
+                {
+                  "id": "ch1-1-1-2",
+                  "label": "四大核心优势：开源免费、语法简洁易读、标准库与第三方库丰富、富有编程乐趣"
+                },
+                {
+                  "id": "ch1-1-1-3",
+                  "label": "广泛应用于数据分析、科学计算、网络服务、组件集成及图像处理等商业场景"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-2",
+              "label": "Python 三层主体框架",
+              "children": [
+                {
+                  "id": "ch1-1-2-1",
+                  "label": "模块资源库：包含 os、math 等内建库与 numpy、pandas 等第三方扩展模块"
+                },
+                {
+                  "id": "ch1-1-2-2",
+                  "label": "运行时环境：由对象/类型系统、内存分配器与运行时状态三要素共同构成"
+                },
+                {
+                  "id": "ch1-1-2-3",
+                  "label": "Python内核即解释器，是负责逐阶段解析源代码并执行指令的核心引擎"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-3",
+              "label": "解释器四步执行流程",
+              "children": [
+                {
+                  "id": "ch1-1-3-1",
+                  "label": "第一步 Scanner（词法分析）：将源代码文本按规则切分为独立的 token 词法单元"
+                },
+                {
+                  "id": "ch1-1-3-2",
+                  "label": "第二步 Parser（语法分析）：基于 token 序列构建树状结构的抽象语法树（AST）"
+                },
+                {
+                  "id": "ch1-1-3-3",
+                  "label": "第三步 Compiler（编译）：依据抽象语法树生成底层指令集合即 Python 字节码"
+                },
+                {
+                  "id": "ch1-1-3-4",
+                  "label": "第四步 Code Evaluator（求值器）：逐条解释并执行生成的 Python 字节码指令"
+                }
+              ]
+            },
+            {
+              "id": "ch1-1-4",
+              "label": "运行模式与开发工具",
+              "children": [
+                {
+                  "id": "ch1-1-4-1",
+                  "label": "交互式命令行适合逐行测试验证，.py 源文件模式适合保存并多次重复运行"
+                },
+                {
+                  "id": "ch1-1-4-2",
+                  "label": "Anaconda 开源发行版预装180余个数据科学包，免去逐一 pip 安装的繁琐"
+                },
+                {
+                  "id": "ch1-1-4-3",
+                  "label": "Jupyter Notebook 基于 localhost:8888 网页交互运行，使用期间不可关闭终端"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-2",
+          "label": "变量、运算符与基本数据类型",
+          "children": [
+            {
+              "id": "ch1-2-1",
+              "label": "变量命名规则与赋值",
+              "children": [
+                {
+                  "id": "ch1-2-1-1",
+                  "label": "仅含字母、数字与下划线且不可含空格标点，不能以数字开头，不能用关键字"
+                },
+                {
+                  "id": "ch1-2-1-2",
+                  "label": "变量名严格区分大小写，使用前必须先赋值，支持 a, b = 1, 2 多变量同时赋值"
+                },
+                {
+                  "id": "ch1-2-1-3",
+                  "label": "避坑：增强赋值运算符如 total += 1 使用前必须先初始化，否则报 NameError"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-2",
+              "label": "算术运算符优先级",
+              "children": [
+                {
+                  "id": "ch1-2-2-1",
+                  "label": "优先级从高到低：括号 () → 幂运算 ** → 乘除整除取余 (* / // %) → 加减 (+ -)"
+                },
+                {
+                  "id": "ch1-2-2-2",
+                  "label": "两整数做普通除法 / 结果恒为浮点数（如 4/2 得 2.0），仅整除 // 返回整数商"
+                },
+                {
+                  "id": "ch1-2-2-3",
+                  "label": "区分三符：= 表示赋值，== 判断值是否相等，is 判断是否指向同一内存地址"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-3",
+              "label": "数值类型与浮点精度陷阱",
+              "children": [
+                {
+                  "id": "ch1-2-3-1",
+                  "label": "整型 int 支持任意大小整数无溢出限制，浮点型 float 最大有效精度为16位数字"
+                },
+                {
+                  "id": "ch1-2-3-2",
+                  "label": "二进制浮点存在舍入误差，0.1+0.2==0.3 为 False，应改用 abs(a-b)<1e-9 比较"
+                },
+                {
+                  "id": "ch1-2-3-3",
+                  "label": "避坑：int('10.8') 直接转小数字符串会报 ValueError，须先 float() 再 int()"
+                }
+              ]
+            },
+            {
+              "id": "ch1-2-4",
+              "label": "布尔真假值与输入输出",
+              "children": [
+                {
+                  "id": "ch1-2-4-1",
+                  "label": "False、None、0、0.0 及空串/空列表/空元组/空字典/空集合为假值，其余皆为真"
+                },
+                {
+                  "id": "ch1-2-4-2",
+                  "label": "input() 无论输入何内容恒返回字符串 str，参与数值运算前须用 int/float 显式转换"
+                },
+                {
+                  "id": "ch1-2-4-3",
+                  "label": "模块导入支持 import m、as 别名及 from...import，字符串按 Unicode 逐位比较"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-3",
+          "label": "字符串与序列类型（列表/元组）",
+          "children": [
+            {
+              "id": "ch1-3-1",
+              "label": "字符串双向索引与切片",
+              "children": [
+                {
+                  "id": "ch1-3-1-1",
+                  "label": "正向索引 0 至 len-1，反向 -1 至 -len，切片 s[start:end:step] 左闭右开"
+                },
+                {
+                  "id": "ch1-3-1-2",
+                  "label": "正步长要求 start<end，负步长要求 start>end 否则返回空串，s[::-1] 实现倒序"
+                },
+                {
+                  "id": "ch1-3-1-3",
+                  "label": "len(s) 将每个汉字、英文字母、标点与转义字符均计为 1 个字符长度"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-2",
+              "label": "字符串 format 格式化与方法",
+              "children": [
+                {
+                  "id": "ch1-3-2-1",
+                  "label": "format 六段标记严格顺序：<填充><对齐><长度><,><.精度><类型>，支持 **dict 解包"
+                },
+                {
+                  "id": "ch1-3-2-2",
+                  "label": "find 找不到返 -1，index 抛 ValueError；split 与 join 互为逆操作"
+                },
+                {
+                  "id": "ch1-3-2-3",
+                  "label": "易错：Unicode 中汉字归属字母区，故 '金融科技'.isalpha() 返回 True"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-3",
+              "label": "列表可变序列核心操作",
+              "children": [
+                {
+                  "id": "ch1-3-3-1",
+                  "label": "有序可变序列，append(x) 追加单个元素（可嵌套），extend(iter) 扁平追加多个元素"
+                },
+                {
+                  "id": "ch1-3-3-2",
+                  "label": "pop([i]) 弹出并返回元素，配合 append() 与 pop(0) 可快速实现 FIFO 先进先出队列"
+                },
+                {
+                  "id": "ch1-3-3-3",
+                  "label": "避坑：sort/reverse/append 均原地修改且返回 None，切忌写成 a = a.sort()"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-4",
+              "label": "元组不可变性与使用理由",
+              "children": [
+                {
+                  "id": "ch1-3-4-1",
+                  "label": "有序不可变序列，单元素元组必须加逗号如 (10.8,)，否则被解析为普通数值表达式"
+                },
+                {
+                  "id": "ch1-3-4-2",
+                  "label": "不可变仅指顶层引用不可改，若元组内嵌列表则允许修改该内嵌列表中的元素内容"
+                },
+                {
+                  "id": "ch1-3-4-3",
+                  "label": "三大理由：可作字典键与集合元素、函数传参/返回防误改、相比列表访问速度更快"
+                },
+                {
+                  "id": "ch1-3-4-4",
+                  "label": "支持序列解包多重赋值如 code, name = t，但左右数量必须严格相等否则报 ValueError"
+                }
+              ]
+            },
+            {
+              "id": "ch1-3-5",
+              "label": "深浅拷贝内存机制对比",
+              "children": [
+                {
+                  "id": "ch1-3-5-1",
+                  "label": "直接赋值 b=a 仅增加引用别名指向同一地址，修改可变对象 b 会同步污染原对象 a"
+                },
+                {
+                  "id": "ch1-3-5-2",
+                  "label": "浅拷贝 a.copy() 或 a[:] 新建外层容器，但嵌套可变子对象仍共享引用会互相影响"
+                },
+                {
+                  "id": "ch1-3-5-3",
+                  "label": "深拷贝 copy.deepcopy(a) 递归复制所有层级对象，新旧容器完全独立互不干扰"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-4",
+          "label": "映射与集合类型（字典/集合）",
+          "children": [
+            {
+              "id": "ch1-4-1",
+              "label": "字典键值映射核心特性",
+              "children": [
+                {
+                  "id": "ch1-4-1-1",
+                  "label": "Python 唯一内置映射类型，无序可变、键唯一且须不可变、值可为任意对象"
+                },
+                {
+                  "id": "ch1-4-1-2",
+                  "label": "底层基于哈希散列实现 O(1) 快速检索，因此键必须不可变以保证哈希值稳定"
+                },
+                {
+                  "id": "ch1-4-1-3",
+                  "label": "分组频次统计模板：d[k] = d.get(k, 0) + 1，无须判键存在即可安全累加"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-2",
+              "label": "字典核心方法辨析",
+              "children": [
+                {
+                  "id": "ch1-4-2-1",
+                  "label": "键不存在时 get(k, d) 仅返回默认值不改字典，setdefault(k, d) 会写入键值对再返回"
+                },
+                {
+                  "id": "ch1-4-2-2",
+                  "label": "pop(k) 删除并返回值（无默认值且键缺失报 KeyError），clear() 清空字典返回 None"
+                },
+                {
+                  "id": "ch1-4-2-3",
+                  "label": "keys/values/items 返回可迭代视图而非列表，字典推导式语法为 {k:v for ...}"
+                }
+              ]
+            },
+            {
+              "id": "ch1-4-3",
+              "label": "集合去重与四大运算",
+              "children": [
+                {
+                  "id": "ch1-4-3-1",
+                  "label": "无序可变但元素唯一且须不可变，避坑：{} 是空字典，空集合必须用 set() 创建"
+                },
+                {
+                  "id": "ch1-4-3-2",
+                  "label": "四大运算：并集 A|B、交集 A&B、差集 A-B、对称差 A^B，常用于多期股票涨跌对比"
+                },
+                {
+                  "id": "ch1-4-3-3",
+                  "label": "元素缺失时 discard(x) 不报错、remove(x) 报 KeyError，pop() 随机弹出元素"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch1-5",
+          "label": "流程控制与成绩管理系统实践",
+          "children": [
+            {
+              "id": "ch1-5-1",
+              "label": "缩进代码块与分支结构",
+              "children": [
+                {
+                  "id": "ch1-5-1-1",
+                  "label": "Python 用缩进（通常4空格）划分代码块，严禁在同一代码中混用空格与 Tab 制表符"
+                },
+                {
+                  "id": "ch1-5-1-2",
+                  "label": "if-elif-else 具备短路特性，命中首个为真分支执行后立即跳过后续所有分支"
+                },
+                {
+                  "id": "ch1-5-1-3",
+                  "label": "三元表达式 True_expr if cond else False_expr 可将简单双分支浓缩为单行赋值"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-2",
+              "label": "循环控制三剑客机制",
+              "children": [
+                {
+                  "id": "ch1-5-2-1",
+                  "label": "break 立即终止最内层整个循环，不再执行后续迭代且跳过循环绑定的 else 子句"
+                },
+                {
+                  "id": "ch1-5-2-2",
+                  "label": "continue 仅结束当前这一次迭代，跳过循环体剩余语句直接返回首行进入下一轮"
+                },
+                {
+                  "id": "ch1-5-2-3",
+                  "label": "for/while...else 仅在循环正常跑完且全程未触发 break 时执行，常用于素数判定"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-3",
+              "label": "高阶迭代与推导式工具",
+              "children": [
+                {
+                  "id": "ch1-5-3-1",
+                  "label": "range(start,stop,step) 左闭右开生成整数，推导式 [expr for x in it]"
+                },
+                {
+                  "id": "ch1-5-3-2",
+                  "label": "zip() 将多序列对应元素配对为元组（以最短序列为准），enumerate() 同步返回序号"
+                },
+                {
+                  "id": "ch1-5-3-3",
+                  "label": "map(func, iter) 批量映射函数返回迭代器而非列表，须用 list() 或 sum() 消费"
+                }
+              ]
+            },
+            {
+              "id": "ch1-5-4",
+              "label": "成绩管理系统数据建模",
+              "children": [
+                {
+                  "id": "ch1-5-4-1",
+                  "label": "持久化三表 student/course/score.dat，主键不可改且成绩表须满足参照完整性"
+                },
+                {
+                  "id": "ch1-5-4-2",
+                  "label": "内存层学生/课程用嵌套字典 {主键: {属性}}，成绩表用元组复合主键 {(学号, 课程号): 记录}"
+                },
+                {
+                  "id": "ch1-5-4-3",
+                  "label": "核心业务含增删改即刻写盘、按课程批量录入支持暂存、个人成绩单与五级分段统计"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch2",
+      "side": "left",
+      "short": "02 函数文件库",
+      "color": "#0284c7",
+      "label": "第1章（下）函数、文件、异常与数据库",
+      "tag": {
+        "type": "hot",
+        "text": "存储必考"
+      },
+      "note": "DB-API五步：连(connect)→游(cursor)→执(execute)→提(commit/rollback)→关(close)。",
+      "children": [
+        {
+          "id": "ch2-1",
+          "label": "1. Python函数与变量作用域",
+          "note": "参数顺序口诀：普通位置→*args→默认关键字→**kwargs；作用域查找按LEGB向上找。",
+          "children": [
+            {
+              "id": "ch2-1-1",
+              "label": "函数定义与返回值机制",
+              "children": [
+                {
+                  "id": "ch2-1-1-1",
+                  "label": "核心价值在于任务分解与代码重用，减少冗余代码并显著提升数据分析系统的可维护性"
+                },
+                {
+                  "id": "ch2-1-1-2",
+                  "label": "def语句创建function类型对象，执行到return立即结束函数并将结果返回至调用处"
+                },
+                {
+                  "id": "ch2-1-1-3",
+                  "label": "无return时隐式返回None，逗号隔开的多返回值本质上打包为一个元组tuple供外部解包"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-2",
+              "label": "可变与不可变参数传递机制",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch2-1-2-1",
+                  "label": "参数传递本质是调用时将实参自动赋值给形参变量，两者在传递瞬间指向同一对象"
+                },
+                {
+                  "id": "ch2-1-2-2",
+                  "label": "不可变类型（int/float/str/tuple）在函数内重新赋值不会改变外部实参原值"
+                },
+                {
+                  "id": "ch2-1-2-3",
+                  "label": "可变类型（list/dict/set）原地修改会同步影响外部实参，需传.copy()或[:]防护"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-3",
+              "label": "位置参数与关键字参数",
+              "children": [
+                {
+                  "id": "ch2-1-3-1",
+                  "label": "位置参数按从左到右顺序依次赋值给形参，调用顺序改变会直接导致计算结果改变"
+                },
+                {
+                  "id": "ch2-1-3-2",
+                  "label": "关键字参数采用name=value形式起到数据标签作用，可不依赖形参定义顺序准确传值"
+                },
+                {
+                  "id": "ch2-1-3-3",
+                  "label": "默认参数在定义阶段指定缺省值使参数可选，⚠️必须放在所有非默认位置参数之后"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-4",
+              "label": "可变参数与实参解包",
+              "children": [
+                {
+                  "id": "ch2-1-4-1",
+                  "label": "定义时单星号*args收集任意数量位置参数并打包为元组tuple，适合不定长数据聚合"
+                },
+                {
+                  "id": "ch2-1-4-2",
+                  "label": "定义时双星号**kwargs收集任意数量关键字参数并打包为字典dict，提升接口扩展性"
+                },
+                {
+                  "id": "ch2-1-4-3",
+                  "label": "调用时*list将列表或元组解包为位置参数，**dict将字典键值对解包为关键字参数"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-5",
+              "label": "变量作用域与LEGB查找规则",
+              "tag": {
+                "type": "trap",
+                "text": "易错避坑"
+              },
+              "children": [
+                {
+                  "id": "ch2-1-5-1",
+                  "label": "局部变量在函数内创建且结束即销毁，全局变量在函数外创建且作用范围为单个文件"
+                },
+                {
+                  "id": "ch2-1-5-2",
+                  "label": "函数内定义同名局部变量会暂时隐藏全局变量；修改全局变量须在开头声明global"
+                },
+                {
+                  "id": "ch2-1-5-3",
+                  "label": "Python按L局部→E嵌套→G全局→B内置顺序查找变量，改外层非全局变量用nonlocal"
+                },
+                {
+                  "id": "ch2-1-5-4",
+                  "label": "⚠️仅读全局变量无需global，若先读后赋值未声明global会触发UnboundLocalError"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-6",
+              "label": "匿名函数lambda语法与应用",
+              "children": [
+                {
+                  "id": "ch2-1-6-1",
+                  "label": "语法为lambda args: expr，它是表达式而非def语句，函数体仅能包含单个表达式"
+                },
+                {
+                  "id": "ch2-1-6-2",
+                  "label": "常作sort(key=lambda x: x[1])排序键，实现二维股票列表按涨跌幅自定义排序"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-7",
+              "label": "高阶函数map映射机制",
+              "children": [
+                {
+                  "id": "ch2-1-7-1",
+                  "label": "map(func, iterable)对序列每个元素施加统一变换，如将字符串涨跌幅批量转为浮点数"
+                },
+                {
+                  "id": "ch2-1-7-2",
+                  "label": "⚠️Python 3中map返回惰性迭代器而非列表，必须用list()转换或for遍历取数"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-8",
+              "label": "高阶函数filter过滤机制",
+              "children": [
+                {
+                  "id": "ch2-1-8-1",
+                  "label": "filter(func, iterable)按条件筛选保留返回True的元素，如过滤出上涨股票记录"
+                },
+                {
+                  "id": "ch2-1-8-2",
+                  "label": "⚠️与map相同，filter在Python 3中返回惰性迭代器，需用list()转换才能查看内容"
+                }
+              ]
+            },
+            {
+              "id": "ch2-1-9",
+              "label": "functools.reduce累积聚合",
+              "children": [
+                {
+                  "id": "ch2-1-9-1",
+                  "label": "functools.reduce对序列元素依次执行二元累积聚合运算，适合连加连乘等归约场景"
+                },
+                {
+                  "id": "ch2-1-9-2",
+                  "label": "需先从functools模块导入方可使用，接收双参函数与可迭代对象并返回最终单一聚合值"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-2",
+          "label": "2. 文件操作与数据序列化",
+          "note": "大文件铁律：with open(..., encoding='utf-8') 配合 for line in f；JSON中文必写 ensure_ascii=False。",
+          "children": [
+            {
+              "id": "ch2-2-1",
+              "label": "文件路径与os.path目录操作",
+              "children": [
+                {
+                  "id": "ch2-2-1-1",
+                  "label": "绝对路径从根目录开始完整描述位置，相对路径从当前工作目录os.getcwd()开始描述"
+                },
+                {
+                  "id": "ch2-2-1-2",
+                  "label": "os.listdir()列出目录下所有文件名，os.path.exists()检测文件或目录是否存在"
+                },
+                {
+                  "id": "ch2-2-1-3",
+                  "label": "⚠️Windows用反斜杠\\而Mac/Linux用正斜杠/，工程中统一用os.path.join()拼接"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-2",
+              "label": "文本文件与二进制文件区别",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch2-2-2-1",
+                  "label": "磁盘底层均以二进制存储，本质区别在于文本文件有统一字符编码而二进制文件没有"
+                },
+                {
+                  "id": "ch2-2-2-2",
+                  "label": "文本文件(.txt/.csv)读取自动解码为str，二进制文件(PDF/图片)直接读写bytes"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-3",
+              "label": "字符编码与解码机制",
+              "children": [
+                {
+                  "id": "ch2-2-3-1",
+                  "label": "Unicode为全球字符分配唯一码位，编码将字符转为字节流，解码将字节流还原为字符串"
+                },
+                {
+                  "id": "ch2-2-3-2",
+                  "label": "Mac/Linux默认UTF-8而Windows默认GBK，编码不匹配会报UnicodeDecodeError"
+                },
+                {
+                  "id": "ch2-2-3-3",
+                  "label": "读写中文文本文件时务必显式指定encoding='utf-8'（或'gbk'）以确保跨平台无乱码"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-4",
+              "label": "open()文件打开模式表",
+              "tag": {
+                "type": "trap",
+                "text": "模式避坑"
+              },
+              "children": [
+                {
+                  "id": "ch2-2-4-1",
+                  "label": "r只读（默认）不存在则报FileNotFoundError；w覆盖写入会立即清空原文件内容"
+                },
+                {
+                  "id": "ch2-2-4-2",
+                  "label": "x独占创建在文件已存在时报FileExistsError防覆盖；a追加写入在文件末尾续写日志"
+                },
+                {
+                  "id": "ch2-2-4-3",
+                  "label": "t为文本模式（默认），b为二进制模式（rb/wb），⚠️二进制模式禁止传入encoding参数"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-5",
+              "label": "with上下文管理器机制",
+              "tag": {
+                "type": "hot",
+                "text": "必考"
+              },
+              "children": [
+                {
+                  "id": "ch2-2-5-1",
+                  "label": "采用with open(path,'r',encoding='utf-8') as f语法，替代手动调用close()"
+                },
+                {
+                  "id": "ch2-2-5-2",
+                  "label": "无论代码块内是否发生异常，退出with块时均自动关闭文件释放句柄，防止数据丢失泄漏"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-6",
+              "label": "大文件逐行读写与文件指针",
+              "children": [
+                {
+                  "id": "ch2-2-6-1",
+                  "label": "大文件用for line in f逐行迭代省内存，避免read()/readlines()引发OOM"
+                },
+                {
+                  "id": "ch2-2-6-2",
+                  "label": "write()返回写入字符数，writelines()写字符串列表，两者均不自动添加换行符\\n"
+                },
+                {
+                  "id": "ch2-2-6-3",
+                  "label": "读取至尾部触发EOF，调用f.seek(0)可将指针重置回文件开头，f.tell()返回当前偏移量"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-7",
+              "label": "CSV逗号分隔值格式",
+              "children": [
+                {
+                  "id": "ch2-2-7-1",
+                  "label": "以纯文本按行存储二维表格数据，字段间以逗号分隔且首行常为列标题，通用性极强"
+                },
+                {
+                  "id": "ch2-2-7-2",
+                  "label": "原生用line.rstrip().split(',')拆字段，实战常用csv模块或pandas.read_csv()"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-8",
+              "label": "JSON跨语言数据交换格式",
+              "tag": {
+                "type": "star",
+                "text": "高频考点"
+              },
+              "children": [
+                {
+                  "id": "ch2-2-8-1",
+                  "label": "轻量级语言无关文本格式，[]表数组、{}表对象，⚠️所有键名与字符串必须使用双引号"
+                },
+                {
+                  "id": "ch2-2-8-2",
+                  "label": "json.dumps()将对象转JSON串，json.loads()解析为字典或列表，广泛用于API交互"
+                },
+                {
+                  "id": "ch2-2-8-3",
+                  "label": "⚠️含中文数据序列化务必加ensure_ascii=False，否则中文会被转义成\\uXXXX编码"
+                }
+              ]
+            },
+            {
+              "id": "ch2-2-9",
+              "label": "Pickle二进制对象序列化",
+              "children": [
+                {
+                  "id": "ch2-2-9-1",
+                  "label": "Python专用二进制持久化模块，通过pickle.dump()与pickle.load()原样存取任意对象"
+                },
+                {
+                  "id": "ch2-2-9-2",
+                  "label": "必须配合wb/rb二进制模式使用，适合保存嵌套字典或机器学习模型，但不跨语言且不可直读"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-3",
+          "label": "3. Python异常处理机制",
+          "note": "顺序铁律：try→except→else（无异常）→finally（必执行，清资源）。",
+          "children": [
+            {
+              "id": "ch2-3-1",
+              "label": "try-except-else-finally执行逻辑",
+              "tag": {
+                "type": "hot",
+                "text": "必考简答"
+              },
+              "children": [
+                {
+                  "id": "ch2-3-1-1",
+                  "label": "严格按try→except→else→finally顺序编写，且try后至少须有一个except或finally"
+                },
+                {
+                  "id": "ch2-3-1-2",
+                  "label": "except支持单异常、多异常元组及as err绑定详情，兜底的裸except必须写在所有分支最后"
+                },
+                {
+                  "id": "ch2-3-1-3",
+                  "label": "else子句仅当try块完全正常执行、未发生任何异常时才会被触发执行"
+                },
+                {
+                  "id": "ch2-3-1-4",
+                  "label": "finally子句无论是否发生异常均必然执行，专门用于关闭数据库连接与释放系统资源"
+                }
+              ]
+            },
+            {
+              "id": "ch2-3-2",
+              "label": "商务分析常见内置异常",
+              "children": [
+                {
+                  "id": "ch2-3-2-1",
+                  "label": "IndexError为序列索引越界，KeyError为字典键缺失，NameError为访问未定义或局部变量"
+                },
+                {
+                  "id": "ch2-3-2-2",
+                  "label": "ValueError为值非法，TypeError为类型不匹配，ZeroDivisionError为除数为零"
+                },
+                {
+                  "id": "ch2-3-2-3",
+                  "label": "FileNotFoundError为路径不存在，UnicodeDecodeError为文件编码与指定编码不符"
+                }
+              ]
+            },
+            {
+              "id": "ch2-3-3",
+              "label": "raise主动抛异常与assert断言",
+              "children": [
+                {
+                  "id": "ch2-3-3-1",
+                  "label": "raise语句用于主动触发指定异常（如raise ValueError），可被外层try-except捕获处理"
+                },
+                {
+                  "id": "ch2-3-3-2",
+                  "label": "assert cond, info在条件为False时抛AssertionError，适合数据边界校验调试"
+                }
+              ]
+            },
+            {
+              "id": "ch2-3-4",
+              "label": "自定义异常类与日志记录",
+              "children": [
+                {
+                  "id": "ch2-3-4-1",
+                  "label": "继承内置Exception类，在__init__中保存重复股票代码、脏数据行号等业务上下文属性"
+                },
+                {
+                  "id": "ch2-3-4-2",
+                  "label": "在自定义异常类中封装write_log()方法，捕获后以追加模式a将错误详情落盘且不中断主流程"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch2-4",
+          "label": "4. 数据库操作与DB-API规范",
+          "note": "三大防扣分：增删改必commit()、sqlite用?而pymysql用%s、finally先关cursor再关conn。",
+          "children": [
+            {
+              "id": "ch2-4-1",
+              "label": "数据库概念与分类",
+              "children": [
+                {
+                  "id": "ch2-4-1-1",
+                  "label": "数据库是按数据结构组织存储数据的电子文件柜，具有有组织、可共享、统一管理特征"
+                },
+                {
+                  "id": "ch2-4-1-2",
+                  "label": "关系型数据库（RDBMS）基于二维表存储并支持ACID事务，代表为SQLite、MySQL与Oracle"
+                },
+                {
+                  "id": "ch2-4-1-3",
+                  "label": "非关系型数据库（NoSQL）适合非结构化与高并发场景，代表为文档型MongoDB与键值型Redis"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-2",
+              "label": "SQL核心操作CRUD与建表",
+              "children": [
+                {
+                  "id": "ch2-4-2-1",
+                  "label": "CREATE TABLE IF NOT EXISTS定义字段类型与PRIMARY KEY主键，保证建表幂等"
+                },
+                {
+                  "id": "ch2-4-2-2",
+                  "label": "增删改查分别对应INSERT INTO、DELETE FROM、UPDATE SET与SELECT FROM"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-3",
+              "label": "Python DB-API五步标准流程",
+              "tag": {
+                "type": "hot",
+                "text": "大题必背"
+              },
+              "children": [
+                {
+                  "id": "ch2-4-3-1",
+                  "label": "第1-2步：导入sqlite3或pymysql驱动，调用connect()建立连接获取Connection对象"
+                },
+                {
+                  "id": "ch2-4-3-2",
+                  "label": "第3步：调用conn.cursor()创建游标对象，负责向数据库发送SQL语句并接收结果集"
+                },
+                {
+                  "id": "ch2-4-3-3",
+                  "label": "第4步：用execute()/executemany()执行SQL，查询用fetchone()/fetchall()取数"
+                },
+                {
+                  "id": "ch2-4-3-4",
+                  "label": "第5步：在finally块中按先cursor.close()、后conn.close()顺序释放数据库连接"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-4",
+              "label": "事务提交commit与异常回滚rollback",
+              "tag": {
+                "type": "hot",
+                "text": "核心采分点"
+              },
+              "children": [
+                {
+                  "id": "ch2-4-4-1",
+                  "label": "执行INSERT/UPDATE/DELETE后必调conn.commit()提交事务，否则修改不会落盘"
+                },
+                {
+                  "id": "ch2-4-4-2",
+                  "label": "except块中调用conn.rollback()撤销未提交操作，恢复至上次提交状态以保障数据一致性"
+                },
+                {
+                  "id": "ch2-4-4-3",
+                  "label": "⚠️try前须初始化conn与cursor为None，finally判空后再关闭防UnboundLocalError"
+                }
+              ]
+            },
+            {
+              "id": "ch2-4-5",
+              "label": "参数化占位符防SQL注入",
+              "tag": {
+                "type": "trap",
+                "text": "占位符避坑"
+              },
+              "children": [
+                {
+                  "id": "ch2-4-5-1",
+                  "label": "用cursor.execute(sql,params)传参代替字符串拼接，可防止SQL注入攻击与转义错误"
+                },
+                {
+                  "id": "ch2-4-5-2",
+                  "label": "⚠️sqlite3占位符用?（或:name），pymysql无论字段为何种类型一律用%s（切忌写%d）"
+                },
+                {
+                  "id": "ch2-4-5-3",
+                  "label": "配合cursor.executemany(sql,records)一次提交大批量元组列表，显著提升入库吞吐量"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch3",
+      "side": "left",
+      "short": "03 网络爬虫",
+      "color": "#c9182b",
+      "label": "第2-3章 网络爬虫基础与编程",
+      "tag": {
+        "type": "hot",
+        "text": "🔥 最高重点"
+      },
+      "note": "30分大题红线：必须写清建连接→配Headers→取源码→正则/BS4/XPath提取→清洗翻页→入库！",
+      "children": [
+        {
+          "id": "ch3-1",
+          "label": "爬虫基础与网页结构",
+          "note": "掌握爬虫定义、4大分类与常用HTML标签，理解DOM树与F12抓包入口",
+          "children": [
+            {
+              "id": "ch3-1-1",
+              "label": "网络爬虫概念与机理",
+              "tag": {
+                "type": "star",
+                "text": "名词解释"
+              },
+              "children": [
+                {
+                  "id": "ch3-1-1-1",
+                  "label": "核心定义：按照一定规则自动从网页抓取数据的代码或脚本程序"
+                },
+                {
+                  "id": "ch3-1-1-2",
+                  "label": "本质机理：模拟浏览器向目标服务器发起请求获取源码或数据包并提取字段"
+                },
+                {
+                  "id": "ch3-1-1-3",
+                  "label": "三大核心优势：具备全天候运行、无人值守与批量采集效率高的特点"
+                }
+              ]
+            },
+            {
+              "id": "ch3-1-2",
+              "label": "网络爬虫四大分类",
+              "children": [
+                {
+                  "id": "ch3-1-2-1",
+                  "label": "通用网络爬虫：面向全网抓取构建搜索引擎索引，须严格遵守robots协议"
+                },
+                {
+                  "id": "ch3-1-2-2",
+                  "label": "聚焦网络爬虫：商务数据分析最常用，仅定向抓取特定主题或业务网页"
+                },
+                {
+                  "id": "ch3-1-2-3",
+                  "label": "增量式网络爬虫：仅采集新产生或内容发生变更的页面，大幅减少重复下载"
+                },
+                {
+                  "id": "ch3-1-2-4",
+                  "label": "深层网络爬虫：专门抓取隐藏在搜索表单、登录验证或Ajax动态加载后的数据"
+                }
+              ]
+            },
+            {
+              "id": "ch3-1-3",
+              "label": "网页DOM树与常用HTML标签",
+              "children": [
+                {
+                  "id": "ch3-1-3-1",
+                  "label": "DOM树结构：浏览器将HTML尖括号标签解析为父子兄弟嵌套的树形节点模型"
+                },
+                {
+                  "id": "ch3-1-3-2",
+                  "label": "开发者工具F12：Elements定位元素DOM源码，Network抓包看请求头与Ajax包"
+                },
+                {
+                  "id": "ch3-1-3-3",
+                  "label": "布局与列表标签：div划定区块容器，ul/ol配合li展示无序或有序排行榜列表"
+                },
+                {
+                  "id": "ch3-1-3-4",
+                  "label": "文本与链接标签：a标签href属性存跳转网址，img用src指明图片地址，span包短文本"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-2",
+          "label": "HTTP协议与requests请求",
+          "note": "必考GET与POST对比、状态码含义、Robots协议及requests四大核心参数",
+          "children": [
+            {
+              "id": "ch3-2-1",
+              "label": "HTTP与HTTPS通信协议",
+              "tag": {
+                "type": "star",
+                "text": "名词解释"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-1-1",
+                  "label": "HTTP协议：客户端与Web服务器间采用请求—响应模式的无状态应用层协议"
+                },
+                {
+                  "id": "ch3-2-1-2",
+                  "label": "HTTPS协议：在HTTP基础上叠加SSL/TLS加密层，防止数据在传输中被窃听篡改"
+                },
+                {
+                  "id": "ch3-2-1-3",
+                  "label": "报文结构：请求报文含请求行/请求头/请求体，响应报文含状态行/响应头/响应体"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-2",
+              "label": "常见HTTP状态码含义",
+              "children": [
+                {
+                  "id": "ch3-2-2-1",
+                  "label": "200 OK：表示请求成功且服务器正常返回网页源码或JSON响应数据"
+                },
+                {
+                  "id": "ch3-2-2-2",
+                  "label": "301与302重定向：分别代表目标资源永久重定向与临时重定向跳转"
+                },
+                {
+                  "id": "ch3-2-2-3",
+                  "label": "403 Forbidden：服务器拒绝访问，爬虫中多因未伪装UA或IP被封禁导致"
+                },
+                {
+                  "id": "ch3-2-2-4",
+                  "label": "404与500系列：404表示目标网址资源不存在，500/502/503表示服务器内部错误"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-3",
+              "label": "GET请求与POST请求对比",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-3-1",
+                  "label": "功能语义差异：GET用于获取网页资源不修改服务器，POST用于向服务器提交数据"
+                },
+                {
+                  "id": "ch3-2-3-2",
+                  "label": "参数位置与安全：GET用params拼在URL末尾暴露且限长，POST放请求体data更安全"
+                },
+                {
+                  "id": "ch3-2-3-3",
+                  "label": "缓存与爬虫场景：GET可缓存用于爬静态页与开放接口，POST不缓存多用于模拟登录"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-4",
+              "label": "Robots协议合规边界",
+              "children": [
+                {
+                  "id": "ch3-2-4-1",
+                  "label": "存放与格式：位于网站根目录的robots.txt纯文本文件，全称网络爬虫排除标准"
+                },
+                {
+                  "id": "ch3-2-4-2",
+                  "label": "核心指令：通过Allow声明允许抓取的目录，通过Disallow声明禁止抓取的路径"
+                },
+                {
+                  "id": "ch3-2-4-3",
+                  "label": "约束性质：技术上属行业自律君子协定，但在商业合规与法律边界上具重要意义"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-5",
+              "label": "requests响应提取三种方式",
+              "tag": {
+                "type": "trap",
+                "text": "易错避坑"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-5-1",
+                  "label": "静态HTML源码：使用response.text获取字符串，配合encoding='utf-8'文本模式保存"
+                },
+                {
+                  "id": "ch3-2-5-2",
+                  "label": "Ajax动态数据包：使用response.json()直接将JSON反序列化为Python字典或列表"
+                },
+                {
+                  "id": "ch3-2-5-3",
+                  "label": "图片等二进制流：必须用response.content提取bytes并以'wb'写入，用text会乱码"
+                }
+              ]
+            },
+            {
+              "id": "ch3-2-6",
+              "label": "requests.get四大核心参数",
+              "tag": {
+                "type": "star",
+                "text": "必背参数"
+              },
+              "children": [
+                {
+                  "id": "ch3-2-6-1",
+                  "label": "headers请求头：字典格式配置User-Agent与Cookie，伪装浏览器绕过身份拦截"
+                },
+                {
+                  "id": "ch3-2-6-2",
+                  "label": "params动态参数：字典格式传递URL查询字符串如关键词与分页参数，自动拼接"
+                },
+                {
+                  "id": "ch3-2-6-3",
+                  "label": "timeout超时时间：设置等待服务器响应最大秒数，防止网络故障导致程序挂起"
+                },
+                {
+                  "id": "ch3-2-6-4",
+                  "label": "proxies代理IP：字典配置代理服务器地址与端口，隐藏真实IP规避高频封禁"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-3",
+          "label": "三大网页解析技术",
+          "note": "掌握re正则、BeautifulSoup与XPath各自语法与易错点，熟背三者横向对比",
+          "children": [
+            {
+              "id": "ch3-3-1",
+              "label": "正则表达式元字符与函数",
+              "tag": {
+                "type": "star",
+                "text": "高频考点"
+              },
+              "children": [
+                {
+                  "id": "ch3-3-1-1",
+                  "label": "高频字符集：\\d匹配数字，\\w匹配字母数字下划线，\\s匹配空白，^与$匹配首尾"
+                },
+                {
+                  "id": "ch3-3-1-2",
+                  "label": "爬虫黄金组合：.*?非贪婪匹配配合()分组捕获与re.S跨行标志精准提取标签内容"
+                },
+                {
+                  "id": "ch3-3-1-3",
+                  "label": "findall与finditer：findall返回所有匹配列表最常用，finditer返回迭代器省内存"
+                },
+                {
+                  "id": "ch3-3-1-4",
+                  "label": "search与match区别：search全串搜首个匹配，match必须从开头匹配否则返回None"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-2",
+              "label": "BeautifulSoup解析与定位",
+              "tag": {
+                "type": "trap",
+                "text": "class_避坑"
+              },
+              "children": [
+                {
+                  "id": "ch3-3-2-1",
+                  "label": "对象实例化：使用BeautifulSoup(response.text, 'lxml')将源码构造成结构化树"
+                },
+                {
+                  "id": "ch3-3-2-2",
+                  "label": "find_all属性定位：class是Python保留字必须写作class_，而id属性不加下划线"
+                },
+                {
+                  "id": "ch3-3-2-3",
+                  "label": "select CSS选择器：#表示id，.表示class，>表示直接子层级，空格表示任意后代"
+                },
+                {
+                  "id": "ch3-3-2-4",
+                  "label": "文本与属性提取：.string仅取直系文本易返None，优先用.text；属性按tag['href']取"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-3",
+              "label": "XPath路径表达式解析",
+              "tag": {
+                "type": "trap",
+                "text": "索引从1起"
+              },
+              "children": [
+                {
+                  "id": "ch3-3-3-1",
+                  "label": "实例化与层级：etree.HTML(text)建树，/表示单层直接子节点，//表示跨任意层级"
+                },
+                {
+                  "id": "ch3-3-3-2",
+                  "label": "索引与属性条件：同级索引[n]从1开始计数，支持[@class='x' and @id='y']逻辑组合"
+                },
+                {
+                  "id": "ch3-3-3-3",
+                  "label": "文本与属性提取：/text()取直系文本，//text()取全部后代文本，/@href提取属性值"
+                },
+                {
+                  "id": "ch3-3-3-4",
+                  "label": "浏览器快捷技巧：在Chrome的Elements面板右击节点选Copy XPath可一键生成路径"
+                }
+              ]
+            },
+            {
+              "id": "ch3-3-4",
+              "label": "三大解析技术横向对比",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch3-3-4-1",
+                  "label": "正则表达式：纯字符串匹配速度快，适合非结构化文本或JS变量，但复杂HTML难维护"
+                },
+                {
+                  "id": "ch3-3-4-2",
+                  "label": "BeautifulSoup：Python对象树语法最直观容错好，适合中小静态页但运行速度较慢"
+                },
+                {
+                  "id": "ch3-3-4-3",
+                  "label": "XPath表达式：底层C语言libxml2实现速度极快定位精准，最适合中大型高并发爬虫"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-4",
+          "label": "动态网页与反爬应对",
+          "note": "区分静态与Ajax动态加载，熟记5大反爬机制对应的反反爬工程方案",
+          "children": [
+            {
+              "id": "ch3-4-1",
+              "label": "静态与Ajax动态网页判别",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch3-4-1-1",
+                  "label": "交互现象判别：下拉滚动条时网址不变但页面局部自动刷出新数据即属动态加载"
+                },
+                {
+                  "id": "ch3-4-1-2",
+                  "label": "开发者工具验证：页面源码无目标数据，在Network的XHR中发现JSON包即Ajax动态"
+                },
+                {
+                  "id": "ch3-4-1-3",
+                  "label": "爬取思路差异：静态页直接解析HTML，动态页首选直连Ajax接口用.json()解析"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-2",
+              "label": "身份伪装与IP防封策略",
+              "children": [
+                {
+                  "id": "ch3-4-2-1",
+                  "label": "User-Agent伪装：在headers中配置真实浏览器UA或构建UA池随机切换绕过拦截"
+                },
+                {
+                  "id": "ch3-4-2-2",
+                  "label": "限频延时降速：在循环翻页中加入time.sleep()随机休眠降低单位时间请求频率"
+                },
+                {
+                  "id": "ch3-4-2-3",
+                  "label": "代理IP池轮换：通过proxies参数随机选用代理服务器中转请求隐藏本机真实IP"
+                }
+              ]
+            },
+            {
+              "id": "ch3-4-3",
+              "label": "登录态保持与浏览器渲染",
+              "children": [
+                {
+                  "id": "ch3-4-3-1",
+                  "label": "Cookie存客户端、Session存服务端，用requests.Session()自动保持登录态"
+                },
+                {
+                  "id": "ch3-4-3-2",
+                  "label": "Selenium渲染：强JS加密页用webdriver.Chrome()驱动浏览器取page_source"
+                },
+                {
+                  "id": "ch3-4-3-3",
+                  "label": "验证码与并发提速：验证码接打码平台或OCR；I/O密集型爬虫可用线程池或异步协程加速"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch3-5",
+          "label": "数据清洗与30分大题实战",
+          "note": "大题严禁概括作答！牢记六步伪代码结构与东方财富网分红爬虫双表清洗逻辑",
+          "children": [
+            {
+              "id": "ch3-5-1",
+              "label": "爬虫数据清洗四大核心",
+              "tag": {
+                "type": "star",
+                "text": "必背简答"
+              },
+              "children": [
+                {
+                  "id": "ch3-5-1-1",
+                  "label": "缺失值处理：用df.isnull()检测空值，视业务采用df.dropna()删除或fillna()填充"
+                },
+                {
+                  "id": "ch3-5-1-2",
+                  "label": "重复值处理：用df.duplicated()检测重复抓取记录，调用df.drop_duplicates()去重"
+                },
+                {
+                  "id": "ch3-5-1-3",
+                  "label": "异常值处理：按业务阈值如价格超100置为None，再统一执行删除或均值修正"
+                },
+                {
+                  "id": "ch3-5-1-4",
+                  "label": "乱码与格式：apparent_encoding防乱码，去¥转float，CSV用utf-8-sig保存"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-2",
+              "label": "30分大题六步精细伪代码",
+              "tag": {
+                "type": "hot",
+                "text": "大题红线"
+              },
+              "children": [
+                {
+                  "id": "ch3-5-2-1",
+                  "label": "第1至2步：导入requests与解析库，配置URL模板、headers请求头并初始化存储字典"
+                },
+                {
+                  "id": "ch3-5-2-2",
+                  "label": "第3至4步：循环翻页发GET请求配timeout与try异常处理，按状态码200提取源码或JSON"
+                },
+                {
+                  "id": "ch3-5-2-3",
+                  "label": "第5至6步：用BS4/XPath/正则提取字段并sleep延时，转DataFrame清洗后to_csv"
+                }
+              ]
+            },
+            {
+              "id": "ch3-5-3",
+              "label": "上市公司分红爬虫综合案例",
+              "children": [
+                {
+                  "id": "ch3-5-3-1",
+                  "label": "双表结构设计：分红数据表含15字段如送转现金比例与股息率，基本信息表含8核心字段"
+                },
+                {
+                  "id": "ch3-5-3-2",
+                  "label": "文本比例清洗：用正则将10送2转4派5.5元自动换算为每股送股、转股与现金分红数值"
+                },
+                {
+                  "id": "ch3-5-3-3",
+                  "label": "多条件关联查询：按股票代码左连接两表，支持代码/行业/区域/年份多选筛选并升序排序"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch4",
+      "side": "left",
+      "short": "04 NumPy基础",
+      "color": "#0d9488",
+      "label": "第4-5章 NumPy 数值计算基础",
+      "tag": {
+        "type": "star",
+        "text": "★★★★"
+      },
+      "note": "广播口诀：尾部右对齐，相等或为1；axis=0跨行按列算，axis=1跨列按行算。",
+      "children": [
+        {
+          "id": "ch4-1",
+          "label": "4.1 ndarray 基础与数组创建",
+          "note": "核心同质性约束：标签数组与数值矩阵必须拆分存储，避免数值被强制转为字符串。",
+          "children": [
+            {
+              "id": "ch4-1-1",
+              "label": "NumPy 定位与核心优势",
+              "children": [
+                {
+                  "id": "ch4-1-1-1",
+                  "label": "① 科学计算底层基石：Python 数值计算核心库，亦是 Pandas、SciPy 底层引擎"
+                },
+                {
+                  "id": "ch4-1-1-2",
+                  "label": "② 免循环矢量化运算：运用向量与矩阵计算，无需 for 或 while 循环即可批处理"
+                },
+                {
+                  "id": "ch4-1-1-3",
+                  "label": "③ 底层 C 连续存储：元素同质且内存连续排布，标准导入为 import numpy as np"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-2",
+              "label": "ndarray 与 Python list 核心对比",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch4-1-2-1",
+                  "label": "① 数据类型约束：list 可异质混存任意对象，ndarray 强制同质即元素同一 dtype"
+                },
+                {
+                  "id": "ch4-1-2-2",
+                  "label": "② 内存布局效率：list 存对象指针内存分散，ndarray 底层连续内存块紧凑省空间"
+                },
+                {
+                  "id": "ch4-1-2-3",
+                  "label": "③ 运算机制与速度：list 的 + 拼接、* 重复，ndarray 矢量化与广播快数十倍"
+                },
+                {
+                  "id": "ch4-1-2-4",
+                  "label": "④ 多维分析能力：ndarray 原生支持多维轴操作、布尔/花式索引及线性代数函数"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-3",
+              "label": "ndarray 核心元数据属性",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-1-3-1",
+                  "label": "① dtype（数据类型）：数组元素的统一类型与字节长，如 int64、float64、bool"
+                },
+                {
+                  "id": "ch4-1-3-2",
+                  "label": "② ndim（维度数）：查看数组轴的个数，一维向量返回 1，二维矩阵返回 2"
+                },
+                {
+                  "id": "ch4-1-3-3",
+                  "label": "③ shape（数组形状）：返回各维度长度的整数元组，如 (4, 5) 表示 4 行 5 列"
+                },
+                {
+                  "id": "ch4-1-3-4",
+                  "label": "④ size 与 itemsize：size 为总元素数（各维乘积），itemsize 为单元素字节数"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-4",
+              "label": "数据类型转换 astype 方法",
+              "children": [
+                {
+                  "id": "ch4-1-4-1",
+                  "label": "① 基本语法：调用 arr.astype(np.float64) 将数组元素转换为目标数据类型"
+                },
+                {
+                  "id": "ch4-1-4-2",
+                  "label": "② 必定返回副本：astype 始终创建新数组副本，即使类型相同也不会原地修改"
+                },
+                {
+                  "id": "ch4-1-4-3",
+                  "label": "③ 浮点转整截断：浮点数转为整型时直接舍弃小数部分截断，而非四舍五入"
+                }
+              ]
+            },
+            {
+              "id": "ch4-1-5",
+              "label": "常用数组创建函数",
+              "children": [
+                {
+                  "id": "ch4-1-5-1",
+                  "label": "① 序列与等差：np.array 转序列为数组，np.arange 按左闭右开生成等差一维数组"
+                },
+                {
+                  "id": "ch4-1-5-2",
+                  "label": "② 常量填充：ones 全 1、zeros 全 0（默认 float64），full(shape, val) 填指定值"
+                },
+                {
+                  "id": "ch4-1-5-3",
+                  "label": "③ ⚠️ empty 陷阱：只分配内存不初始化，内含残余垃圾值，不可当全 0 数组累加"
+                },
+                {
+                  "id": "ch4-1-5-4",
+                  "label": "④ 等距与随机：linspace 闭区间均分、eye 单位阵，random 含 rand/randn/randint"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-2",
+          "label": "4.2 索引切片与内存机制",
+          "note": "切片改值会污染原数组（视图）；布尔索引多条件必须用 & | ~ 且每个条件加括号！",
+          "children": [
+            {
+              "id": "ch4-2-1",
+              "label": "多维普通索引与切片降维",
+              "children": [
+                {
+                  "id": "ch4-2-1-1",
+                  "label": "① 逗号扩展索引：多维用逗号分隔各轴下标如 arr[0, 1]，比嵌套括号更简洁高效"
+                },
+                {
+                  "id": "ch4-2-1-2",
+                  "label": "② 混合索引降维：整数与切片混用 arr[0, 1:4] 降为一维，arr[0:1, 1:4] 保持二维"
+                },
+                {
+                  "id": "ch4-2-1-3",
+                  "label": "③ 切片标量扩散：对切片赋标量如 arr[1:3] = 0 会自动广播扩散至整个切片区域"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-2",
+              "label": "视图（View）与副本（Copy）机制",
+              "tag": {
+                "type": "trap",
+                "text": "高频避坑"
+              },
+              "children": [
+                {
+                  "id": "ch4-2-2-1",
+                  "label": "① 视图共享内存：不复制底层数据以节省空间，但修改视图元素会同步篡改原数组"
+                },
+                {
+                  "id": "ch4-2-2-2",
+                  "label": "② 副本独立内存：开辟新空间完整拷贝数据，修改副本绝对不会影响原数组内容"
+                },
+                {
+                  "id": "ch4-2-2-3",
+                  "label": "③ 返回视图操作：普通切片、reshape（多数情况）、ravel、transpose/.T 与 swapaxes"
+                },
+                {
+                  "id": "ch4-2-2-4",
+                  "label": "④ 返回副本操作：显式 .copy()、布尔索引、花式索引、flatten 及 astype 转换"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-3",
+              "label": "布尔索引（Boolean Indexing）",
+              "tag": {
+                "type": "hot",
+                "text": "必考核心"
+              },
+              "children": [
+                {
+                  "id": "ch4-2-3-1",
+                  "label": "① 矢量化筛选：比较运算生成同形状布尔数组，筛选 True 位置元素且返回副本"
+                },
+                {
+                  "id": "ch4-2-3-2",
+                  "label": "② ⚠️ 位运算铁律：多条件必须用 &（与）、|（或）、~（非），禁用 and/or/not"
+                },
+                {
+                  "id": "ch4-2-3-3",
+                  "label": "③ ⚠️ 条件加括号：位运算优先级高于比较，须写 (arr > 10) & (arr < 20) 防错"
+                },
+                {
+                  "id": "ch4-2-3-4",
+                  "label": "④ 异常值清洗：支持直接赋值，如 close_price[close_price < 0] = 0 一键清零负值"
+                }
+              ]
+            },
+            {
+              "id": "ch4-2-4",
+              "label": "花式索引（Fancy Indexing）",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch4-2-4-1",
+                  "label": "① 整数数组下标：用整数列表或整数 ndarray 作索引，按指定顺序甚至重复抽子集"
+                },
+                {
+                  "id": "ch4-2-4-2",
+                  "label": "② 商业应用：如 bank_array[[3, 2, 1]] 重排名称，或配 argsort 下标联动排序"
+                },
+                {
+                  "id": "ch4-2-4-3",
+                  "label": "③ 内存返回特性：花式索引总是返回数据的新副本（Copy），区别于普通切片视图"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-3",
+          "label": "4.3 形状变换与数组拼装",
+          "children": [
+            {
+              "id": "ch4-3-1",
+              "label": "reshape 与 resize 形状重塑对比",
+              "tag": {
+                "type": "trap",
+                "text": "易错辨析"
+              },
+              "children": [
+                {
+                  "id": "ch4-3-1-1",
+                  "label": "① reshape 返回新数组：不改原数组（多为视图），允许某一维填 -1 自动推算长度"
+                },
+                {
+                  "id": "ch4-3-1-2",
+                  "label": "② resize 就地修改：直接改原数组形状且返回 None，忌写 b = a.resize((2, 3))"
+                },
+                {
+                  "id": "ch4-3-1-3",
+                  "label": "③ 元素总数守恒：使用 reshape 重塑维度时，新旧形状的总元素数 size 必须相等"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-2",
+              "label": "数组转置与轴交换",
+              "children": [
+                {
+                  "id": "ch4-3-2-1",
+                  "label": "① transpose 与 .T：交换数组轴顺序（二维即行列互换），返回原数组视图不改原值"
+                },
+                {
+                  "id": "ch4-3-2-2",
+                  "label": "② swapaxes 换轴：arr.swapaxes(ax1, ax2) 交换任意两个指定维度，同样返回视图"
+                },
+                {
+                  "id": "ch4-3-2-3",
+                  "label": "③ 分析视角切换：如练习03 将“地区×年份”GDP 矩阵转置为“年份×地区”供绘图"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-3",
+              "label": "flatten 与 ravel 数组展平对比",
+              "children": [
+                {
+                  "id": "ch4-3-3-1",
+                  "label": "① 共同功能定位：两者均可将多维数组按行优先展平为一维，类似 reshape 逆操作"
+                },
+                {
+                  "id": "ch4-3-3-2",
+                  "label": "② flatten 恒返副本：总是复制数据生成独立新副本，修改展平结果不影响原数组"
+                },
+                {
+                  "id": "ch4-3-3-3",
+                  "label": "③ ravel 优先视图：尽可能共享底层内存以省开销，修改 ravel 结果可能影响原数组"
+                }
+              ]
+            },
+            {
+              "id": "ch4-3-4",
+              "label": "数组拼接与分割操作",
+              "children": [
+                {
+                  "id": "ch4-3-4-1",
+                  "label": "① concatenate 拼接：沿指定轴合并，axis=0 按行纵向拼，axis=1 按列横向拼"
+                },
+                {
+                  "id": "ch4-3-4-2",
+                  "label": "② vstack 与 hstack：vstack 垂直按行堆叠（axis=0），hstack 水平按列堆叠（axis=1）"
+                },
+                {
+                  "id": "ch4-3-4-3",
+                  "label": "③ split 切分：np.split(arr, n, axis) 沿指定轴均分或按索引切分，另有 vsplit/hsplit"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-4",
+          "label": "4.4 矢量化广播与通用函数",
+          "note": "广播永远从最右侧（尾部）维度向左对齐，(4,5) 与 (4,) 不能直接算！",
+          "children": [
+            {
+              "id": "ch4-4-1",
+              "label": "逐元素矢量化与涨跌幅公式",
+              "tag": {
+                "type": "hot",
+                "text": "必考大题"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-1-1",
+                  "label": "① 对应位置四则：同形状数组直接用 +、-、*、/、** 逐元素运算，免写显式循环"
+                },
+                {
+                  "id": "ch4-4-1-2",
+                  "label": "② 涨跌幅/增长率切片：(arr[:, 1:] - arr[:, :-1]) / arr[:, :-1]，一行算全期变化率"
+                },
+                {
+                  "id": "ch4-4-1-3",
+                  "label": "③ ⚠️ 防错位要点：分母必为前期 arr[:, :-1]，输出少 1 列，常配 np.round 保留小数"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-2",
+              "label": "广播机制（Broadcasting）三步规则",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-2-1",
+                  "label": "① 概念定义：不同形状数组二元运算时，对小数组逻辑扩展（不复制内存）使其兼容"
+                },
+                {
+                  "id": "ch4-4-2-2",
+                  "label": "② 规则1 右对齐补1：从形状最右侧（尾部）向左对齐，维数少者在左侧（前面）补 1"
+                },
+                {
+                  "id": "ch4-4-2-3",
+                  "label": "③ 规则2 逐维兼容：每维长度必须相等或至少一方为 1，否则抛出 ValueError 报错"
+                },
+                {
+                  "id": "ch4-4-2-4",
+                  "label": "④ 规则3 沿1轴拉伸：长度为 1 的维度沿该轴自动逻辑拉伸，匹配另一数组对应长度"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-3",
+              "label": "广播典型兼容与报错案例",
+              "tag": {
+                "type": "trap",
+                "text": "避坑"
+              },
+              "children": [
+                {
+                  "id": "ch4-4-3-1",
+                  "label": "① 按行兼容：(4, 5) 与 (5,) 补齐为 (1, 5) 后兼容，按行广播成 (4, 5)（标量同理）"
+                },
+                {
+                  "id": "ch4-4-3-2",
+                  "label": "② 按列兼容：(4, 5) 与 (4, 1) 第 0 轴相等且第 1 轴为 1，按列向右广播为 (4, 5)"
+                },
+                {
+                  "id": "ch4-4-3-3",
+                  "label": "③ ⚠️ 报错修复：(4, 5) 与 (4,) 补成 (1, 4) 末尾 5!=4 报错，须先 reshape(-1, 1)"
+                }
+              ]
+            },
+            {
+              "id": "ch4-4-4",
+              "label": "通用函数 ufunc 分类与特征",
+              "children": [
+                {
+                  "id": "ch4-4-4-1",
+                  "label": "① 定义特征：对 ndarray 逐元素执行底层 C 级矢量化运算，高效且天然支持广播"
+                },
+                {
+                  "id": "ch4-4-4-2",
+                  "label": "② 一元 ufunc：含 np.abs、np.sqrt、np.exp、np.log、np.round（保留小数）与 isnan"
+                },
+                {
+                  "id": "ch4-4-4-3",
+                  "label": "③ 二元与条件：add、multiply、maximum、minimum 及 np.where(cond, x, y) 三元选择"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-5",
+          "label": "4.5 轴向统计与联动排序",
+          "note": "axis=k 就是沿着第 k 轴走、把第 k 轴压缩聚合掉；argsort 专治同质性拆分数组联动排名。",
+          "children": [
+            {
+              "id": "ch4-5-1",
+              "label": "axis 轴向含义与聚合方向",
+              "tag": {
+                "type": "hot",
+                "text": "必考核心"
+              },
+              "children": [
+                {
+                  "id": "ch4-5-1-1",
+                  "label": "① 不指定 axis（默认 None）：将整个数组展平，对全部元素算出单一统计标量结果"
+                },
+                {
+                  "id": "ch4-5-1-2",
+                  "label": "② axis=0（纵轴跨行按列）：沿每列从上到下汇总并保留列数，如求每年全国 GDP 总额"
+                },
+                {
+                  "id": "ch4-5-1-3",
+                  "label": "③ axis=1（横轴跨列按行）：沿每行从左到右汇总并保留行数，如求每只股票区间均价"
+                },
+                {
+                  "id": "ch4-5-1-4",
+                  "label": "④ 降维口诀记忆：axis=k 即沿着第 k 轴方向遍历，统计聚合时把第 k 轴压缩消去"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-2",
+              "label": "常用统计与极值下标函数",
+              "children": [
+                {
+                  "id": "ch4-5-2-1",
+                  "label": "① 基础四件套：sum 求和、mean 均值、max 最大值、min 最小值，均支持 axis 参数"
+                },
+                {
+                  "id": "ch4-5-2-2",
+                  "label": "② 离散与累计：std 标准差、var 方差、median 中位数、cumsum 累加和与 cumprod 累乘"
+                },
+                {
+                  "id": "ch4-5-2-3",
+                  "label": "③ 极值位置定位：argmin 与 argmax 返回极值下标，可直接索引地区或股票名称数组"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-3",
+              "label": "sort 排序函数与默认轴向",
+              "children": [
+                {
+                  "id": "ch4-5-3-1",
+                  "label": "① 返回排序数值：np.sort(arr) 返回新数组不改原值，arr.sort() 就地修改且返 None"
+                },
+                {
+                  "id": "ch4-5-3-2",
+                  "label": "② ⚠️ 默认按行排：axis=0 按列上下排、axis=1 按行左右排，不传参默认 axis=-1 按行排"
+                },
+                {
+                  "id": "ch4-5-3-3",
+                  "label": "③ 极值提取技巧：收盘价按行 sort(axis=1) 后，首列 [:, 0] 最低价、末列 [:, -1] 最高价"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-4",
+              "label": "argsort 间接排序与商业联动排名",
+              "tag": {
+                "type": "hot",
+                "text": "压轴模板"
+              },
+              "children": [
+                {
+                  "id": "ch4-5-4-1",
+                  "label": "① 返回原数组下标：不返回排序数值本身，而是返回元素升序后在原数组中的下标序列"
+                },
+                {
+                  "id": "ch4-5-4-2",
+                  "label": "② 降序写法：利用 np.argsort(-arr) 取负号或 np.argsort(arr)[::-1] 获取降序索引"
+                },
+                {
+                  "id": "ch4-5-4-3",
+                  "label": "③ 解决同质性痛点：单对数值 sort 会丢实体对应，argsort 下标可同步重排名称与数值"
+                },
+                {
+                  "id": "ch4-5-4-4",
+                  "label": "④ 联动排名模板：idx = np.argsort(-gdp)，再用 regions[idx] 与 gdp[idx] 配套输出"
+                }
+              ]
+            },
+            {
+              "id": "ch4-5-5",
+              "label": "数组去重 unique 频次统计",
+              "children": [
+                {
+                  "id": "ch4-5-5-1",
+                  "label": "① 去重并自动排序：np.unique(arr) 提取数组唯一值并按升序返回一维去重结果数组"
+                },
+                {
+                  "id": "ch4-5-5-2",
+                  "label": "② 附带频次计数：传入 return_counts=True 同时返回各唯一值频次，便于类别统计"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch4-6",
+          "label": "4.6 线性代数、存取与实战架构",
+          "children": [
+            {
+              "id": "ch4-6-1",
+              "label": "矩阵乘法与逐元素乘法区分",
+              "tag": {
+                "type": "trap",
+                "text": "易错辨析"
+              },
+              "children": [
+                {
+                  "id": "ch4-6-1-1",
+                  "label": "① 逐元素乘法（*）：A * B 是对应位置两两相乘（Hadamard 积），非矩阵乘法"
+                },
+                {
+                  "id": "ch4-6-1-2",
+                  "label": "② 矩阵乘法（@ / dot）：标准线性代数矩阵乘法必须用 A @ B 或 np.dot(A, B)"
+                },
+                {
+                  "id": "ch4-6-1-3",
+                  "label": "③ 求逆与行列式：np.linalg.inv(A) 求方阵逆矩阵，np.linalg.det(A) 求行列式值"
+                }
+              ]
+            },
+            {
+              "id": "ch4-6-2",
+              "label": "线性方程组解的秩判定与求解",
+              "tag": {
+                "type": "star",
+                "text": "练习03"
+              },
+              "children": [
+                {
+                  "id": "ch4-6-2-1",
+                  "label": "① 增广矩阵求秩：hstack 拼 B=[A|b]，用 np.linalg.matrix_rank 求 r(A) 与 r(B)"
+                },
+                {
+                  "id": "ch4-6-2-2",
+                  "label": "② 无解判定条件：当系数矩阵秩 r(A) 小于增广矩阵秩 r(B) 时，方程组 Ax=b 无解"
+                },
+                {
+                  "id": "ch4-6-2-3",
+                  "label": "③ 唯一解求解：r(A)=r(B)=未知数个数 n 时有唯一解，方阵用 np.linalg.solve(A, b)"
+                },
+                {
+                  "id": "ch4-6-2-4",
+                  "label": "④ 无穷多解判定：r(A)=r(B)<n 时有无穷多解（自由变量 n-r(A)），用 lstsq 求特解"
+                }
+              ]
+            },
+            {
+              "id": "ch4-6-3",
+              "label": "数组二进制与文本文件存取",
+              "children": [
+                {
+                  "id": "ch4-6-3-1",
+                  "label": "① 二进制存取：save/load 读写 .npy 单数组，savez 打包 .npz，完整保留形状与类型"
+                },
+                {
+                  "id": "ch4-6-3-2",
+                  "label": "② 文本存取：savetxt(..., delimiter=',', fmt='%.3f') 写出，loadtxt(..., skiprows=1) 读入"
+                },
+                {
+                  "id": "ch4-6-3-3",
+                  "label": "③ 衔接 Excel：NumPy 不直读 Excel，常借 pandas.read_excel 取 .values 运算再导出"
+                }
+              ]
+            },
+            {
+              "id": "ch4-6-4",
+              "label": "商业案例同质性分层数据结构设计",
+              "tag": {
+                "type": "hot",
+                "text": "大题必写"
+              },
+              "children": [
+                {
+                  "id": "ch4-6-4-1",
+                  "label": "① 标签数值解耦：受同质性约束，拆分为行标签字符串数组、列标签整数数组与数值矩阵"
+                },
+                {
+                  "id": "ch4-6-4-2",
+                  "label": "② 衍生中间层：切片生成 (N, T-1) 增长率矩阵，transpose 生成 (T, N) 转置矩阵绘图"
+                },
+                {
+                  "id": "ch4-6-4-3",
+                  "label": "③ 缺失值列均值回填：np.nanmean(arr, axis=0) 求列均值，np.where(isnan) 定位填充"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch5",
+      "side": "right",
+      "short": "05 Pandas统计",
+      "color": "#6d28d9",
+      "label": "第6章 Pandas 数据分析与统计检验",
+      "tag": {
+        "type": "hot",
+        "text": "🔥 最高重点"
+      },
+      "note": "loc闭区间按标签，iloc左闭右开按位置；p<0.05拒绝原假设说明差异显著。",
+      "children": [
+        {
+          "id": "ch5-1",
+          "label": "5.1 核心数据结构与读写索引",
+          "note": "Series一维带index，DataFrame二维像Excel；loc闭区间按标签，iloc左闭右开按序号。",
+          "children": [
+            {
+              "id": "ch5-1-1",
+              "label": "Series 一维带标签数组",
+              "tag": {
+                "type": "star",
+                "text": "高频名词"
+              },
+              "children": [
+                {
+                  "id": "ch5-1-1-1",
+                  "label": "结构本质：基于NumPy的一维数组，除数据元素外还包含一组对应的行标签index"
+                },
+                {
+                  "id": "ch5-1-1-2",
+                  "label": "初始化方式：可传入列表加index参数，或直接传入字典（键作行标签，值作元素）"
+                },
+                {
+                  "id": "ch5-1-1-3",
+                  "label": "与DataFrame关系：单个Series内部元素同构，从DataFrame取单列返回Series"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-2",
+              "label": "DataFrame 二维表格结构",
+              "tag": {
+                "type": "hot",
+                "text": "必考核心"
+              },
+              "children": [
+                {
+                  "id": "ch5-1-2-1",
+                  "label": "结构本质：二维带标签表格，同时拥有行标签index与列标签columns，类似Excel表"
+                },
+                {
+                  "id": "ch5-1-2-2",
+                  "label": "字典初始化：用字典构造DataFrame时，字典的键自动成为列标签，值作为对应列数据"
+                },
+                {
+                  "id": "ch5-1-2-3",
+                  "label": "异构列优势：由多个共享行索引的Series按列拼接而成，不同列可存不同数据类型"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-3",
+              "label": "loc 与 iloc 索引切片辨析",
+              "tag": {
+                "type": "trap",
+                "text": "高频避坑"
+              },
+              "children": [
+                {
+                  "id": "ch5-1-3-1",
+                  "label": "loc标签索引：按行和列标签名称定位，切片为闭区间包含终点（loc['a':'c']含c）"
+                },
+                {
+                  "id": "ch5-1-3-2",
+                  "label": "iloc位置索引：按从0开始的整数序号定位，切片左闭右开不含终点（iloc[0:3]取0-2）"
+                },
+                {
+                  "id": "ch5-1-3-3",
+                  "label": "布尔筛选差异：loc可直接接收带标签对齐的布尔Series，iloc仅接受纯位置布尔数组"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-4",
+              "label": "Excel 与 CSV 数据读写查看",
+              "children": [
+                {
+                  "id": "ch5-1-4-1",
+                  "label": "read_excel参数：sheet_name选表、header定标题行、index_col设索引、usecols选列"
+                },
+                {
+                  "id": "ch5-1-4-2",
+                  "label": "CSV格式特点：纯文本逗号分隔，不存格式、公式与宏；read_csv用nrows只读前几行"
+                },
+                {
+                  "id": "ch5-1-4-3",
+                  "label": "导出与查看：导出常设index=False免写默认索引；查看用head、shape、dtypes、info"
+                }
+              ]
+            },
+            {
+              "id": "ch5-1-5",
+              "label": "行标签与列标签修改",
+              "children": [
+                {
+                  "id": "ch5-1-5-1",
+                  "label": "重命名：rename(columns={'旧':'新'}, inplace=True)，常用于合并前规范字段"
+                },
+                {
+                  "id": "ch5-1-5-2",
+                  "label": "索引切换：set_index('date')将列设为行索引，reset_index()将索引还原为普通列"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-2",
+          "label": "5.2 数据清洗与预处理全流程",
+          "note": "清洗牢记inplace=True；偏态数值缺失填中位数；异常值需区分录入错误与VIP商业信号。",
+          "children": [
+            {
+              "id": "ch5-2-1",
+              "label": "查找替换与行列增删操作",
+              "tag": {
+                "type": "trap",
+                "text": "inplace陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch5-2-1-1",
+                  "label": "查找与替换：isin()判断是否包含返回布尔值，replace()支持一对一、多对一及字典替换"
+                },
+                {
+                  "id": "ch5-2-1-2",
+                  "label": "inplace陷阱：replace/drop/dropna默认inplace=False不改原表，须设True或重赋值"
+                },
+                {
+                  "id": "ch5-2-1-3",
+                  "label": "增删行列：赋值或insert()插列，drop(axis=0/1)删行列；append()已由concat替代"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-2",
+              "label": "缺失值识别与分层填充策略",
+              "tag": {
+                "type": "hot",
+                "text": "大题必考"
+              },
+              "children": [
+                {
+                  "id": "ch5-2-2-1",
+                  "label": "识别统计：缺失值记为NaN/None/NaT，用isna().sum()或info()统计各列缺失数"
+                },
+                {
+                  "id": "ch5-2-2-2",
+                  "label": "删除策略：缺失极少或关键主键缺失时，用dropna(how='any', subset=['关键列'])删除"
+                },
+                {
+                  "id": "ch5-2-2-3",
+                  "label": "填充策略：偏态数值列优先中位数fillna，分类填众数或未知，时序用ffill/bfill填充"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-3",
+              "label": "重复值检测与唯一值提取",
+              "children": [
+                {
+                  "id": "ch5-2-3-1",
+                  "label": "去重操作：duplicated()检测重复，drop_duplicates(subset, keep='first')删除"
+                },
+                {
+                  "id": "ch5-2-3-2",
+                  "label": "唯一值提取：df['列'].unique()返回该列去重后的唯一值数组，按原表出现顺序排列"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-4",
+              "label": "异常值识别与商业处理原则",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch5-2-4-1",
+                  "label": "箱线图IQR法：IQR=Q3-Q1，超出[Q1-1.5*IQR, Q3+1.5*IQR]的值判为异常值"
+                },
+                {
+                  "id": "ch5-2-4-2",
+                  "label": "3σ与业务规则：正态假设下超均值±3倍标准差为异常，结合describe()排查负销量"
+                },
+                {
+                  "id": "ch5-2-4-3",
+                  "label": "分类处理：录入错误剔除，极端合法值缩尾截断，VIP大单或刷单不可盲删应单独分析"
+                }
+              ]
+            },
+            {
+              "id": "ch5-2-5",
+              "label": "数据类型转换与字符串清洗",
+              "children": [
+                {
+                  "id": "ch5-2-5-1",
+                  "label": "数值强转：astype()常规转换，含脏字符用to_numeric(errors='coerce')强转NaN"
+                },
+                {
+                  "id": "ch5-2-5-2",
+                  "label": "文本清洗：经.str调用strip()去空格、replace()替换、contains()匹配及split()拆分"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-3",
+          "label": "5.3 转换重塑、多表合并与透视",
+          "note": "merge主键关联，concat轴向堆叠，join索引连接；groupby三步拆应合，pivot_table出二维交叉表。",
+          "children": [
+            {
+              "id": "ch5-3-1",
+              "label": "排序排名与布尔条件筛选",
+              "tag": {
+                "type": "trap",
+                "text": "语法陷阱"
+              },
+              "children": [
+                {
+                  "id": "ch5-3-1-1",
+                  "label": "排序与排名：sort_values按值排；rank中average取平均排名，first按出现先后排"
+                },
+                {
+                  "id": "ch5-3-1-2",
+                  "label": "多条件布尔筛选：必须使用位运算符&（与）、|（或）、~（非），且每个子条件须加圆括号"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-2",
+              "label": "数据表重塑与宽表转长表",
+              "children": [
+                {
+                  "id": "ch5-3-2-1",
+                  "label": "转置与层次索引：df.T行列互换；stack()把列标签压入行成MultiIndex，逆操作unstack"
+                },
+                {
+                  "id": "ch5-3-2-2",
+                  "label": "宽表转长表：用melt()或stack().reset_index()将二维矩阵重塑为方差分析所需长表"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-3",
+              "label": "merge、concat 与 join 拼接区别",
+              "tag": {
+                "type": "hot",
+                "text": "必考简答"
+              },
+              "children": [
+                {
+                  "id": "ch5-3-3-1",
+                  "label": "pd.merge关联：按公共主键横向合并，默认how='inner'易丢未匹配行，保主表用left"
+                },
+                {
+                  "id": "ch5-3-3-2",
+                  "label": "pd.concat堆叠：沿axis=0拼行或axis=1拼列，适合同结构分期表合并并取代append"
+                },
+                {
+                  "id": "ch5-3-3-3",
+                  "label": "df.join连接：默认基于行索引index横向左连接，代码简洁，适合索引已对齐的宽表拼接"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-4",
+              "label": "groupby 分组聚合三阶段机制",
+              "tag": {
+                "type": "star",
+                "text": "高频考点"
+              },
+              "children": [
+                {
+                  "id": "ch5-3-4-1",
+                  "label": "Split-Apply-Combine：按分类键拆分子组，各组独立执行聚合函数，再合并输出"
+                },
+                {
+                  "id": "ch5-3-4-2",
+                  "label": "自定义映射：Series.map()做元素映射或字典替换，DataFrame.apply()按列或行计算"
+                }
+              ]
+            },
+            {
+              "id": "ch5-3-5",
+              "label": "pivot_table 数据透视表",
+              "children": [
+                {
+                  "id": "ch5-3-5-1",
+                  "label": "核心参数：pivot_table指定values、index、columns、aggfunc及fill_value"
+                },
+                {
+                  "id": "ch5-3-5-2",
+                  "label": "与groupby对比：本质同为分组聚合，透视表直接出二维交叉矩阵且自带margins行列总计"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-4",
+          "label": "5.4 时间序列处理核心操作",
+          "note": "时间序列三步曲：to_datetime转日期 → set_index设索引 → resample重采样/rolling滑窗。",
+          "children": [
+            {
+              "id": "ch5-4-1",
+              "label": "日期解析与时间索引切片",
+              "children": [
+                {
+                  "id": "ch5-4-1-1",
+                  "label": "类型转换：to_datetime()将文本日期解析为标准datetime64类型以便提取年月日"
+                },
+                {
+                  "id": "ch5-4-1-2",
+                  "label": "时间切片：set_index设DatetimeIndex后，可直接按年月loc['2018-01':'2018-12']切片"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-2",
+              "label": "resample 时间序列重采样",
+              "tag": {
+                "type": "star",
+                "text": "股票案例"
+              },
+              "children": [
+                {
+                  "id": "ch5-4-2-1",
+                  "label": "频率转换：将时间序列从一种频率转为另一种频率，如日频降频聚合为月频'M'、周频'W'或季频"
+                },
+                {
+                  "id": "ch5-4-2-2",
+                  "label": "定投收益：resample('M').first()取月初开盘、last()取月末收盘，差值乘股数求和"
+                }
+              ]
+            },
+            {
+              "id": "ch5-4-3",
+              "label": "rolling 滑动窗口统计",
+              "children": [
+                {
+                  "id": "ch5-4-3-1",
+                  "label": "平滑提趋势：沿有序序列以固定窗口滑动算统计量，如rolling(5).mean()算5日均线"
+                },
+                {
+                  "id": "ch5-4-3-2",
+                  "label": "波动率监测：用rolling(20).std()计算20日滚动标准差，衡量股票或销量短期波动风险"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch5-5",
+          "label": "5.5 商务统计检验与线性回归",
+          "note": "Pearson线性正态，Spearman秩次非参；2组均值用t检验，3组及以上用ANOVA；回归X必须二维。",
+          "children": [
+            {
+              "id": "ch5-5-1",
+              "label": "描述性统计与偏度峰度解读",
+              "children": [
+                {
+                  "id": "ch5-5-1-1",
+                  "label": "集中与离散：均值/中位数/众数看中心，极差ptp/方差/标准差看波动，describe()汇总"
+                },
+                {
+                  "id": "ch5-5-1-2",
+                  "label": "偏度s.skew()：标准正态约0，大于0为右偏（右侧长尾），小于0为左偏（左侧长尾）"
+                },
+                {
+                  "id": "ch5-5-1-3",
+                  "label": "峰度s.kurt()：超额峰度标准正态约0，大于0为尖峰厚尾（极端值多），小于0为平峰扁平"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-2",
+              "label": "Pearson 与 Spearman 相关性分析",
+              "tag": {
+                "type": "star",
+                "text": "高频考点"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-2-1",
+                  "label": "Pearson相关r：取值[-1,1]测两连续变量线性相关，用df.corr()或pearsonr检验"
+                },
+                {
+                  "id": "ch5-5-2-2",
+                  "label": "Spearman等级相关：基于秩次排名计算，适用于非正态分布、有序分类或非线性单调关系"
+                },
+                {
+                  "id": "ch5-5-2-3",
+                  "label": "显著性与因果：p<0.05说明线性相关显著，但相关不等于因果，商业建议切忌武断归因"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-3",
+              "label": "假设检验与独立样本 t 检验",
+              "tag": {
+                "type": "hot",
+                "text": "必考判定"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-3-1",
+                  "label": "适用与代码：检验两组独立样本总体均值是否存在显著差异，调用scipy.stats.ttest_ind"
+                },
+                {
+                  "id": "ch5-5-3-2",
+                  "label": "p值决策法则：原假设H0成立下出现当前及更极端结果的概率，p<0.05拒绝H0差异显著"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-4",
+              "label": "单因素与双因素方差分析 ANOVA",
+              "tag": {
+                "type": "hot",
+                "text": "公式与代码"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-4-1",
+                  "label": "适用目的：检验分类因素（常≥3组）对连续均值的影响，避免多次t检验使第一类错误膨胀"
+                },
+                {
+                  "id": "ch5-5-4-2",
+                  "label": "单因素公式：SST=SSA+SSE，MSA=SSA/(m-1)，MSE=SSE/(nm-m)，F=MSA/MSE"
+                },
+                {
+                  "id": "ch5-5-4-3",
+                  "label": "双因素公式：SST=SSR+SSC+SSE，误差自由度(n-1)(m-1)，分别求行FR与列FC"
+                },
+                {
+                  "id": "ch5-5-4-4",
+                  "label": "statsmodels实现：宽表先转长表，再ols('销量~C(月份)+C(城市)').fit()调anova_lm"
+                }
+              ]
+            },
+            {
+              "id": "ch5-5-5",
+              "label": "一元与多元线性回归建模",
+              "tag": {
+                "type": "hot",
+                "text": "30分大题"
+              },
+              "children": [
+                {
+                  "id": "ch5-5-5-1",
+                  "label": "建模流程：先corr与pairplot预检线性趋势，再LinearRegression().fit(X,Y)拟合"
+                },
+                {
+                  "id": "ch5-5-5-2",
+                  "label": "二维特征防坑：即使是一元线性回归，自变量X也必须是二维DataFrame（双括号df[['列']]）"
+                },
+                {
+                  "id": "ch5-5-5-3",
+                  "label": "评估与决策：score(X,Y)算决定系数R²（近1拟合好），coef_识高ROI渠道并predict预测"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch6",
+      "side": "right",
+      "short": "06 Matplotlib",
+      "color": "#d97706",
+      "label": "第7章 Matplotlib 数据可视化编程",
+      "tag": {
+        "type": "star",
+        "text": "★★★★"
+      },
+      "note": "中文必配SimHei+unicode_minus=False；对比柱形、趋势折线、分布直方箱形、关系散点气泡。",
+      "children": [
+        {
+          "id": "ch6-1",
+          "label": "1. 体系结构与全局配置",
+          "note": "四层对象自顶向下：Figure画布 → Axes坐标系 → Axis数轴 → Artist图元。",
+          "children": [
+            {
+              "id": "ch6-1-1",
+              "label": "数据可视化定义与模块定位",
+              "children": [
+                {
+                  "id": "ch6-1-1-1",
+                  "label": "① 核心定义：将庞杂抽象的数据转化为直观易懂的图形，快速把握数据分布特征与内在规律"
+                },
+                {
+                  "id": "ch6-1-1-2",
+                  "label": "② 核心子模块：matplotlib.pyplot（简写 plt）提供类 MATLAB 风格的命令式绘图接口"
+                },
+                {
+                  "id": "ch6-1-1-3",
+                  "label": "③ 数据来源：支持直接书写列表/NumPy 数组，或通过 pandas.read_excel() 从工作簿导入"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-2",
+              "label": "Matplotlib四层对象架构",
+              "tag": {
+                "type": "star",
+                "text": "名词解释"
+              },
+              "children": [
+                {
+                  "id": "ch6-1-2-1",
+                  "label": "① Figure画布：最顶层容器，代表整张图像或窗口，通过 plt.figure(figsize=(6,6)) 创建"
+                },
+                {
+                  "id": "ch6-1-2-2",
+                  "label": "② Axes坐标系：真正承载数据绘图的子图区域，包含坐标轴、标题、图例与各类数据图形"
+                },
+                {
+                  "id": "ch6-1-2-3",
+                  "label": "③ Axis坐标轴：Axes 中的具体数轴（X/Y/极轴），负责控制刻度、刻度标签与 xlim/ylim 范围"
+                },
+                {
+                  "id": "ch6-1-2-4",
+                  "label": "④ Artist图元：画布上所有可见元素的基类，涵盖线条 Line2D、柱子 Patch、文本与图例"
+                }
+              ]
+            },
+            {
+              "id": "ch6-1-3",
+              "label": "中文显示与负号全局配置",
+              "tag": {
+                "type": "hot",
+                "text": "必考代码"
+              },
+              "children": [
+                {
+                  "id": "ch6-1-3-1",
+                  "label": "① 乱码成因：默认英文字体 DejaVu Sans 不含中文致方框，换中文字体后 Unicode 负号不兼容"
+                },
+                {
+                  "id": "ch6-1-3-2",
+                  "label": "② 中文字体配置：plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']（或 SimHei/KaiTi）"
+                },
+                {
+                  "id": "ch6-1-3-3",
+                  "label": "③ 负号正常显示：plt.rcParams['axes.unicode_minus'] = False，强制改用 ASCII 减号避免方块"
+                },
+                {
+                  "id": "ch6-1-3-4",
+                  "label": "④ 颜色格式规范：支持单字符缩写（r/g/b/k）、英文名（skyblue）及十六进制 RGB（#FF5733）"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-2",
+          "label": "2. 图表元素定制与多子图布局",
+          "note": "先 savefig() 后 show()；subplot 编号从 1 开始（左到右、上到下）。",
+          "children": [
+            {
+              "id": "ch6-2-1",
+              "label": "规范商务图表六步绘制流程",
+              "children": [
+                {
+                  "id": "ch6-2-1-1",
+                  "label": "① 准备阶段：导入 plt 并配置 rcParams 中文负号，再读取与清洗分组聚合后的业务数据"
+                },
+                {
+                  "id": "ch6-2-1-2",
+                  "label": "② 绘图阶段：调用 figure()/subplot() 建画布与布局，按分析目标绘制核心图形并设 label"
+                },
+                {
+                  "id": "ch6-2-1-3",
+                  "label": "③ 美化输出阶段：完善标题/轴标签/图例/网格/数据标签，先 savefig(dpi=300) 再 show()"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-2",
+              "label": "标题轴标签与图例定制",
+              "children": [
+                {
+                  "id": "ch6-2-2-1",
+                  "label": "① 图表与轴标题：plt.title(loc='center') 与 xlabel/ylabel，可用 fontdict 与 labelpad 调字体间距"
+                },
+                {
+                  "id": "ch6-2-2-2",
+                  "label": "② 图例显示前提：必须先在绘图函数中传入 label='...'，再调用 plt.legend(loc='upper left')"
+                },
+                {
+                  "id": "ch6-2-2-3",
+                  "label": "③ 复杂定位技巧：极坐标或图外放置图例时使用 bbox_to_anchor=(1.15, -0.07) 精确偏移"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-3",
+              "label": "网格线刻度范围与数据标签",
+              "children": [
+                {
+                  "id": "ch6-2-3-1",
+                  "label": "① 网格线版本兼容：推荐写 plt.grid(True, axis='y', linestyle='dotted')，3.5+ 用 visible 替 b"
+                },
+                {
+                  "id": "ch6-2-3-2",
+                  "label": "② 刻度与范围控制：xlim/ylim 防波动误导，xticks(rotation=45) 防重叠，axis('off') 隐藏坐标轴"
+                },
+                {
+                  "id": "ch6-2-3-3",
+                  "label": "③ 批量数据标签：for a, b in zip(x, y): plt.text(a, b, s=b, ha='center', va='bottom')"
+                },
+                {
+                  "id": "ch6-2-3-4",
+                  "label": "④ 重点箭头注释：plt.annotate('峰值', xy=(...), xytext=(...), arrowprops=dict(arrowstyle='->'))"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-4",
+              "label": "subplot命令式多子图布局",
+              "tag": {
+                "type": "trap",
+                "text": "易错编号"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-4-1",
+                  "label": "① 参数含义：plt.subplot(nrows, ncols, index) 将画布划为 nrows 行 ncols 列并激活第 index 区"
+                },
+                {
+                  "id": "ch6-2-4-2",
+                  "label": "② ⚠️ 编号铁律：严格按从左到右、从上到下顺序从 1 开始编号，切勿按 Python 习惯从 0 开始"
+                },
+                {
+                  "id": "ch6-2-4-3",
+                  "label": "③ 简写与极坐标：支持三位整数简写如 plt.subplot(221)，传 projection='polar' 建极坐标子图"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-5",
+              "label": "subplots面向对象多子图布局",
+              "children": [
+                {
+                  "id": "ch6-2-5-1",
+                  "label": "① 一次性创建：fig, axes = plt.subplots(nrows, ncols, figsize=(12,8)) 返回画布与二维子图数组"
+                },
+                {
+                  "id": "ch6-2-5-2",
+                  "label": "② 仪表盘排版：通过 axes[0, 0].bar(...) 独立控制各子图，配合 plt.tight_layout() 自动防重叠"
+                }
+              ]
+            },
+            {
+              "id": "ch6-2-6",
+              "label": "图表保存与显示先后顺序",
+              "tag": {
+                "type": "trap",
+                "text": "避坑"
+              },
+              "children": [
+                {
+                  "id": "ch6-2-6-1",
+                  "label": "① 正确顺序：必须先调用 plt.savefig('out.png', dpi=300, bbox_inches='tight')，再调用 plt.show()"
+                },
+                {
+                  "id": "ch6-2-6-2",
+                  "label": "② 写反后果：plt.show() 会立即清空当前图形缓存，把 savefig() 写在后面将保存出空白图片"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-3",
+          "label": "3. 基本图表绘制与应用",
+          "note": "bar用width、barh用height；pie第一参数是数值y，类别≤6项。",
+          "children": [
+            {
+              "id": "ch6-3-1",
+              "label": "柱形图绘制与应用场景",
+              "children": [
+                {
+                  "id": "ch6-3-1-1",
+                  "label": "① 核心接口：plt.bar(x, y, width=0.5, color='r', label=...)，通过垂直矩形高度对比类别数值"
+                },
+                {
+                  "id": "ch6-3-1-2",
+                  "label": "② 商务场景：适合离散类别数量适中时的数值大小对比，如各城市销售额或各月销量对比"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-2",
+              "label": "条形图绘制与应用场景",
+              "tag": {
+                "type": "trap",
+                "text": "参数辨析"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-2-1",
+                  "label": "① 核心接口：plt.barh(x, y, height=0.5, color='r')，本质是柱形图 x/y 轴调换的水平矩形"
+                },
+                {
+                  "id": "ch6-3-2-2",
+                  "label": "② ⚠️ 参数易错与场景：控制粗细用 height（非 width），专治类别名称过长或类别较多的排名对比"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-3",
+              "label": "折线图绘制与趋势分析",
+              "children": [
+                {
+                  "id": "ch6-3-3-1",
+                  "label": "① 核心接口：plt.plot(x, y, color='r', linestyle='dashdot', linewidth=2, marker='*', markersize=10)"
+                },
+                {
+                  "id": "ch6-3-3-2",
+                  "label": "② 商务场景：点线相连突出连续变化斜率与拐点，适合展示 1-12 月销量走势与股票收盘价趋势"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-4",
+              "label": "面积图绘制与体量展示",
+              "children": [
+                {
+                  "id": "ch6-3-4-1",
+                  "label": "① 核心接口：plt.stackplot(x, y, color='r')，将折线与坐标轴之间围成的区域进行颜色填充"
+                },
+                {
+                  "id": "ch6-3-4-2",
+                  "label": "② 商务场景：在展示时间变化趋势的同时强调总量与体量累积感，如月度销售额累积体量分析"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-5",
+              "label": "散点图绘制与相关性探索",
+              "children": [
+                {
+                  "id": "ch6-3-5-1",
+                  "label": "① 核心接口：plt.scatter(x, y, s=100, color='r', marker='o', edgecolor='k') 绘制二维离散点"
+                },
+                {
+                  "id": "ch6-3-5-2",
+                  "label": "② 趋势线叠加：常结合 sklearn.linear_model.LinearRegression 拟合预测线，检验两变量线性相关"
+                },
+                {
+                  "id": "ch6-3-5-3",
+                  "label": "③ 商务场景：发现两连续变量间的相关性与离群点，如车速与刹车距离、个股与大盘收益率关系"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-6",
+              "label": "饼图绘制与扇区分离",
+              "tag": {
+                "type": "trap",
+                "text": "参数顺序"
+              },
+              "children": [
+                {
+                  "id": "ch6-3-6-1",
+                  "label": "① 核心接口：plt.pie(y, labels=x, autopct='%.2f%%', explode=[...], startangle=90, counterclock=False)"
+                },
+                {
+                  "id": "ch6-3-6-2",
+                  "label": "② ⚠️ 参数顺序与上限：第 1 位置参数必为数值 y，类别须用 labels=x；类别宜 ≤6 项防拥挤"
+                }
+              ]
+            },
+            {
+              "id": "ch6-3-7",
+              "label": "圆环图绘制与中心留空",
+              "children": [
+                {
+                  "id": "ch6-3-7-1",
+                  "label": "① 核心实现：在 plt.pie() 中传入 wedgeprops={'width': 0.3, 'linewidth': 2, 'edgecolor': 'white'}"
+                },
+                {
+                  "id": "ch6-3-7-2",
+                  "label": "② 商务优势：挖空饼图中心形成环形占比结构，视觉更清爽且中心区域可放置总销售额等核心 KPI"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-4",
+          "label": "4. 高级图表与双轴组合",
+          "note": "双量纲必用twinx()；直方连续无隙、柱形离散有隙；雷达图首尾必闭合。",
+          "children": [
+            {
+              "id": "ch6-4-1",
+              "label": "气泡图三变量展示",
+              "children": [
+                {
+                  "id": "ch6-4-1-1",
+                  "label": "① 核心原理：散点图升级版，用 x 坐标、y 坐标加上气泡面积参数 s（如 s=z*300）同时呈现三变量"
+                },
+                {
+                  "id": "ch6-4-1-2",
+                  "label": "② 标注与场景：配合循环 plt.text() 标出产品名称，常用于销售量、销售额与毛利率三维度矩阵分析"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-2",
+              "label": "双轴组合图与twinx次坐标轴",
+              "tag": {
+                "type": "hot",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-2-1",
+                  "label": "① 适用场景：同图叠加柱形与折线时，若两指标量纲不同或量级悬殊（销售额与增长率）必用次坐标轴"
+                },
+                {
+                  "id": "ch6-4-2-2",
+                  "label": "② 核心机制：调用 ax.twinx() 或 plt.twinx() 创建共享 X 轴、独立右侧 Y 轴的坐标系防小指标被压扁"
+                },
+                {
+                  "id": "ch6-4-2-3",
+                  "label": "③ ⚠️ 图例规范：主轴与次轴须分别调用 ylabel() 与 legend()，且 loc 错开（upper left / upper right）"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-3",
+              "label": "直方图与柱形图核心区别",
+              "tag": {
+                "type": "hot",
+                "text": "必背简答"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-3-1",
+                  "label": "① 数据类型：柱形图展示离散分类数据（城市/月份），直方图展示连续数值数据（年龄/日收益率）"
+                },
+                {
+                  "id": "ch6-4-3-2",
+                  "label": "② 坐标轴含义：柱形图横轴为类别、纵轴为数值；直方图横轴为连续分箱区间 bins、纵轴为频数/频率"
+                },
+                {
+                  "id": "ch6-4-3-3",
+                  "label": "③ 间隙与顺序：柱形图柱间有间隙且可按大小重排；直方图矩形紧密相连无间隙且区间不可调换"
+                },
+                {
+                  "id": "ch6-4-3-4",
+                  "label": "④ 目的与函数：柱形图 plt.bar() 侧重类别大小对比，直方图 plt.hist() 侧重观察分布形态与偏态"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-4",
+              "label": "箱形图五数概括与异常值",
+              "tag": {
+                "type": "star",
+                "text": "高频考点"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-4-1",
+                  "label": "① 五数概括结构：由下边缘、下四分位数 Q1、中位数 Q2、上四分位数 Q3 与上边缘构成，IQR=Q3-Q1"
+                },
+                {
+                  "id": "ch6-4-4-2",
+                  "label": "② 异常值与均值：超出 [Q1-1.5*IQR, Q3+1.5*IQR] 标为离群点；plt.boxplot(showmeans=True) 标均值"
+                },
+                {
+                  "id": "ch6-4-4-3",
+                  "label": "③ 商务价值：抗异常值干扰、快速捕获异常交易/客户，适合多地区销售或多只股票波动性并行对比"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-5",
+              "label": "极坐标雷达图绘制",
+              "tag": {
+                "type": "trap",
+                "text": "首尾闭合"
+              },
+              "children": [
+                {
+                  "id": "ch6-4-5-1",
+                  "label": "① 核心接口：在极坐标系 projection='polar' 中调用 ax.plot(angles, stats) 与 ax.fill(alpha=0.75)"
+                },
+                {
+                  "id": "ch6-4-5-2",
+                  "label": "② ⚠️ 首尾闭合铁律：角度与数值数组均须 np.concatenate((arr, [arr[0]])) 追加首元素，否则出现缺口"
+                },
+                {
+                  "id": "ch6-4-5-3",
+                  "label": "③ 商务场景：同时比较多个维度的综合画像，如多品牌产品 12 项性能评估或企业多维财务诊断"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-6",
+              "label": "矩形树图绘制与场景",
+              "children": [
+                {
+                  "id": "ch6-4-6-1",
+                  "label": "① 核心接口：借助 squarify.plot(sizes=y, label=x, value=percent, edgecolor='white') + plt.axis('off')"
+                },
+                {
+                  "id": "ch6-4-6-2",
+                  "label": "② 商务场景：通过嵌套矩形面积、排列和颜色展示多项目占比，当类别超过 6 项时可有效替代饼图"
+                }
+              ]
+            },
+            {
+              "id": "ch6-4-7",
+              "label": "南丁格尔玫瑰图绘制",
+              "children": [
+                {
+                  "id": "ch6-4-7-1",
+                  "label": "① 核心接口：极坐标系 projection='polar' 下用 ax.bar(theta, radius, width)，配北向起点与顺时针方向"
+                },
+                {
+                  "id": "ch6-4-7-2",
+                  "label": "② 视觉特征与场景：圆心角相同而以扇面半径长度表数值大小，适用于 12 个月季节销量或方位频数"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch6-5",
+          "label": "5. 商务选型与股票实战",
+          "note": "大题四步法：明确指标 → 选型矩阵与理由 → 核心绘图代码 → 图形解读与决策建议。",
+          "children": [
+            {
+              "id": "ch6-5-1",
+              "label": "五大商业分析目标选型指南",
+              "tag": {
+                "type": "hot",
+                "text": "案例大题核心"
+              },
+              "children": [
+                {
+                  "id": "ch6-5-1-1",
+                  "label": "① 比较类：类别少用柱形图，类别多或名称长用条形图，多维综合能力对比用雷达图"
+                },
+                {
+                  "id": "ch6-5-1-2",
+                  "label": "② 趋势类：突出时间斜率与拐点用折线图，强调体量累积用面积图，周期季节性规律用玫瑰图"
+                },
+                {
+                  "id": "ch6-5-1-3",
+                  "label": "③ 构成占比类：类别 ≤6 项用饼图或圆环图，类别较多时改用矩形树图（squarify）或堆叠柱形图"
+                },
+                {
+                  "id": "ch6-5-1-4",
+                  "label": "④ 分布类：单变量连续频数分布用直方图，多组分布并行对比与异常值检测用箱形图"
+                },
+                {
+                  "id": "ch6-5-1-5",
+                  "label": "⑤ 关系类：两变量相关用散点图配趋势线，三变量用气泡图，双量纲联动用 twinx() 双轴组合图"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-2",
+              "label": "案例大题可视化四步答题法",
+              "children": [
+                {
+                  "id": "ch6-5-2-1",
+                  "label": "① 承接前序指标：先明确由 Pandas 清洗聚合出的业务指标（如日收益率、成交量、均线）"
+                },
+                {
+                  "id": "ch6-5-2-2",
+                  "label": "② 选型矩阵与理由：针对趋势、关系、分布、对比至少列出 3-4 种图表并阐明选型依据"
+                },
+                {
+                  "id": "ch6-5-2-3",
+                  "label": "③ 规范代码框架：完整写出 rcParams 配置、subplot/subplots 布局、twinx 双轴与先 savefig 后 show"
+                },
+                {
+                  "id": "ch6-5-2-4",
+                  "label": "④ 解读与决策建议：从量价背离、尖峰厚尾或异常波动日出发，给出可落地的风控或运营策略"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-3",
+              "label": "股票交易2x2仪表盘实战",
+              "children": [
+                {
+                  "id": "ch6-5-3-1",
+                  "label": "① 子图1双轴组合图：bar() 画成交量 + twinx() 配 plot() 画收盘价，洞察股票量价联动关系"
+                },
+                {
+                  "id": "ch6-5-3-2",
+                  "label": "② 子图2散点回归图：scatter() 画大盘与个股日收益率，叠加 LinearRegression 拟合线测 Beta 风险"
+                },
+                {
+                  "id": "ch6-5-3-3",
+                  "label": "③ 子图3直方图：hist(df['ret'], bins=15) 检验个股日收益率的集中区间、偏态与尖峰厚尾特征"
+                },
+                {
+                  "id": "ch6-5-3-4",
+                  "label": "④ 子图4多股箱形图：boxplot([ret_A, ret_B, ret_C], showmeans=True) 横向评估多股波动性与异常日"
+                }
+              ]
+            },
+            {
+              "id": "ch6-5-4",
+              "label": "Matplotlib与PyEcharts对比",
+              "children": [
+                {
+                  "id": "ch6-5-4-1",
+                  "label": "① Matplotlib定位：偏重静态出版级图表（PNG/SVG/PDF），底层可控性强，是闭卷笔试代码标准工具"
+                },
+                {
+                  "id": "ch6-5-4-2",
+                  "label": "② PyEcharts定位：基于 ECharts 生成交互式 HTML 图表（悬停/缩放/K线/地图），适合商业大屏汇报"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch7",
+      "side": "right",
+      "short": "07 PyEcharts案例",
+      "color": "#16794c",
+      "label": "第8章 PyEcharts、Excel 与 60 分大题",
+      "tag": {
+        "type": "hot",
+        "text": "🔥 决胜60分"
+      },
+      "note": "60分五步：提问题(6)→画流程(8)→定结构(8)→精细伪代码(30)→提建议(8)。",
+      "children": [
+        {
+          "id": "ch7-1",
+          "label": "8.1 PyEcharts 基础与配置项体系",
+          "note": "先导库、转list、链式配置（全局+系列）、最后 render('xxx.html')。",
+          "children": [
+            {
+              "id": "ch7-1-1",
+              "label": "PyEcharts 定位与核心特点",
+              "children": [
+                {
+                  "id": "ch7-1-1-1",
+                  "label": "桥梁定位：基于 JS 商业图表库 ECharts，Python 无需写 JS 即可出交互图"
+                },
+                {
+                  "id": "ch7-1-1-2",
+                  "label": "标准导入：charts 导图表类，options 导配置 opts，globals 导主题"
+                },
+                {
+                  "id": "ch7-1-1-3",
+                  "label": "链式调用：配置方法返回图表对象自身，支持点号连续串接轴数据与配置项"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-2",
+              "label": "PyEcharts 与 Matplotlib 对比",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch7-1-2-1",
+                  "label": "底层输出：Matplotlib 输出静态图 PNG/PDF；PyEcharts 输出交互 HTML"
+                },
+                {
+                  "id": "ch7-1-2-2",
+                  "label": "交互中文：PyEcharts 天然支持中文与悬停缩放；Matplotlib 中文需配字体"
+                },
+                {
+                  "id": "ch7-1-2-3",
+                  "label": "场景分工：Matplotlib 适合作科研探索；PyEcharts 适合商业 BI 与管理汇报"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-3",
+              "label": "初始化配置项 InitOpts",
+              "children": [
+                {
+                  "id": "ch7-1-3-1",
+                  "label": "传入时机：在实例化图表对象时通过 init_opts=opts.InitOpts() 传入"
+                },
+                {
+                  "id": "ch7-1-3-2",
+                  "label": "常用参数：theme 设内置主题（如 DARK/LIGHT），width 与 height 控宽高"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-4",
+              "label": "全局配置项 set_global_opts",
+              "tag": {
+                "type": "star",
+                "text": "必背"
+              },
+              "children": [
+                {
+                  "id": "ch7-1-4-1",
+                  "label": "基础组件：TitleOpts 设标题，LegendOpts 控图例，AxisOpts 设轴名与缩放"
+                },
+                {
+                  "id": "ch7-1-4-2",
+                  "label": "提示工具：TooltipOpts 设悬停提示（{a}系列/{b}类目/{c}值），ToolboxOpts 存图"
+                },
+                {
+                  "id": "ch7-1-4-3",
+                  "label": "视觉缩放：VisualMapOpts 数值映射颜色尺寸，DataZoomOpts 开滑块或滚轮缩放"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-5",
+              "label": "系列配置项 set_series_opts",
+              "children": [
+                {
+                  "id": "ch7-1-5-1",
+                  "label": "作用范围：定制具体数据系列外观，可统一调用或在 add/add_yaxis 内单独传参"
+                },
+                {
+                  "id": "ch7-1-5-2",
+                  "label": "标签标记：LabelOpts 控数值标签，MarkPointOpts 标极值，MarkLineOpts 标均线"
+                },
+                {
+                  "id": "ch7-1-5-3",
+                  "label": "线条区域：LineStyleOpts 控线宽线型，AreaStyleOpts 设区域填充"
+                }
+              ]
+            },
+            {
+              "id": "ch7-1-6",
+              "label": "render 输出标准四步流程",
+              "children": [
+                {
+                  "id": "ch7-1-6-1",
+                  "label": "导库备数：导入图表类与 opts，将 Pandas Series 用 .tolist() 转为原生列表"
+                },
+                {
+                  "id": "ch7-1-6-2",
+                  "label": "配置渲染：实例化绑定数据并设全局/系列配置，调 render('文件名.html') 输出"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-2",
+          "label": "8.2 PyEcharts 商务高级图表选型",
+          "note": "漏斗/词云/仪表盘用 data_pair 二元组；水球传 0~1 小数；K 线严格开收低高！",
+          "children": [
+            {
+              "id": "ch7-2-1",
+              "label": "漏斗图 Funnel",
+              "children": [
+                {
+                  "id": "ch7-2-1-1",
+                  "label": "数据参数：传 [(阶段名, 数值)] 二元组，常用 sort_='descending' 与 gap 间距"
+                },
+                {
+                  "id": "ch7-2-1-2",
+                  "label": "商务场景：展示多阶段递减转化（浏览→加购→下单→支付→成交），定位流失瓶颈"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-2",
+              "label": "涟漪散点图 EffectScatter",
+              "children": [
+                {
+                  "id": "ch7-2-2-1",
+                  "label": "数据参数：add_xaxis/add_yaxis 传原生列表，设 symbol_size 与数值型坐标轴"
+                },
+                {
+                  "id": "ch7-2-2-2",
+                  "label": "商务场景：客户年龄与消费金额分布、RFM 分层，动态涟漪特效突出高价值与异常点"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-3",
+              "label": "水球图 Liquid",
+              "tag": {
+                "type": "trap",
+                "text": "避坑"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-3-1",
+                  "label": "数据陷阱：必须传入 0~1 小数列表（68% 传 [0.68]），传百分数 [68] 会溢出"
+                },
+                {
+                  "id": "ch7-2-3-2",
+                  "label": "样式场景：shape 设形状、center 控多球位置，专用于展示单个百分数达成率"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-4",
+              "label": "仪表盘 Gauge",
+              "children": [
+                {
+                  "id": "ch7-2-4-1",
+                  "label": "数据参数：传 [('完成率', '62.25')] 二元组，split_number 设刻度分段与半径"
+                },
+                {
+                  "id": "ch7-2-4-2",
+                  "label": "商务场景：直观展示单一百分数 KPI 完成度、运营风险预警等级与客户满意度评分"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-5",
+              "label": "词云图 WordCloud",
+              "children": [
+                {
+                  "id": "ch7-2-5-1",
+                  "label": "数据参数：传 [(关键词, 频次)] 二元组，word_size_range 控字号跨度与 shape 轮廓"
+                },
+                {
+                  "id": "ch7-2-5-2",
+                  "label": "商务场景：配合 jieba 分词与 Counter 词频，展示短视频评论/弹幕舆情与口碑热词"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-6",
+              "label": "K 线图 Kline",
+              "tag": {
+                "type": "trap",
+                "text": "必考顺序"
+              },
+              "children": [
+                {
+                  "id": "ch7-2-6-1",
+                  "label": "四价铁律：X 轴传日期，Y 轴严格按 [开盘, 收盘, 最低, 最高] 顺序打包二维列表"
+                },
+                {
+                  "id": "ch7-2-6-2",
+                  "label": "配套配置：配 is_scale=True 脱离 0 值比例，配 DataZoomOpts 滚轮缩放看股价"
+                }
+              ]
+            },
+            {
+              "id": "ch7-2-7",
+              "label": "地理地图与多图组合集成",
+              "children": [
+                {
+                  "id": "ch7-2-7-1",
+                  "label": "地理地图：Map 传 [(省份, 数值)] 与中国地图，配分段 VisualMap 绘区域热力"
+                },
+                {
+                  "id": "ch7-2-7-2",
+                  "label": "组合图表：Page 顺序平铺，Grid 同画布并行，Tab 选项卡切换集成全套综合分析图表"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-3",
+          "label": "8.3 Excel 商务数据分析与透视表",
+          "note": "透视表四区：筛选器(顶层)、行(纵向)、列(横向)、值(聚合与占比)。",
+          "children": [
+            {
+              "id": "ch7-3-1",
+              "label": "数据筛选功能",
+              "children": [
+                {
+                  "id": "ch7-3-1-1",
+                  "label": "基本自动筛选：按精确值或分类类别快速过滤记录，如筛选保密级别等于机密的员工"
+                },
+                {
+                  "id": "ch7-3-1-2",
+                  "label": "自定义筛选：按数值区间、文本包含及与/或逻辑组合过滤，如筛选特定年薪区间员工"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-2",
+              "label": "条件格式视觉预警",
+              "children": [
+                {
+                  "id": "ch7-3-2-1",
+                  "label": "核心机制：依据数值或逻辑规则自动改变单元格底色、字体或添加数据条、色阶图标"
+                },
+                {
+                  "id": "ch7-3-2-2",
+                  "label": "业务价值：在海量明细表中实现异常预警与重点群体高亮，如标红高次品率或亏损机构"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-3",
+              "label": "数据透视表四区结构",
+              "tag": {
+                "type": "star",
+                "text": "高频简答"
+              },
+              "children": [
+                {
+                  "id": "ch7-3-3-1",
+                  "label": "维度三区：筛选器控制整表顶层过滤，行标签定纵向分类维度，列标签定横向交叉维度"
+                },
+                {
+                  "id": "ch7-3-3-2",
+                  "label": "值区域设置：设求和/均值/计数聚合，用“列/行汇总百分比”一键算产品地区占有率"
+                },
+                {
+                  "id": "ch7-3-3-3",
+                  "label": "分组与避坑：日期自动分组出日报/月报；禁合并单元格，数值混入空格会让求和变计数"
+                }
+              ]
+            },
+            {
+              "id": "ch7-3-4",
+              "label": "数据透视图与四大经典案例",
+              "children": [
+                {
+                  "id": "ch7-3-4-1",
+                  "label": "动态联动：数据透视图与透视表双向联动，切换筛选时月销售趋势折线图同步刷新呈现"
+                },
+                {
+                  "id": "ch7-3-4-2",
+                  "label": "生产与顾客：生产交叉透视型号/机器/员工定位次品根源；顾客分群洞察客单价与偏好"
+                },
+                {
+                  "id": "ch7-3-4-3",
+                  "label": "雇员与旅行社：雇员透视部门性别平均薪资；旅行社对比分支利润与咨询员产值做取舍"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ch7-4",
+          "label": "8.4 期末 60 分商业案例五步满分模板",
+          "tag": {
+            "type": "hot",
+            "text": "压轴60分"
+          },
+          "note": "严禁 3 行功能说明代替伪代码！必须带行号写清获取、清洗、分析、可视化四大模块。",
+          "children": [
+            {
+              "id": "ch7-4-1",
+              "label": "第一步：提炼商业管理问题",
+              "children": [
+                {
+                  "id": "ch7-4-1-1",
+                  "label": "数量与口径：紧扣题干提炼 4~5 个具体、可量化且有业务决策指向的管理问题（6~8分）"
+                },
+                {
+                  "id": "ch7-4-1-2",
+                  "label": "五维递进：按现状摸底→结构分层对比→因果相关性归因→时间动态趋势→评论舆情展开"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-2",
+              "label": "第二步：设计数据处理逻辑流程",
+              "children": [
+                {
+                  "id": "ch7-4-2-1",
+                  "label": "双保险要求：必须同时手绘流程图并附每一步文字说明，缺图或缺文字说明均会扣分"
+                },
+                {
+                  "id": "ch7-4-2-2",
+                  "label": "六阶段闭环：需求定义→多源数据获取→清洗预处理→结构化存储→多维分析→可视化决策"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-3",
+              "label": "第三步：各阶段数据结构演进",
+              "tag": {
+                "type": "star",
+                "text": "必写类型"
+              },
+              "children": [
+                {
+                  "id": "ch7-4-3-1",
+                  "label": "必备三要素：写清数据实体名、字段名及数据类型（int/float/str/datetime），缺类型扣分"
+                },
+                {
+                  "id": "ch7-4-3-2",
+                  "label": "阶段演进：获取含“万”为 str；清洗转 int/datetime 并增衍生指标；分析输出汇总/词频表"
+                },
+                {
+                  "id": "ch7-4-3-3",
+                  "label": "防冗余技巧：存储阶段与清洗阶段结构一致时，直接注明“同【清洗阶段】”省时规范"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-4",
+              "label": "第四步：带行号精细伪代码",
+              "tag": {
+                "type": "hot",
+                "text": "独占30分"
+              },
+              "children": [
+                {
+                  "id": "ch7-4-4-1",
+                  "label": "颗粒度铁律：按顺序行号（1~45）逐行写代码级逻辑，核心语句+中文混合，禁笼统功能说明"
+                },
+                {
+                  "id": "ch7-4-4-2",
+                  "label": "数据获取模块：写清 requests 建连、校验 200 状态码、正则/JSON 解析、翻页循环与延时保存"
+                },
+                {
+                  "id": "ch7-4-4-3",
+                  "label": "清洗预处理模块：写清主键去重、dropna/fillna、万亿转整型、异常过滤及 pd.cut 分层构造"
+                },
+                {
+                  "id": "ch7-4-4-4",
+                  "label": "分析可视化：写清 merge、groupby、corr、词频，及 Tab.render 集成"
+                }
+              ]
+            },
+            {
+              "id": "ch7-4-5",
+              "label": "第五步：假设推演式管理对策",
+              "tag": {
+                "type": "trap",
+                "text": "闭环呼应"
+              },
+              "children": [
+                {
+                  "id": "ch7-4-5-1",
+                  "label": "推演句式：闭卷无真实运行结果，严禁编造结论，须用“假设结果显示…→归因→措施→效果”"
+                },
+                {
+                  "id": "ch7-4-5-2",
+                  "label": "逐一闭环：建议须与第一步问题逐条对应（头腰组合投放、前5秒干货、卡点发布、橱窗转化）"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+// ============================================================
+// 2. 状态管理与预处理
+// ============================================================
+const STORAGE_MASTERED = 'bda_mindmap_mastered_v1';
+const STORAGE_DARK = 'strategy_mm_dark_v1';
+
+let state = {
+  layout: 'balanced', // 'balanced' | 'right'
+  recallMode: false,
+  darkMode: false,
+  selectedId: null,
+  activeChapterId: 'all',
+  searchQuery: '',
+  searchHits: new Set(),
+  collapsed: new Set(),
+  revealed: new Set(),
+  mastered: new Set(),
+  scale: 1,
+  tx: 0,
+  ty: 0
+};
+
+const nodeMap = new Map();
+const parentMap = new Map();
+const chapterMap = new Map();
+
+function indexTree(node, parent = null, level = 0, chapter = null) {
+  node._level = level;
+  node._parent = parent;
+  node._chapter = level === 1 ? node : chapter;
+  node._color = level === 0 ? '#1e293b' : (level === 1 ? node.color : node._chapter.color);
+  node._isLeaf = !node.children || node.children.length === 0;
+  nodeMap.set(node.id, node);
+  if (parent) parentMap.set(node.id, parent);
+  if (level === 1) chapterMap.set(node.id, node);
+  if (node.children) {
+    node.children.forEach(c => indexTree(c, node, level + 1, node._chapter));
+  }
+}
+indexTree(MINDMAP_DATA);
+
+// Default initial view: expand level 0 & 1 (show level 2 skeleton clearly without overwhelm)
+// Actually let's expand Ch 5 (the #1 exam priority!) to level 3, and others to level 2 so it looks gorgeous & immediately useful!
+function setExpandDepth(maxVisibleLevel) {
+  state.collapsed.clear();
+  nodeMap.forEach(n => {
+    if (!n._isLeaf && n._level >= maxVisibleLevel) {
+      state.collapsed.add(n.id);
+    }
+  });
+}
+
+// Load saved mastery & dark mode
+try {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_MASTERED) || '[]');
+  saved.forEach(id => state.mastered.add(id));
+  if (localStorage.getItem(STORAGE_DARK) === 'true') {
+    state.darkMode = true;
+    document.body.classList.add('dark');
+  }
+} catch {}
+
+// Start at Level 2 skeleton (clean, intuitive XMind overview!)
+setExpandDepth(2);
+
+function countDescendants(node) {
+  if (!node.children || !node.children.length) return 0;
+  let sum = 0;
+  for (const c of node.children) {
+    sum += 1 + countDescendants(c);
+  }
+  return sum;
+}
+
+// ============================================================
+// 3. 构建顶部章节快捷跳转条
+// ============================================================
+const chapterBar = document.getElementById('chapterBar');
+function buildChapterBar() {
+  chapterBar.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.className = 'ch-pill active';
+  allBtn.dataset.ch = 'all';
+  allBtn.style.background = '#1e293b';
+  allBtn.innerHTML = '🗺️ 全书全景';
+  allBtn.addEventListener('click', () => {
+    state.activeChapterId = 'all';
+    setExpandDepth(2);
+    setActiveDepthBtn('lvl2Btn');
+    updateChapterBarUI();
+    render();
+    fitToScreen(true);
+  });
+  chapterBar.appendChild(allBtn);
+
+  MINDMAP_DATA.children.forEach(ch => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ch-pill';
+    btn.dataset.ch = ch.id;
+    btn.innerHTML = `<span class="ch-dot" style="background:${ch.color}"></span>${ch.short}`;
+    btn.addEventListener('click', () => focusChapter(ch.id));
+    chapterBar.appendChild(btn);
+  });
+}
+
+function updateChapterBarUI() {
+  chapterBar.querySelectorAll('.ch-pill').forEach(btn => {
+    const isAct = btn.dataset.ch === state.activeChapterId;
+    btn.classList.toggle('active', isAct);
+    if (isAct) {
+      const ch = chapterMap.get(btn.dataset.ch);
+      btn.style.background = ch ? ch.color : '#1e293b';
+    } else {
+      btn.style.background = '';
+    }
+  });
+}
+
+function expandSubtreeAll(node) {
+  state.collapsed.delete(node.id);
+  if (node.children) node.children.forEach(expandSubtreeAll);
+}
+
+function focusChapter(chId) {
+  state.activeChapterId = chId;
+  updateChapterBarUI();
+  const ch = chapterMap.get(chId);
+  if (!ch) return;
+  // Collapse other chapters to Level 1 so this chapter's full 4-level details shine cleanly!
+  setExpandDepth(1);
+  state.collapsed.delete('root');
+  expandSubtreeAll(ch);
+  setActiveDepthBtn('lvlAllBtn');
+  render();
+  fitSubtree(ch, true);
+  selectNode(ch.id, false);
+}
+
+// ============================================================
+// 4. 测量与 XMind 树形排版算法
+// ============================================================
+const stage = document.getElementById('stage');
+const viewport = document.getElementById('viewport');
+const edgesSvg = document.getElementById('edges-svg');
+const nodesLayer = document.getElementById('nodes-layer');
+
+const GAP_X = [64, 50, 40, 34]; // horizontal spacing per level
+const GAP_Y = [22, 14, 10, 6];  // vertical sibling spacing per level
+
+function isVisible(node) {
+  let p = node._parent;
+  while (p) {
+    if (state.collapsed.has(p.id)) return false;
+    p = p._parent;
+  }
+  return true;
+}
+
+function buildNodeEl(node, dir) {
+  const el = document.createElement('div');
+  el.className = `mm-node lvl-${Math.min(node._level, 4)}`;
+  if (node._isLeaf) el.classList.add('is-leaf');
+  if (state.selectedId === node.id) el.classList.add('selected');
+  if (state.mastered.has(node.id)) el.classList.add('mastered');
+  if (state.revealed.has(node.id)) el.classList.add('revealed');
+  if (state.searchHits.size > 0) {
+    if (state.searchHits.has(node.id)) el.classList.add('search-hit');
+    else el.classList.add('dimmed');
+  }
+
+  el.dataset.id = node.id;
+  el.style.setProperty('--branch-color', node._color);
+  if (node._level === 1) {
+    el.style.background = `linear-gradient(135deg, ${node._color}, color-mix(in srgb, ${node._color} 82%, #000))`;
+  }
+
+  let html = '';
+  if (state.mastered.has(node.id)) {
+    html += `<span class="mastered-badge" title="已背熟">✓</span>`;
+  }
+  if (node._level === 0) {
+    html += `<div><div class="node-label">${node.label}</div><span class="node-sub">${node.sub}</span></div>`;
+  } else {
+    html += `<span class="node-label">${node.label}</span>`;
+  }
+  if (node.tag) {
+    html += `<span class="ntag ${node.tag.type}">${node.tag.text}</span>`;
+  }
+  el.innerHTML = html;
+
+  // Expand/collapse toggle button for non-leaf nodes (except root)
+  if (!node._isLeaf && node._level > 0) {
+    const isCol = state.collapsed.has(node.id);
+    const tgl = document.createElement('button');
+    tgl.type = 'button';
+    tgl.className = `mm-toggle ${dir === -1 ? 'left' : 'right'} ${isCol ? 'collapsed' : ''}`;
+    tgl.textContent = isCol ? String(node.children.length) : '−';
+    tgl.title = isCol ? `展开 (${countDescendants(node)} 项)` : '折叠此分支';
+    tgl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleCollapse(node.id);
+    });
+    el.appendChild(tgl);
+  }
+
+  el.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (state.recallMode && node._isLeaf) {
+      if (state.revealed.has(node.id)) state.revealed.delete(node.id);
+      else state.revealed.add(node.id);
+      el.classList.toggle('revealed', state.revealed.has(node.id));
+    }
+    selectNode(node.id, true);
+  });
+
+  el.addEventListener('dblclick', (e) => {
+    e.stopPropagation();
+    if (!node._isLeaf && node._level > 0) toggleCollapse(node.id);
+  });
+
+  return el;
+}
+
+function toggleCollapse(id) {
+  if (state.collapsed.has(id)) state.collapsed.delete(id);
+  else state.collapsed.add(id);
+  render();
+}
+
+function layoutSubtree(node, dir) {
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) {
+    node._subH = node._h;
+    return;
+  }
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    layoutSubtree(c, dir);
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+  node._subH = Math.max(node._h, totalH);
+}
+
+function positionSubtree(node, x, centerY, dir) {
+  node._dir = dir;
+  node._y = centerY - node._h / 2;
+  node._x = dir === 1 ? x : (x - node._w);
+
+  const isCol = state.collapsed.has(node.id);
+  const children = (!isCol && node.children) ? node.children : [];
+  if (children.length === 0) return;
+
+  const gapX = GAP_X[Math.min(node._level, GAP_X.length - 1)];
+  const gapY = GAP_Y[Math.min(node._level, GAP_Y.length - 1)];
+  let totalH = 0;
+  children.forEach((c, idx) => {
+    totalH += c._subH;
+    if (idx > 0) totalH += gapY;
+  });
+
+  let curY = centerY - totalH / 2;
+  const childAnchorX = dir === 1 ? (node._x + node._w + gapX) : (node._x - gapX);
+
+  children.forEach(c => {
+    const childCenterY = curY + c._subH / 2;
+    positionSubtree(c, childAnchorX, childCenterY, dir);
+    curY += c._subH + gapY;
+  });
+}
+
+function render() {
+  nodesLayer.innerHTML = '';
+  edgesSvg.innerHTML = '';
+
+  const visibleNodes = [];
+
+  function collect(node, dir) {
+    visibleNodes.push({ node, dir });
+    if (!state.collapsed.has(node.id) && node.children) {
+      node.children.forEach(c => {
+        const cDir = (node._level === 0)
+          ? (state.layout === 'right' ? 1 : (c.side === 'left' ? -1 : 1))
+          : dir;
+        collect(c, cDir);
+      });
+    }
+  }
+  collect(MINDMAP_DATA, 1);
+
+  // 1. Mount DOM elements to measure exact width & height
+  const domMap = new Map();
+  visibleNodes.forEach(({ node, dir }) => {
+    const el = buildNodeEl(node, dir);
+    el.style.left = '0px';
+    el.style.top = '0px';
+    nodesLayer.appendChild(el);
+    domMap.set(node.id, el);
+  });
+
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    node._w = el.offsetWidth;
+    node._h = el.offsetHeight;
+  });
+
+  // 2. Compute layout coordinates
+  const root = MINDMAP_DATA;
+  root._x = -root._w / 2;
+  root._y = -root._h / 2;
+  root._dir = 0;
+
+  const rightKids = [];
+  const leftKids = [];
+  if (!state.collapsed.has(root.id) && root.children) {
+    root.children.forEach(c => {
+      if (state.layout === 'right' || c.side !== 'left') rightKids.push(c);
+      else leftKids.push(c);
+    });
+  }
+
+  function layoutSide(kids, dir) {
+    if (!kids.length) return;
+    kids.forEach(k => layoutSubtree(k, dir));
+    const gapY = GAP_Y[0];
+    let totalH = 0;
+    kids.forEach((k, i) => {
+      totalH += k._subH;
+      if (i > 0) totalH += gapY;
+    });
+    let curY = -totalH / 2;
+    const startX = dir === 1 ? (root._x + root._w + GAP_X[0]) : (root._x - GAP_X[0]);
+    kids.forEach(k => {
+      positionSubtree(k, startX, curY + k._subH / 2, dir);
+      curY += k._subH + gapY;
+    });
+  }
+
+  layoutSide(rightKids, 1);
+  layoutSide(leftKids, -1);
+
+  // 3. Apply positions to DOM
+  visibleNodes.forEach(({ node }) => {
+    const el = domMap.get(node.id);
+    el.style.left = `${Math.round(node._x)}px`;
+    el.style.top = `${Math.round(node._y)}px`;
+  });
+
+  // 4. Draw smooth XMind Cubic Bezier SVG curves
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const frag = document.createDocumentFragment();
+
+  visibleNodes.forEach(({ node }) => {
+    if (!node._parent) return;
+    const p = node._parent;
+    const dir = node._dir;
+
+    let x1, y1, x2, y2;
+    if (p._level === 0) {
+      x1 = dir === 1 ? (p._x + p._w - 4) : (p._x + 4);
+      y1 = p._y + p._h / 2;
+    } else {
+      x1 = dir === 1 ? (p._x + p._w) : p._x;
+      y1 = p._y + p._h / 2;
+    }
+    x2 = dir === 1 ? node._x : (node._x + node._w);
+    y2 = node._y + node._h / 2;
+
+    const dx = Math.abs(x2 - x1);
+    const cp1x = x1 + dir * dx * 0.46;
+    const cp2x = x2 - dir * dx * 0.46;
+
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', `M ${x1} ${y1} C ${cp1x} ${y1}, ${cp2x} ${y2}, ${x2} ${y2}`);
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke', node._color);
+    path.setAttribute('stroke-linecap', 'round');
+
+    const sw = node._level === 1 ? 3.4 : (node._level === 2 ? 2.2 : (node._level === 3 ? 1.6 : 1.2));
+    path.setAttribute('stroke-width', sw);
+    const op = (state.searchHits.size > 0 && !state.searchHits.has(node.id)) ? 0.18 : (node._level === 1 ? 0.85 : 0.62);
+    path.setAttribute('stroke-opacity', op);
+
+    frag.appendChild(path);
+  });
+
+  edgesSvg.appendChild(frag);
+  updateMasteryUI();
+}
+
+// ============================================================
+// 5. 画布平移、缩放与视角定位
+// ============================================================
+function applyTransform(animate = false) {
+  viewport.style.transition = animate ? 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+  viewport.style.transform = `translate(${state.tx}px, ${state.ty}px) scale(${state.scale})`;
+  document.getElementById('zoomPct').textContent = `${Math.round(state.scale * 100)}%`;
+}
+
+function getBounds(rootNode = MINDMAP_DATA) {
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  function walk(n) {
+    if (typeof n._x !== 'number') return;
+    minX = Math.min(minX, n._x);
+    maxX = Math.max(maxX, n._x + n._w);
+    minY = Math.min(minY, n._y);
+    maxY = Math.max(maxY, n._y + n._h);
+    if (!state.collapsed.has(n.id) && n.children) {
+      n.children.forEach(walk);
+    }
+  }
+  walk(rootNode);
+  return { minX, maxX, minY, maxY, w: maxX - minX, h: maxY - minY };
+}
+
+function fitSubtree(rootNode = MINDMAP_DATA, animate = false) {
+  const b = getBounds(rootNode);
+  if (!isFinite(b.w) || b.w <= 0) return;
+  const topOffset = document.querySelector('.topbar').offsetHeight + 18;
+  const padX = 48, padY = 44;
+  const availW = Math.max(300, window.innerWidth - padX * 2);
+  const availH = Math.max(240, window.innerHeight - topOffset - padY * 2);
+
+  let s = Math.min(availW / b.w, availH / b.h);
+  s = Math.max(0.28, Math.min(1.18, s));
+  state.scale = s;
+
+  const cx = (b.minX + b.maxX) / 2;
+  const cy = (b.minY + b.maxY) / 2;
+  state.tx = window.innerWidth / 2 - cx * s;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * s;
+  applyTransform(animate);
+}
+
+function fitToScreen(animate = false) {
+  fitSubtree(MINDMAP_DATA, animate);
+}
+
+function centerOnNode(node, targetScale = null, animate = true) {
+  if (typeof node._x !== 'number') return;
+  if (targetScale) state.scale = targetScale;
+  const topOffset = document.querySelector('.topbar').offsetHeight;
+  const cx = node._x + node._w / 2;
+  const cy = node._y + node._h / 2;
+  state.tx = window.innerWidth / 2 - cx * state.scale;
+  state.ty = topOffset + (window.innerHeight - topOffset) / 2 - cy * state.scale;
+  applyTransform(animate);
+}
+
+// Mouse drag panning
+let isDragging = false, dragStartX = 0, dragStartY = 0, startTx = 0, startTy = 0;
+
+stage.addEventListener('mousedown', (e) => {
+  if (e.button !== 0) return;
+  isDragging = true;
+  dragStartX = e.clientX;
+  dragStartY = e.clientY;
+  startTx = state.tx;
+  startTy = state.ty;
+  stage.classList.add('dragging');
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  state.tx = startTx + (e.clientX - dragStartX);
+  state.ty = startTy + (e.clientY - dragStartY);
+  applyTransform(false);
+});
+
+window.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  stage.classList.remove('dragging');
+});
+
+// Touch panning & two-finger pinch-to-zoom (mobile)
+let isPinching = false;
+let pinchStartDist = 0;
+let pinchStartScale = 1;
+let pinchWorldX = 0;
+let pinchWorldY = 0;
+
+function getTouchDist(t1, t2) {
+  return Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+}
+
+function getTouchMid(t1, t2) {
+  return {
+    x: (t1.clientX + t2.clientX) / 2,
+    y: (t1.clientY + t2.clientY) / 2
+  };
+}
+
+stage.addEventListener('touchstart', (e) => {
+  if (e.touches.length === 2) {
+    isDragging = false;
+    isPinching = true;
+    const [t1, t2] = e.touches;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    isPinching = false;
+    const t = e.touches[0];
+    isDragging = true;
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  }
+}, { passive: true });
+
+stage.addEventListener('touchmove', (e) => {
+  if (isPinching && e.touches.length === 2) {
+    e.preventDefault();
+    const [t1, t2] = e.touches;
+    const dist = getTouchDist(t1, t2);
+    const mid = getTouchMid(t1, t2);
+    const newScale = Math.max(0.22, Math.min(2.2, pinchStartScale * (dist / pinchStartDist)));
+    state.scale = newScale;
+    state.tx = mid.x - pinchWorldX * newScale;
+    state.ty = mid.y - pinchWorldY * newScale;
+    applyTransform(false);
+  } else if (isDragging && e.touches.length === 1) {
+    e.preventDefault();
+    const t = e.touches[0];
+    state.tx = startTx + (t.clientX - dragStartX);
+    state.ty = startTy + (t.clientY - dragStartY);
+    applyTransform(false);
+  }
+}, { passive: false });
+
+function handleTouchEnd(e) {
+  if (e.touches.length === 2) {
+    // Still 2 fingers down: re-anchor pinch
+    const [t1, t2] = e.touches;
+    isPinching = true;
+    isDragging = false;
+    pinchStartDist = Math.max(10, getTouchDist(t1, t2));
+    pinchStartScale = state.scale;
+    const mid = getTouchMid(t1, t2);
+    pinchWorldX = (mid.x - state.tx) / state.scale;
+    pinchWorldY = (mid.y - state.ty) / state.scale;
+  } else if (e.touches.length === 1) {
+    // Seamless transition from pinch to 1-finger pan without jump
+    isPinching = false;
+    isDragging = true;
+    const t = e.touches[0];
+    dragStartX = t.clientX;
+    dragStartY = t.clientY;
+    startTx = state.tx;
+    startTy = state.ty;
+  } else {
+    isPinching = false;
+    isDragging = false;
+  }
+}
+
+stage.addEventListener('touchend', handleTouchEnd, { passive: true });
+stage.addEventListener('touchcancel', handleTouchEnd, { passive: true });
+
+// Prevent Safari native pinch-zoom hijacking on the canvas
+stage.addEventListener('gesturestart', (e) => e.preventDefault());
+stage.addEventListener('gesturechange', (e) => e.preventDefault());
+
+// Wheel zoom toward cursor
+stage.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 1.1 : 0.91;
+  zoomAt(e.clientX, e.clientY, state.scale * factor);
+}, { passive: false });
+
+function zoomAt(clientX, clientY, newScale) {
+  newScale = Math.max(0.22, Math.min(2.2, newScale));
+  const ratio = newScale / state.scale;
+  state.tx = clientX - (clientX - state.tx) * ratio;
+  state.ty = clientY - (clientY - state.ty) * ratio;
+  state.scale = newScale;
+  applyTransform(false);
+}
+
+stage.addEventListener('dblclick', () => fitToScreen(true));
+stage.addEventListener('click', () => closeDetailCard());
+
+// ============================================================
+// 6. 节点速记卡 & 背熟进度
+// ============================================================
+const detailCard = document.getElementById('detailCard');
+const dcCrumb = document.getElementById('dcCrumb');
+const dcTitle = document.getElementById('dcTitle');
+const dcBody = document.getElementById('dcBody');
+const dcMasterBtn = document.getElementById('dcMasterBtn');
+const dcToggleChildren = document.getElementById('dcToggleChildren');
+const dcFocusBtn = document.getElementById('dcFocusBtn');
+
+function getBreadcrumb(node) {
+  const parts = [];
+  let cur = node._parent;
+  while (cur && cur._level > 0) {
+    parts.unshift(cur.short || cur.label);
+    cur = cur._parent;
+  }
+  return parts.length ? parts.join(' › ') : MINDMAP_DATA.label;
+}
+
+function selectNode(id, openCard = true) {
+  state.selectedId = id;
+  document.querySelectorAll('.mm-node.selected').forEach(el => el.classList.remove('selected'));
+  const el = nodesLayer.querySelector(`.mm-node[data-id="${CSS.escape(id)}"]`);
+  if (el) el.classList.add('selected');
+
+  const node = nodeMap.get(id);
+  if (!node || !openCard) return;
+
+  dcCrumb.textContent = getBreadcrumb(node);
+  dcTitle.textContent = node.label;
+
+  let bodyHtml = node.note || '';
+  if (!bodyHtml) {
+    // Inherit parent note if leaf has no dedicated note
+    if (node._parent && node._parent.note) {
+      bodyHtml = `<div style="font-size:11px;color:var(--text-3);margin-bottom:4px">所属考点速记提示：</div>${node._parent.note}`;
+    } else if (node.children && node.children.length) {
+      bodyHtml = `包含 <strong>${node.children.length}</strong> 个直接子分支（共 ${countDescendants(node)} 个知识点）。点击右侧小圆点或双击节点可展开/折叠。`;
+    } else {
+      bodyHtml = '💡 建议结合所属章节框架默背本条关键词，点击下方「标记已背熟」记录冲刺进度。';
+    }
+  }
+  dcBody.innerHTML = bodyHtml;
+
+  const isDone = state.mastered.has(id);
+  dcMasterBtn.classList.toggle('done', isDone);
+  dcMasterBtn.textContent = isDone ? '✓ 已背熟（点击取消）' : '✅ 标记已背熟';
+
+  dcToggleChildren.style.display = (!node._isLeaf && node._level > 0) ? 'inline-flex' : 'none';
+  detailCard.classList.add('open');
+}
+
+function closeDetailCard() {
+  detailCard.classList.remove('open');
+}
+
+document.getElementById('dcClose').addEventListener('click', closeDetailCard);
+
+dcMasterBtn.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  if (state.mastered.has(state.selectedId)) state.mastered.delete(state.selectedId);
+  else state.mastered.add(state.selectedId);
+  try {
+    localStorage.setItem(STORAGE_MASTERED, JSON.stringify([...state.mastered]));
+  } catch {}
+  render();
+  selectNode(state.selectedId, true);
+});
+
+dcToggleChildren.addEventListener('click', () => {
+  if (!state.selectedId) return;
+  toggleCollapse(state.selectedId);
+  selectNode(state.selectedId, true);
+});
+
+dcFocusBtn.addEventListener('click', () => {
+  const node = nodeMap.get(state.selectedId);
+  if (node) centerOnNode(node, Math.max(state.scale, 1.05), true);
+});
+
+function updateMasteryUI() {
+  // Count level 2 branch points as trackable core checkpoints
+  let total = 0, done = 0;
+  nodeMap.forEach(n => {
+    if (n._level === 2) {
+      total++;
+      if (state.mastered.has(n.id)) done++;
+    }
+  });
+  const totalMastered = state.mastered.size;
+  document.getElementById('masteryText').textContent = `${done}/${total} 考点` + (totalMastered > done ? ` (+${totalMastered - done})` : '');
+}
+
+// ============================================================
+// 7. 工具栏交互绑定
+// ============================================================
+function setActiveDepthBtn(activeId) {
+  ['lvl1Btn', 'lvl2Btn', 'lvl3Btn', 'lvlAllBtn'].forEach(id => {
+    document.getElementById(id).classList.toggle('active', id === activeId);
+  });
+}
+
+document.getElementById('layoutBalanced').addEventListener('click', () => {
+  state.layout = 'balanced';
+  document.getElementById('layoutBalanced').classList.add('active');
+  document.getElementById('layoutRight').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('layoutRight').addEventListener('click', () => {
+  state.layout = 'right';
+  document.getElementById('layoutRight').classList.add('active');
+  document.getElementById('layoutBalanced').classList.remove('active');
+  render();
+  fitToScreen(true);
+});
+
+document.getElementById('lvl1Btn').addEventListener('click', () => {
+  setExpandDepth(1); setActiveDepthBtn('lvl1Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl2Btn').addEventListener('click', () => {
+  setExpandDepth(2); setActiveDepthBtn('lvl2Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvl3Btn').addEventListener('click', () => {
+  setExpandDepth(3); setActiveDepthBtn('lvl3Btn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+document.getElementById('lvlAllBtn').addEventListener('click', () => {
+  setExpandDepth(99); setActiveDepthBtn('lvlAllBtn');
+  state.activeChapterId = 'all'; updateChapterBarUI();
+  render(); fitToScreen(true);
+});
+
+// Recall / Cloze Mode
+const recallBtn = document.getElementById('recallBtn');
+recallBtn.addEventListener('click', () => {
+  state.recallMode = !state.recallMode;
+  state.revealed.clear();
+  document.body.classList.toggle('recall-mode', state.recallMode);
+  recallBtn.classList.toggle('recall-on', state.recallMode);
+  recallBtn.textContent = state.recallMode ? '🧠 背诵中（点击揭晓）' : '🧠 背诵遮罩';
+  if (state.recallMode) {
+    // Expand active chapter (or entire map if viewing all) to Level 4 so all concrete leaf points can be self-tested!
+    if (state.activeChapterId !== 'all' && chapterMap.has(state.activeChapterId)) {
+      expandSubtreeAll(chapterMap.get(state.activeChapterId));
+    } else {
+      setExpandDepth(99);
+    }
+    setActiveDepthBtn('lvlAllBtn');
+    render();
+  } else {
+    render();
+  }
+});
+
+// Search
+const searchInput = document.getElementById('searchInput');
+const searchClear = document.getElementById('searchClear');
+const searchCount = document.getElementById('searchCount');
+
+function runSearch(q) {
+  q = q.trim().toLowerCase();
+  state.searchQuery = q;
+  state.searchHits.clear();
+  searchClear.style.display = q ? 'block' : 'none';
+
+  if (!q) {
+    searchCount.textContent = '';
+    render();
+    return;
+  }
+
+  let firstHit = null;
+  nodeMap.forEach(n => {
+    const hay = `${n.label} ${n.sub || ''} ${n.note || ''}`.toLowerCase();
+    if (hay.includes(q)) {
+      state.searchHits.add(n.id);
+      if (!firstHit) firstHit = n;
+      // Expand all ancestors of matching nodes
+      let p = n._parent;
+      while (p) {
+        state.collapsed.delete(p.id);
+        p = p._parent;
+      }
+    }
+  });
+
+  searchCount.textContent = state.searchHits.size ? `${state.searchHits.size} 处` : '无匹配';
+  render();
+  if (firstHit) {
+    centerOnNode(firstHit, Math.max(state.scale, 1.0), true);
+    selectNode(firstHit.id, true);
+  }
+}
+
+let searchTimer = null;
+searchInput.addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => runSearch(e.target.value), 160);
+});
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  runSearch('');
+  searchInput.focus();
+});
+
+// Zoom buttons
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 1.18);
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, state.scale * 0.85);
+});
+document.getElementById('zoomPct').addEventListener('click', () => {
+  zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1);
+});
+document.getElementById('fitBtn').addEventListener('click', () => fitToScreen(true));
+
+// Dark mode
+const darkBtn = document.getElementById('darkBtn');
+darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+darkBtn.addEventListener('click', () => {
+  state.darkMode = !state.darkMode;
+  document.body.classList.toggle('dark', state.darkMode);
+  darkBtn.textContent = state.darkMode ? '☀️' : '🌙';
+  try { localStorage.setItem(STORAGE_DARK, String(state.darkMode)); } catch {}
+});
+
+// Fullscreen
+document.getElementById('fullBtn').addEventListener('click', () => {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+  }
+});
+
+// Keyboard shortcuts
+window.addEventListener('keydown', (e) => {
+  if (document.activeElement === searchInput) {
+    if (e.key === 'Escape') { searchInput.value = ''; runSearch(''); searchInput.blur(); }
+    return;
+  }
+  if (e.key === '/' || (e.ctrlKey && e.key.toLowerCase() === 'f')) {
+    e.preventDefault(); searchInput.focus();
+  } else if (e.key === '0') {
+    fitToScreen(true);
+  } else if (e.key === 'Escape') {
+    closeDetailCard();
+  }
+});
+
+// ============================================================
+// 8. 初始化渲染
+// ============================================================
+buildChapterBar();
+render();
+// Slight delay to guarantee fonts & layout settled before initial fit
+requestAnimationFrame(() => fitToScreen(false));
+window.addEventListener('resize', () => {
+  // Keep canvas responsive without jarring jumps
+});
+</script>
+</body>
+</html>

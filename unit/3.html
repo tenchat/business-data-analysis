@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第2-3章 网络爬虫基础与编程</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="3">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 03 · Ch02-03</span>
+        <span class="hero-star-pill s5">★★★★★ 压轴核心</span>
+      </div>
+      <h1>第2-3章 网络爬虫基础与编程</h1>
+      <div class="hero-tags"><span class="hero-tag">🔥 30分大题红线</span>
+        <span class="hero-tag">🌐 HTTP与requests</span>
+        <span class="hero-tag">🔍 正则/BS4/XPath</span>
+        <span class="hero-tag">⚡ Ajax反爬与清洗</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🌐 网络协议与请求机制</button>
+<button class="nav-tab" type="button" data-target="tab3">🔍 三大网页解析技术</button>
+<button class="nav-tab" type="button" data-target="tab4">⚡ 动态抓取与反爬应对</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>网络爬虫全链路工作流程图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph P1[&quot;第一阶段：目标分析与请求获取&quot;]
+    direction LR
+    S1[&quot;1. 确定目标URL&lt;br/&gt;分析翻页规律&quot;]:::s4 --&gt; S2[&quot;2. F12抓包分析&lt;br/&gt;静态HTML / Ajax JSON&quot;]:::s4
+    S2 --&gt; S3[&quot;3. 构造请求建立连接&lt;br/&gt;headers / params / timeout / proxies&quot;]:::s5
+    S3 --&gt; S4[&quot;4. 获取响应数据&lt;br/&gt;.text / .json() / .content&quot;]:::s5
+  end
+  subgraph P2[&quot;第二阶段：解析提取、清洗与入库&quot;]
+    direction LR
+    S5[&quot;5. 三大技术解析字段&lt;br/&gt;re正则 / BS4 / XPath&quot;]:::s5 --&gt; S6[&quot;6. 循环翻页与数据清洗&lt;br/&gt;去重 / 缺值 / 异常 / 转格式&quot;]:::s4
+    S6 --&gt; S7[&quot;7. 持久化存储落盘&lt;br/&gt;CSV / TXT / 数据库&quot;]:::s3
+  end
+  P1 --&gt; P2
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：闭卷期末试卷结构为<strong>名词解释（20分）+ 简答题（20分）+ 商业案例设计大题（60分）</strong>。本章是全书<strong>超级压轴核心（★★★★★）</strong>，尤其是商业案例大题<strong>第 4 小问（30分：编程逻辑/伪代码设计）</strong>，任课老师明确划定评分红线：<strong>绝对不能笼统地写“使用爬虫从网页提取数据”</strong>，必须细化到<strong>“分析URL → 构造请求头（User-Agent/Params）建立服务器连接 → 发送HTTP请求获取源码或JSON数据包 → 用正则/BeautifulSoup/XPath解析提取具体字段 → 循环翻页与数据清洗 → 写入CSV/数据库”</strong>的类 Python 精细伪代码级别！</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>本章考点星级权重分布</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>知识模块</th><th>考情星级</th><th>主要考查题型</th><th>核心得分关键词</th></tr></thead><tbody><tr><td><strong>爬虫概念、工作流程与 HTML/DOM</strong></td><td>★★★★☆</td><td>名词解释、简答</td><td><strong>模拟浏览器</strong>、网页源代码、Elements、常用HTML标签</td></tr><tr><td><strong>HTTP/HTTPS、GET vs POST、状态码、Robots</strong></td><td>★★★★★</td><td>名词解释、简答</td><td><strong>请求头</strong>、响应对象、<strong>GET获取资源</strong>、<strong>POST提交数据</strong></td></tr><tr><td><strong><code class="inline-code">requests</code> 模块与 4 大核心参数</strong></td><td>★★★★★</td><td>简答、大题伪代码</td><td><strong><code class="inline-code">headers</code>/<code class="inline-code">params</code>/<code class="inline-code">timeout</code>/<code class="inline-code">proxies</code></strong>、<code class="inline-code">.text</code>/<code class="inline-code">.json()</code>/<code class="inline-code">.content</code></td></tr><tr><td><strong>三大数据解析技术（<code class="inline-code">re</code> / <code class="inline-code">BS4</code> / <code class="inline-code">XPath</code>）</strong></td><td>★★★★★</td><td>名词解释、简答、伪代码</td><td><code class="inline-code">findall</code>/<code class="inline-code">re.S</code>、<code class="inline-code">find_all</code>/<code class="inline-code">select</code>/<code class="inline-code">class_</code>、<code class="inline-code">etree.HTML</code>/<code class="inline-code">//</code>/<code class="inline-code">/text()</code></td></tr><tr><td><strong>动态网页（Ajax/JSON）与反爬应对</strong></td><td>★★★★★</td><td>名词解释、简答、大题设计</td><td>滚动加载、<strong>JSON数据包</strong>、UA伪装、<strong>代理IP池</strong>、<strong>Session保持Cookie</strong></td></tr><tr><td><strong>数据清洗与综合实战（当当/豆瓣/分红）</strong></td><td>★★★★☆</td><td>简答、大题伪代码</td><td>缺失/重复/异常/乱码、循环翻页、正则比例换算、CSV存储</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：网络爬虫的概念、分类与网页结构</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 网络爬虫的概念与优点</h4>
+<ol>
+<li><strong>核心定义</strong>：网络爬虫是指<strong>按照一定的规则自动地从网页上抓取数据的代码或脚本</strong>。</li>
+<li><strong>本质机理</strong>：<strong>模拟浏览器</strong>对存储指定网页的服务器发起请求，获得<strong>网页源代码或数据包</strong>，再从中解析提取所需数据。</li>
+<li><strong>核心优点</strong>：<strong>全天候、无人值守、采集效率高</strong>，有效替代人工批量采集。</li>
+</ol>
+<h4>2. 网络爬虫的四大分类</h4>
+<ul>
+<li><strong>通用网络爬虫</strong>：以全网网页为抓取对象（<em>如百度、Google 搜索引擎</em>），需严格遵守 <code class="inline-code">robots.txt</code>。</li>
+<li><strong>聚焦网络爬虫（主题爬虫）</strong>：商务数据分析最常用，按预设规则只抓取特定主题或业务页面（<em>如当当网图书榜、东方财富网分红数据</em>）。</li>
+<li><strong>增量式网络爬虫</strong>：只抓取新产生或内容发生变化的网页，减少重复下载开销。</li>
+<li><strong>深层网络爬虫</strong>：抓取隐藏在搜索表单、登录认证或 Ajax 动态加载之后的深层数据。</li>
+</ul>
+<h4>3. 网页结构与常用 HTML 标签</h4>
+<ul>
+<li>浏览器展示的是对<strong>网页源代码</strong>渲染后的效果，目标数据隐藏在 <strong>DOM 树（文档对象模型）</strong> 的 <strong>Elements 元素标签</strong>中。</li>
+<li>按 <strong><code class="inline-code">F12</code></strong> 或 <strong><code class="inline-code">Shift+Ctrl+I</code></strong> 打开开发者工具：<strong><code class="inline-code">Elements</code></strong> 查看渲染后的 DOM 树结构；<strong><code class="inline-code">Network</code></strong> 抓包查看请求头、查询参数及 Ajax 异步数据包。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>HTML 标签</th><th>核心作用</th><th>关键属性与特征</th></tr></thead><tbody><tr><td><code class="inline-code">&lt;div&gt;</code></td><td>定义网页中的<strong>区块容器</strong></td><td>常用 <code class="inline-code">style</code>/<code class="inline-code">class</code>/<code class="inline-code">id</code> 划分版块，网页布局最常见</td></tr><tr><td><code class="inline-code">&lt;ul&gt;</code> / <code class="inline-code">&lt;ol&gt;</code> / <code class="inline-code">&lt;li&gt;</code></td><td><strong>无序列表</strong> / <strong>有序列表</strong> / <strong>列表项</strong></td><td><code class="inline-code">&lt;li&gt;</code> 嵌套在 <code class="inline-code">&lt;ul&gt;</code> 或 <code class="inline-code">&lt;ol&gt;</code> 下，排行榜数据高频载体</td></tr><tr><td><code class="inline-code">&lt;h1&gt;</code> ~ <code class="inline-code">&lt;h6&gt;</code></td><td>定义 <strong>6 级标题</strong></td><td><code class="inline-code">&lt;h1&gt;</code> 字号最大，<code class="inline-code">&lt;h6&gt;</code> 字号最小</td></tr><tr><td><code class="inline-code">&lt;a&gt;</code></td><td>定义<strong>超链接</strong></td><td><strong><code class="inline-code">href</code></strong> 指定跳转网址；内嵌 <code class="inline-code">&lt;img&gt;</code> 构成图片链接</td></tr><tr><td><code class="inline-code">&lt;p&gt;</code> / <code class="inline-code">&lt;span&gt;</code></td><td><strong>段落（独占一行）</strong> / <strong>行内短文本</strong></td><td><code class="inline-code">&lt;span&gt;</code> 常包裹价格、日期、标签等单行短字段</td></tr><tr><td><code class="inline-code">&lt;img&gt;</code></td><td>显示<strong>图片</strong>（单标签）</td><td><strong><code class="inline-code">src</code></strong> 指定图片 URL，<strong><code class="inline-code">alt</code></strong> 指定加载失败替换文本</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：HTTP/HTTPS 协议、状态码与 GET vs POST</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. HTTP 与 HTTPS 协议</h4>
+<ul>
+<li><strong>HTTP（超文本传输协议）</strong>：客户端与 Web 服务器间采用<strong>“请求—响应”模式</strong>的应用层无状态协议。</li>
+<ul>
+<li><strong>请求报文</strong>：请求行（方法 + URL + 协议版本）+ <strong>请求头（<code class="inline-code">User-Agent</code>、<code class="inline-code">Cookie</code>、<code class="inline-code">Referer</code>）</strong> + 请求体（POST 表单/JSON）。</li>
+<li><strong>响应报文</strong>：状态行（协议版本 + <strong>状态码</strong>）+ 响应头（<code class="inline-code">Content-Type</code>、<code class="inline-code">Set-Cookie</code>）+ 响应体（HTML/JSON/二进制流）。</li>
+</ul>
+<li><strong>HTTPS</strong>：在 HTTP 基础上加入 <strong>SSL/TLS 加密层</strong>，防止传输数据被窃听或篡改。</li>
+</ul>
+<h4>2. 常见 HTTP 状态码速查表</h4>
+<div class="table-wrap"><table><thead><tr><th>状态码</th><th>英文含义</th><th>爬虫排障含义</th></tr></thead><tbody><tr><td><strong><code class="inline-code">200</code></strong></td><td><code class="inline-code">OK</code></td><td><strong>请求成功</strong>，服务器正常返回数据</td></tr><tr><td><strong><code class="inline-code">301 / 302</code></strong></td><td><code class="inline-code">Moved Permanently / Found</code></td><td>永久 / 临时<strong>重定向</strong>跳转</td></tr><tr><td><strong><code class="inline-code">403</code></strong></td><td><code class="inline-code">Forbidden</code></td><td><strong>服务器拒绝访问</strong>（多因<strong>未伪装 User-Agent</strong> 或 <strong>IP 被封禁</strong>）</td></tr><tr><td><strong><code class="inline-code">404</code></strong></td><td><code class="inline-code">Not Found</code></td><td>请求的资源或网址<strong>不存在</strong></td></tr><tr><td><strong><code class="inline-code">500 / 502 / 503</code></strong></td><td><code class="inline-code">Server Error</code></td><td><strong>服务器端内部错误</strong>或服务暂时不可用</td></tr></tbody></table></div>
+<h4>3. GET 请求 vs POST 请求（简答高频）</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>GET 请求（<code class="inline-code">requests.get()</code>）</th><th>POST 请求（<code class="inline-code">requests.post()</code>）</th></tr></thead><tbody><tr><td><strong>核心功能</strong></td><td>向服务器<strong>请求获取资源</strong>，<strong>不在服务器执行修改操作</strong></td><td>向服务器<strong>传送/提交数据</strong>，服务器据此作出响应</td></tr><tr><td><strong>参数传递位置</strong></td><td>明文拼接在 URL 末尾（<code class="inline-code">?k1=v1&amp;k2=v2</code>），通过 <strong><code class="inline-code">params</code></strong> 传入</td><td>封装在 HTTP <strong>请求体（Body）</strong>中，通过 <strong><code class="inline-code">data</code>/<code class="inline-code">json</code></strong> 传入</td></tr><tr><td><strong>缓存与安全性</strong></td><td>响应对象<strong>可被浏览器缓存</strong>；参数暴露在 URL 中，长度受限、安全性较低</td><td><strong>默认不被缓存</strong>；参数不暴露在 URL 中，安全性更高、可传大量数据</td></tr><tr><td><strong>爬虫典型场景</strong></td><td>抓取静态网页源码、分页列表、开放 Ajax 查询接口、下载图片</td><td><strong>模拟用户登录</strong>（提交账号密码）、提交表单检索、触发分页查询</td></tr></tbody></table></div>
+<h4>4. Robots 协议（爬虫协议）</h4>
+<ul>
+<li>存放于网站根目录（如 <code class="inline-code">/robots.txt</code>）的纯文本文件，声明允许抓取（<strong><code class="inline-code">Allow</code></strong>）与禁止抓取（<strong><code class="inline-code">Disallow</code></strong>）的路径，属于互联网行业<strong>君子协定</strong>，但在商业合规与法律边界上具有重要约束力。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：<code class="inline-code">requests</code> 模块核心用法与 4 大参数</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. <code class="inline-code">requests.get()</code> 提取数据的 3 种方式</h4>
+<div class="table-wrap"><table><thead><tr><th>数据类型</th><th>网页特征</th><th>核心提取属性/方法</th><th>保存方式</th></tr></thead><tbody><tr><td><strong>静态网页源码</strong></td><td>数据直接嵌在 HTML 源码中</td><td><strong><code class="inline-code">response.text</code></strong>（返回字符串）</td><td><code class="inline-code">'w', encoding='utf-8'</code></td></tr><tr><td><strong>动态加载数据</strong></td><td>Ajax 异步返回的 <strong>JSON 数据包</strong></td><td><strong><code class="inline-code">response.json()</code></strong>（反序列化为字典/列表）</td><td>提取字段后写入 CSV/TXT</td></tr><tr><td><strong>二进制资源</strong></td><td>图片、音频、视频字节流</td><td><strong><code class="inline-code">response.content</code></strong>（返回 <code class="inline-code">bytes</code>）</td><td>必须用 <strong><code class="inline-code">'wb'</code></strong> 二进制写入</td></tr></tbody></table></div>
+<h4>2. <code class="inline-code">requests.get()</code> 的 4 大核心参数（必背）</h4>
+<ol>
+<li><strong><code class="inline-code">headers</code>（请求头）</strong>：字典格式，核心配置 <strong><code class="inline-code">User-Agent</code></strong> 伪装真实浏览器身份，也可携带 <code class="inline-code">Cookie</code>、<code class="inline-code">Referer</code>。</li>
+<li><strong><code class="inline-code">params</code>（动态查询参数）</strong>：字典格式，对应开发者工具 <code class="inline-code">Query String Parameters</code>，如搜索词、分页 <code class="inline-code">start</code>/<code class="inline-code">limit</code>，由 <code class="inline-code">requests</code> 自动拼接到 URL。</li>
+<li><strong><code class="inline-code">timeout</code>（超时时间）</strong>：单位为秒，防止因网络故障导致程序<strong>无限期挂起</strong>；超时会抛出异常便于捕获重试。</li>
+<li><strong><code class="inline-code">proxies</code>（代理服务器）</strong>：字典格式（如 <code class="inline-code">{'https': 'ip:port'}</code>），通过代理 IP 隐藏真实 IP，规避单 IP 高频封禁。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：图片等二进制文件<strong>绝对不能用 <code class="inline-code">response.text</code></strong>，否则必然损坏乱码；必须用 <strong><code class="inline-code">response.content</code></strong> 搭配 <strong><code class="inline-code">open(..., 'wb')</code></strong> 写入！</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：正则表达式（<code class="inline-code">re</code> 模块）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 核心原理与高频元字符</h4>
+<ul>
+<li>从<strong>纯字符串模式匹配</strong>角度出发，由<strong>普通字符</strong>与具有特殊含义的<strong>元字符</strong>组合成匹配规则。</li>
+<li><strong>高频元字符速查</strong>：</li>
+<ul>
+<li><code class="inline-code">\d</code> / <code class="inline-code">\D</code>：匹配任意数字 <code class="inline-code">[0-9]</code> / 非数字；<code class="inline-code">\w</code> / <code class="inline-code">\W</code>：匹配字母、数字、下划线（及汉字）/ 非 <code class="inline-code">\w</code>；<code class="inline-code">\s</code> / <code class="inline-code">\S</code>：匹配空白字符 / 非空白字符。</li>
+<li><code class="inline-code">^</code> / <code class="inline-code">$</code>：匹配字符串<strong>开头</strong> / <strong>结尾</strong>；<code class="inline-code">.</code>：匹配除 <code class="inline-code">\n</code> 外任意单字符（加 <strong><code class="inline-code">re.S</code></strong> 可跨行匹配 <code class="inline-code">\n</code>）。</li>
+<li><code class="inline-code">*</code> / <code class="inline-code">+</code> / <code class="inline-code">?</code>：前导字符出现 <strong>0次或多次</strong> / <strong>1次或多次</strong> / <strong>0次或1次</strong>。</li>
+<li>**<code class="inline-code">.*?</code><strong>（</strong>非贪婪匹配**）：爬虫提取标签间内容的最常用组合，尽可能少地匹配字符。</li>
+<li><code class="inline-code">()</code>：<strong>分组捕获</strong>，配合 <code class="inline-code">findall()</code> 仅返回括号内捕获的目标内容；<code class="inline-code">[]</code>：字符集；<code class="inline-code">|</code>：逻辑或；<code class="inline-code">\</code>：转义字符。</li>
+</ul>
+</ul>
+<h4>2. <code class="inline-code">re</code> 模块 4 个常用函数对比</h4>
+<ol>
+<li><strong><code class="inline-code">re.findall(pattern, string, flags)</code></strong>：匹配所有符合规则的子串并<strong>返回列表</strong>（爬虫最常用；必须配 <strong><code class="inline-code">re.S</code></strong> 跨行匹配 HTML）。</li>
+<li><strong><code class="inline-code">re.search(pattern, string)</code></strong>：扫描整个字符串，<strong>只返回第一个</strong>匹配对象，需用 <strong><code class="inline-code">.group()</code></strong> 取值。</li>
+<li><strong><code class="inline-code">re.match(pattern, string)</code></strong>：<strong>必须从字符串开头匹配</strong>，开头不符即返回 <code class="inline-code">None</code>（网页解析一般不用）。</li>
+<li><strong><code class="inline-code">re.finditer(pattern, string)</code></strong>：匹配所有符合规则的对象并返回<strong>迭代器</strong>（省内存），配合 <code class="inline-code">for</code> 循环与 <code class="inline-code">.group()</code> 取值。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：BeautifulSoup（<code class="inline-code">bs4</code>）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 实例化与 4 种定位方式</h4>
+<ul>
+<li><strong>实例化对象</strong>：<code class="inline-code">soup = BeautifulSoup(response.text, 'lxml')</code>（推荐使用速度最快的 <code class="inline-code">'lxml'</code> 解析器）。</li>
+<li><strong>4 种定位标签方法</strong>：</li>
+<ol>
+<li><strong>标签名定位</strong>：<code class="inline-code">soup.p</code>、<code class="inline-code">soup.div</code>（注意：<strong>只返回第一个</strong>同名标签）。</li>
+<li><strong>标签属性定位</strong>：<code class="inline-code">soup.find(class_='first')</code>（返回第一个）、<code class="inline-code">soup.find_all(class_='first')</code>（返回列表）。</li>
+<li><strong>标签名 + 属性定位</strong>：<code class="inline-code">soup.find_all('div', class_='first')</code>。</li>
+<li><strong>CSS 选择器定位（<code class="inline-code">soup.select()</code>，返回列表）</strong>：</li>
+<ul>
+<li><code class="inline-code">#id</code>（id 选择器）、<code class="inline-code">.class</code>（class 选择器）、<code class="inline-code">li</code>（标签选择器）。</li>
+<li><code class="inline-code">div &gt; ul &gt; li</code>（<code class="inline-code">&gt;</code> 表示<strong>直接子层级</strong>）；<code class="inline-code">div li</code>（空格表示<strong>任意后代层级</strong>）。</li>
+</ul>
+</ol>
+</ul>
+<h4>2. 提取文本与属性值</h4>
+<ul>
+<li><strong>提取文本</strong>：<code class="inline-code">tag.string</code> 仅返回<strong>直系文本</strong>（若内部嵌套子标签会返回 <code class="inline-code">None</code>）；<strong><code class="inline-code">tag.text</code></strong> 返回标签及所有子孙标签的<strong>全部文本</strong>（考场首选）。</li>
+<li><strong>提取属性</strong>：按字典下标取值，如 <code class="inline-code">tag['href']</code>、<code class="inline-code">tag['src']</code>、<code class="inline-code">tag['class']</code>。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：<code class="inline-code">class</code> 是 Python 保留关键字，在 <code class="inline-code">find()</code> / <code class="inline-code">find_all()</code> 中必须写作 <strong><code class="inline-code">class_</code></strong>（带下划线），否则直接报 <code class="inline-code">SyntaxError</code>；而 <code class="inline-code">id</code> 不需要加下划线。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：XPath 表达式（<code class="inline-code">lxml.etree</code>）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 实例化与 4 种定位方式</h4>
+<ul>
+<li><strong>实例化对象</strong>：本地文件用 <code class="inline-code">etree.parse('test.html')</code>；远程网页源码用 <strong><code class="inline-code">tree = etree.HTML(response.text)</code></strong>。</li>
+<li><strong>4 种定位方式</strong>：</li>
+<ol>
+<li><strong>层级定位</strong>：<code class="inline-code">/</code> 表示<strong>单个直接层级</strong>（如 <code class="inline-code">/html/body/div</code>）；<code class="inline-code">//</code> 表示<strong>跨任意层级</strong>（如 <code class="inline-code">//li</code> 匹配全文所有列表项）。</li>
+<li><strong>索引定位</strong>：同级同名标签用 <code class="inline-code">[n]</code> 定位，如 <code class="inline-code">div[1]</code>（<strong>切记 XPath 索引从 1 开始</strong>）。</li>
+<li><strong>属性定位</strong>：<code class="inline-code">//<em>[@class='title']</code>（<code class="inline-code"></em></code> 代表任意标签）、<code class="inline-code">//p[@id='main']</code>。</li>
+<li><strong>逻辑运算定位</strong>：支持 <code class="inline-code">and</code> / <code class="inline-code">or</code> 组合条件，如 <code class="inline-code">//div[@class='item' and @data-type='book']</code>。</li>
+</ol>
+</ul>
+<h4>2. 提取文本与属性</h4>
+<ul>
+<li><strong><code class="inline-code">/text()</code></strong>：提取当前节点的<strong>直系文本</strong>；<strong><code class="inline-code">//text()</code></strong>：提取当前节点及所有子孙节点的<strong>全部文本</strong>。</li>
+<li><strong><code class="inline-code">/@属性名</code></strong>：提取指定属性值（如 <code class="inline-code">//a/@href</code>，切勿漏掉 <code class="inline-code">@</code> 符号）。</li>
+<li><em>实战技巧：在 Chrome <code class="inline-code">Elements</code> 中右击节点 → <code class="inline-code">Copy &gt; Copy XPath</code> 可一键获取路径。</em></li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：三大网页解析技术横向对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>对比维度</th><th>正则表达式（<code class="inline-code">re</code>）</th><th>BeautifulSoup（<code class="inline-code">bs4</code>）</th><th>XPath（<code class="inline-code">lxml.etree</code>）</th></tr></thead><tbody><tr><td><strong>底层原理</strong></td><td>基于<strong>纯字符串</strong>模式匹配</td><td>将 HTML 解析为对象树，基于 <strong>Python API / CSS选择器</strong>检索</td><td>将 HTML 解析为 XML/DOM 树，基于<strong>路径表达式</strong>检索</td></tr><tr><td><strong>解析速度</strong></td><td>快（底层 C 实现）</td><td>较慢（纯 Python 对象封装）</td><td><strong>极快</strong>（底层 C 语言 <code class="inline-code">libxml2</code> 库）</td></tr><tr><td><strong>易用性/门槛</strong></td><td>较难（语法复杂，嵌套 HTML 易写错）</td><td><strong>最简单直观</strong>，容错性好，初学者友好</td><td>适中，支持浏览器一键 Copy XPath</td></tr><tr><td><strong>适用场景</strong></td><td>提取<strong>非结构化文本</strong>、JS 变量、规律子串（日期/金额）</td><td><strong>中小型静态网页</strong>常规抓取、按 class/id 快速定位</td><td><strong>中大型高并发爬虫</strong>、深层嵌套结构精准抽取</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：静态网页 vs 动态网页（Ajax/JSON）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 如何判断静态加载还是动态加载</h4>
+<ol>
+<li><strong>交互表现法</strong>：下拉浏览器滚动条时，网址不变但页面局部自动刷出新数据 → <strong>动态加载</strong>。</li>
+<li><strong>开发者工具验证法</strong>：在“查看页面源代码”中搜不到目标数据，且在 <code class="inline-code">F12 -&gt; Network</code> 的异步请求（XHR/Fetch）中发现返回 <strong>JSON 数据包</strong> → <strong>Ajax 动态加载</strong>。</li>
+</ol>
+<h4>2. 两类网页的爬取思路差异</h4>
+<ul>
+<li><strong>静态网页</strong>：直接对页面 URL 调用 <code class="inline-code">requests.get().text</code> 获取 HTML 源码 → 用 <strong>正则 / BS4 / XPath</strong> 提取字段。</li>
+<li><strong>动态网页</strong>：</li>
+<ul>
+<li><strong>首选方案（高效）</strong>：抓包找到真实后端 Ajax 接口 URL 及 <code class="inline-code">params</code> 查询参数，直接请求并用 <strong><code class="inline-code">response.json()</code></strong> 解析字典/列表。</li>
+<li><strong>兜底方案（强 JS 加密）</strong>：使用 <strong><code class="inline-code">Selenium</code></strong>（<code class="inline-code">webdriver.Chrome()</code>）驱动真实浏览器渲染 DOM，再取 <code class="inline-code">browser.page_source</code> 解析。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：常见反爬机制与反反爬应对</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>反爬机制</th><th>网站检测原理</th><th>爬虫应对策略（反反爬）</th></tr></thead><tbody><tr><td><strong>User-Agent 检测</strong></td><td>识别并拦截默认的 <code class="inline-code">python-requests/...</code> 请求头</td><td>在 <code class="inline-code">headers</code> 中<strong>伪装真实浏览器 UA</strong>，或构建 <strong>UA 池</strong>随机切换</td></tr><tr><td><strong>IP 访问频率限制</strong></td><td>短时间内同一 IP 高频请求，直接返回 <code class="inline-code">403</code> 或封禁 IP</td><td>① 用 <strong><code class="inline-code">time.sleep()</code></strong> 随机延时降频；② 通过 <code class="inline-code">proxies</code> 接入<strong>代理 IP 池</strong>轮换</td></tr><tr><td><strong>登录态 / Cookie 校验</strong></td><td>核心页面需携带有效登录凭证（Cookie）方可访问</td><td>① 复制 Cookie 进 <code class="inline-code">headers</code>；② 用 <strong><code class="inline-code">requests.Session()</code></strong> 自动维持登录态；③ Cookie 池</td></tr><tr><td><strong>Ajax / JS 动态渲染</strong></td><td>初始 HTML 无真实数据，需运行 JS 异步加载</td><td>① 抓包直连后端 <strong>JSON 接口</strong>；② 用 <strong><code class="inline-code">Selenium</code></strong> 模拟浏览器渲染页面</td></tr><tr><td><strong>图形 / 滑块验证码</strong></td><td>登录或高频访问时弹出验证码阻断脚本</td><td>接入第三方打码平台（<em>如超级鹰</em>）或 OCR 识别 / 模拟人类轨迹拖动</td></tr><tr><td><strong>Robots 与蜜罐陷阱</strong></td><td><code class="inline-code">robots.txt</code> 禁止路径或隐藏不可见链接诱捕爬虫</td><td>遵守合规边界，过滤不可见元素，控制采集并发度</td></tr></tbody></table></div>
+<div class="callout tip"><p><strong>拓展提速</strong>：爬虫属于 <strong>I/O 密集型任务</strong>（耗时主要在等待网络响应），大批量采集可通过<strong>多线程/线程池</strong>、<strong>多进程/进程池</strong>或<strong>异步协程（<code class="inline-code">asyncio</code>/<code class="inline-code">aiohttp</code>）</strong>显著提升抓取效率。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：爬虫数据清洗四大核心工作</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ol>
+<li><strong>缺失值处理</strong>：<code class="inline-code">df.isnull()</code> 检测，视业务选择 <code class="inline-code">df.dropna()</code> 删除或 <code class="inline-code">df.fillna(df.mean())</code> 填充。</li>
+<li><strong>重复值处理</strong>：<code class="inline-code">df.duplicated()</code> 检测，调用 <code class="inline-code">df.drop_duplicates()</code> 去重。</li>
+<li><strong>异常值处理</strong>：按业务阈值识别离群值（<em>如当当网图书价格 <code class="inline-code">&gt; 100</code> 置为 <code class="inline-code">None</code></em>），再删除或均值填充。</li>
+<li><strong>乱码与格式规范化</strong>：设置 <code class="inline-code">response.encoding = response.apparent_encoding</code> 消除乱码；剔除 <code class="inline-code">¥</code>、<code class="inline-code">.</code> 等多余符号并转换为标准数值（<code class="inline-code">float()</code>）；导出 CSV 用 <strong><code class="inline-code">encoding='utf-8-sig', index=False</code></strong> 防止 Excel 打开中文乱码。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：期末 30 分大题精细伪代码模板与综合实战</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>模板一：静态网页循环翻页 + 清洗 + CSV 存储（当当网范式）</h4>
+<pre class="ascii-diagram">import requests, time
+import pandas as pd
+from bs4 import BeautifulSoup
+
+headers = {&#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0&#x27;}
+data_info = {&#x27;图书排名&#x27;: [], &#x27;图书名称&#x27;: [], &#x27;图书作者&#x27;: [], &#x27;出版社&#x27;: [], &#x27;图书价格&#x27;: []}
+
+for page in range(1, 26):
+    url = f&#x27;http://bang.dangdang.com/books/bestsellers/01.00.00.00.00.00-recent30-0-0-1-{page}&#x27;
+    try:
+        resp = requests.get(url=url, headers=headers, timeout=10)
+        resp.encoding = resp.apparent_encoding
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, &#x27;lxml&#x27;)
+            for li in soup.select(&#x27;.bang_list li&#x27;):
+                data_info[&#x27;图书排名&#x27;].append(li.select(&#x27;.list_num&#x27;)[0].text.replace(&#x27;.&#x27;, &#x27;&#x27;).strip())
+                data_info[&#x27;图书名称&#x27;].append(li.select(&#x27;.name a&#x27;)[0].text.strip())
+                data_info[&#x27;图书作者&#x27;].append(li.select(&#x27;.publisher_info&#x27;)[0].select(&#x27;a&#x27;)[0].text)
+                data_info[&#x27;出版社&#x27;].append(li.select(&#x27;.publisher_info&#x27;)[1].select(&#x27;a&#x27;)[0].text)
+                data_info[&#x27;图书价格&#x27;].append(float(li.select(&#x27;.price .price_n&#x27;)[0].text.replace(&#x27;¥&#x27;, &#x27;&#x27;)))
+        time.sleep(1)  # 延时降频防封
+    except Exception as e:
+        print(f&#x27;第{page}页抓取异常: {e}&#x27;)
+
+df = pd.DataFrame(data_info)
+df.drop_duplicates(inplace=True)                # 去重
+df.loc[df[&#x27;图书价格&#x27;] &gt; 100, &#x27;图书价格&#x27;] = None  # 异常值置空
+df.dropna(inplace=True)                         # 删除缺失值
+df.to_csv(&#x27;当当网图书销售排行.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index=False)</pre>
+<h4>模板二：反爬增强三件套（Session 登录 + 代理 IP 池 + Selenium）</h4>
+<pre class="ascii-diagram">import random, requests
+from selenium import webdriver
+
+  # 1. Session 自动保持 Cookie 模拟登录
+session = requests.Session()
+session.post(login_url, data={&#x27;username&#x27;: &#x27;xxx&#x27;, &#x27;password&#x27;: &#x27;xxx&#x27;}, headers=headers)
+html = session.get(target_url, headers=headers).text
+
+  # 2. 代理 IP 池随机轮换
+proxies_pool = [{&#x27;https&#x27;: &#x27;ip1:port1&#x27;}, {&#x27;https&#x27;: &#x27;ip2:port2&#x27;}]
+resp = requests.get(target_url, headers=headers, proxies=random.choice(proxies_pool), timeout=10)
+
+  # 3. Selenium 驱动真实浏览器渲染 JS 动态页面
+browser = webdriver.Chrome(executable_path=&#x27;chromedriver.exe&#x27;)
+browser.get(target_url)
+dom_html = browser.page_source
+browser.quit()</pre>
+<h4>综合实战：上市公司分红数据网络爬虫程序（东方财富网）</h4>
+<ul>
+<li><strong>两张核心数据表设计</strong>：</li>
+<ul>
+<li><strong><code class="inline-code">分红数据表.csv</code>（15字段）</strong>：<code class="inline-code">序号ID、股票代码、公司名称、分红年份、公告日期、送转股总比例、送股比例、转股比例、现金分红比例、股息率、每股收益、每股净资产、每股公积金、每股未分配利润、净利润同比增长率</code>。</li>
+<li><strong><code class="inline-code">上市公司基本信息表.csv</code>（8字段）</strong>：<code class="inline-code">股票代码、企业简称、企业名称、所属行业、所在区域、上市日期、发行量（总股数）、总市值</code>。</li>
+</ul>
+<li><strong>核心清洗逻辑（文本比例转每股数值）</strong>：将 <code class="inline-code">"10送2转4派5.5元"</code> 通过正则 <code class="inline-code">re.search(rf'(\d+(?:\.\d+)?){keyword}(\d+(?:\.\d+)?)', text)</code> 换算为每股比例（如 <code class="inline-code">10派5.5</code> → <code class="inline-code">5.5 / 10 = 0.55</code>），再按 <code class="inline-code">股票代码</code> 关联两表，支持按股票代码/行业/区域/年份多条件（多选）筛选并按 <code class="inline-code">['股票代码', '分红年份']</code> 升序排列。</li>
+</ul>
+<pre class="ascii-diagram">  # Ajax JSON 接口循环翻页抓取 + 正则清洗 + 多条件查询核心片段
+def parse_ratio(text, keyword):
+    match = re.search(rf&#x27;(\d+(?:\.\d+)?){keyword}(\d+(?:\.\d+)?)&#x27;, str(text))
+    return round(float(match.group(2)) / float(match.group(1)), 4) if match else 0.0
+
+for page in range(1, total_pages + 1):
+    params = {&#x27;reportName&#x27;: &#x27;RPT_SHAREBONUS_DET&#x27;, &#x27;pageNumber&#x27;: page, &#x27;pageSize&#x27;: 500}
+    data = requests.get(api_url, headers=headers, params=params, timeout=15).json()[&#x27;result&#x27;][&#x27;data&#x27;]
+    for item in data:
+        plan = item.get(&#x27;IMPL_PLAN_PROFILE&#x27;, &#x27;&#x27;)
+        song, zhuan, cash = parse_ratio(plan, &#x27;送&#x27;), parse_ratio(plan, &#x27;转&#x27;), parse_ratio(plan, &#x27;派&#x27;)
+        # 汇总 15 个字段 -&gt; 去重 -&gt; 插入序号ID -&gt; to_csv(&#x27;分红数据表.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index=False)</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释与概念辨析</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释“User-Agent（用户代理）”以及“Cookie 与 Session”的概念及其在网络爬虫中的作用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>User-Agent（2分）</strong>：HTTP 请求头中的核心字段，用于向服务器声明客户端的操作系统、浏览器类型及版本身份。网站常借此识别拦截默认脚本 UA，爬虫需在 <code class="inline-code">headers</code> 中<strong>伪装真实浏览器 UA</strong> 绕过基础反爬。</li>
+<li><strong>Cookie 与 Session（2分）</strong>：用于在无状态 HTTP 协议下维持会话状态。<strong>Cookie 存储在客户端</strong>（浏览器）本地，每次请求自动附带；<strong>Session 存储在服务器端</strong>，通过 SessionID 识别身份。爬虫中常用 <strong><code class="inline-code">requests.Session()</code></strong> 自动保持登录后的 Cookie。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释“Ajax 异步加载”与“JSON”的概念，并说明二者的关系。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>Ajax 异步加载（2分）</strong>：网页先返回框架模板，核心业务数据不写在初始 HTML 中，而是在不刷新整页的情况下通过 JavaScript 向后台接口异步请求数据并局部填充（常见于滚动下拉加载）。</li>
+<li><strong>JSON（2分）</strong>：与语言无关的轻量级文本数据交换格式，采用<strong>键值对（对象）和数组</strong>结构。它是 Ajax 后端接口最常返回的数据包格式，爬虫可通过 <strong><code class="inline-code">response.json()</code></strong> 直接反序列化为 Python 字典/列表。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">二、高频简答题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 HTTP 协议中 GET 请求与 POST 请求的区别，以及二者在网络爬虫中的典型应用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>功能语义不同（2分）</strong>：<code class="inline-code">GET</code> 用于向服务器<strong>请求获取资源</strong>，不在服务器执行修改操作；<code class="inline-code">POST</code> 用于向服务器<strong>提交/传送数据</strong>，服务器据此作出响应。</li>
+<li><strong>参数传递位置与安全性不同（2分）</strong>：<code class="inline-code">GET</code> 将参数明文拼接在 URL 末尾（<code class="inline-code">params</code>），长度受限且安全性较低；<code class="inline-code">POST</code> 将参数封装在 HTTP 请求体（<code class="inline-code">data</code>/<code class="inline-code">json</code>）中，不暴露在 URL 中，安全性更高且可传大量数据。</li>
+<li><strong>缓存机制不同（1分）</strong>：<code class="inline-code">GET</code> 响应可被浏览器缓存；<code class="inline-code">POST</code> 默认不被缓存。</li>
+<li><strong>爬虫应用场景（1分）</strong>：<code class="inline-code">GET</code> 用于抓取静态网页、分页列表、开放 Ajax 查询接口及下载图片；<code class="inline-code">POST</code> 用于<strong>模拟用户登录</strong>（提交账密）、提交表单检索等。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 <code class="inline-code">requests.get()</code> 中 <code class="inline-code">headers</code>、<code class="inline-code">params</code>、<code class="inline-code">timeout</code>、<code class="inline-code">proxies</code> 四个参数的作用，并说明提取静态源码、Ajax JSON 与网络图片时响应属性有何区别。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>四大参数作用（4分，各1分）</strong>：</li>
+<ul>
+<li><code class="inline-code">headers</code>：配置请求头（核心为 <code class="inline-code">User-Agent</code>、Cookie），伪装浏览器身份；</li>
+<li><code class="inline-code">params</code>：以字典传递 URL 动态查询参数（如关键词、分页 <code class="inline-code">start</code>/<code class="inline-code">limit</code>）；</li>
+<li><code class="inline-code">timeout</code>：设置请求超时秒数，防止网络异常导致程序无限期挂起；</li>
+<li><code class="inline-code">proxies</code>：设置代理服务器 IP 与端口，隐藏真实 IP 规避高频封禁。</li>
+</ul>
+<li><strong>三种提取方式区别（2分）</strong>：</li>
+<ul>
+<li>静态网页源码用 <strong><code class="inline-code">response.text</code></strong>（字符串）；</li>
+<li>Ajax 动态数据用 <strong><code class="inline-code">response.json()</code></strong>（字典/列表）；</li>
+<li>网络图片等二进制文件必须用 <strong><code class="inline-code">response.content</code></strong>（字节码）并以 <strong><code class="inline-code">'wb'</code></strong> 模式写入，用 <code class="inline-code">.text</code> 会损坏乱码。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 6分</span></div>
+  <div class="qa-question"><p><strong>对比正则表达式（<code class="inline-code">re</code>）、BeautifulSoup（<code class="inline-code">bs4</code>）和 XPath（<code class="inline-code">lxml.etree</code>）三种网页解析技术的原理、优缺点与适用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>正则表达式（<code class="inline-code">re</code>）（2分）</strong>：基于<strong>纯字符串</strong>模式匹配（常用 <code class="inline-code">re.findall</code> + <code class="inline-code">.*?</code> + <code class="inline-code">re.S</code>）；速度快，适合提取非结构化文本或 JS 变量，但语法复杂、维护嵌套 HTML 易出错。</li>
+<li><strong>BeautifulSoup（<code class="inline-code">bs4</code>）（2分）</strong>：将 HTML 解析为对象树，支持标签属性（<code class="inline-code">find_all</code> 注意用 <strong><code class="inline-code">class_</code></strong>）和 CSS 选择器（<code class="inline-code">select</code>）；<strong>最直观易学</strong>、容错性好，适合中小型静态网页，但纯 Python 对象封装导致速度较慢。</li>
+<li><strong>XPath（<code class="inline-code">lxml.etree</code>）（2分）</strong>：将 HTML 构建为树形节点模型，通过路径表达式（<code class="inline-code">/</code>、<code class="inline-code">//</code>、属性条件、<code class="inline-code">[@attr]</code>、<code class="inline-code">/text()</code>、<code class="inline-code">/@attr</code>）检索；底层 C 语言实现<strong>速度极快</strong>、定位精准且支持 Copy XPath，适合中大型高并发爬虫（注意索引从 <strong>1</strong> 开始）。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 6分</span></div>
+  <div class="qa-question"><p><strong>网站常见的反爬虫机制有哪些？爬虫程序应如何针对性应对？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p>（答出 4 条以上即可满分，每条 1.5 分）</p>
+<ol>
+<li><strong>User-Agent 检测</strong> → 在 <code class="inline-code">headers</code> 中伪装真实浏览器 UA，或构建 UA 池随机切换。</li>
+<li><strong>IP 访问频率限制/封禁</strong> → 设置 <code class="inline-code">time.sleep()</code> 随机延时降频，并用 <code class="inline-code">proxies</code> 接入<strong>代理 IP 池</strong>轮换。</li>
+<li><strong>登录态与 Cookie 验证</strong> → 使用 <strong><code class="inline-code">requests.Session()</code></strong> 模拟登录并自动保持 Cookie，或维护 Cookie 池。</li>
+<li><strong>Ajax 异步加载与 JS 渲染</strong> → 抓包直连后端 JSON 接口；遇强加密 JS 则用 <strong><code class="inline-code">Selenium</code></strong> 驱动浏览器渲染后提取源码。</li>
+<li><strong>图形/滑块验证码</strong> → 接入第三方打码平台（如超级鹰）、OCR 识别或模拟人类操作轨迹。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、综合避坑与伪代码设计题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">大题实战 · 10分</span></div>
+  <div class="qa-question"><p><strong>某商业案例要求“采集某电商平台手机排行榜前 20 页的商品名称、价格和评论数，并清洗保存为 CSV”。请写出符合期末 30 分大题红线的类 Python 精细伪代码，并指出 3 个最易扣分的编码陷阱。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>一、标准精细伪代码（7分）</strong>：</p>
+<pre class="ascii-diagram">import requests, time
+import pandas as pd
+from bs4 import BeautifulSoup
+
+headers = {&#x27;User-Agent&#x27;: &#x27;Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0.0.0&#x27;}
+records = {&#x27;商品名称&#x27;: [], &#x27;商品价格&#x27;: [], &#x27;评论数&#x27;: []}
+
+for page in range(1, 21):
+    url = f&#x27;https://shop.example.com/rank?page={page}&#x27;
+    try:
+        resp = requests.get(url=url, headers=headers, timeout=10)
+        resp.encoding = resp.apparent_encoding
+        if resp.status_code == 200:
+            soup = BeautifulSoup(resp.text, &#x27;lxml&#x27;)
+            for item in soup.select(&#x27;.product_list li&#x27;):
+                records[&#x27;商品名称&#x27;].append(item.select(&#x27;.title&#x27;)[0].text.strip())
+                records[&#x27;商品价格&#x27;].append(float(item.select(&#x27;.price&#x27;)[0].text.replace(&#x27;¥&#x27;, &#x27;&#x27;)))
+                records[&#x27;评论数&#x27;].append(int(item.select(&#x27;.comments&#x27;)[0].text.replace(&#x27;条评论&#x27;, &#x27;&#x27;)))
+        time.sleep(1)
+    except Exception as e:
+        print(f&#x27;第{page}页异常: {e}&#x27;)
+
+df = pd.DataFrame(records)
+df.drop_duplicates(inplace=True)
+df.loc[df[&#x27;商品价格&#x27;] &lt;= 0, &#x27;商品价格&#x27;] = None
+df.dropna(inplace=True)
+df.to_csv(&#x27;手机排行榜.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index=False)</pre>
+<p><strong>二、三大高频易错避坑点（3分，各1分）</strong>：</p>
+<ol>
+<li><strong>切忌概括式作答</strong>：必须写清库名、请求头 <code class="inline-code">headers</code>、<code class="inline-code">timeout</code>、具体解析方法、翻页循环、清洗逻辑及 <code class="inline-code">to_csv</code>。</li>
+<li><strong><code class="inline-code">BS4</code> 属性与文本陷阱</strong>：<code class="inline-code">find_all</code> 过滤类名必须写 <strong><code class="inline-code">class_</code></strong>（不能写 <code class="inline-code">class</code>）；提取含子标签文本必须用 <strong><code class="inline-code">.text</code></strong>（避免 <code class="inline-code">.string</code> 返回 <code class="inline-code">None</code>）。</li>
+<li><strong>编码与异常处理</strong>：需设置 <code class="inline-code">resp.encoding = resp.apparent_encoding</code> 防源码乱码，保存 CSV 用 <code class="inline-code">encoding='utf-8-sig', index=False</code> 防 Excel 中文乱码，并配合 <code class="inline-code">try...except</code> 与 <code class="inline-code">time.sleep()</code> 保证工程健壮性。</li>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 3 章：网络爬虫基础与编程（8 题）（共 8 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 8 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{3.1 解释 Robots 协议（<code class="inline-code">robots.txt</code>）与 HTTP 状态码（并列举 200、403、404、500 的含义）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>Robots 协议</strong>又称爬虫协议，是存放于网站根目录（<code class="inline-code">/robots.txt</code>）的纯文本规范，用于向爬虫声明网站哪些路径允许抓取（<code class="inline-code">Allow</code>）、哪些路径禁止抓取（<code class="inline-code">Disallow</code>），属于行业道德与合规约定。<strong>HTTP 状态码</strong>是服务器响应客户端请求时返回的 3 位数字代码，用于标识请求处理结果：<code class="inline-code">200</code> 表示请求成功；<code class="inline-code">403</code> 表示服务器拒绝访问（常由反爬触发）；<code class="inline-code">404</code> 表示请求资源不存在；<code class="inline-code">500</code> 表示服务器内部错误。</p>
+<p><strong>采分点：</strong>Robots 协议位置与作用（2 分）；状态码概念及四个常见状态码准确（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p><strong>3.2 解释 Ajax 动态加载技术与 XPath（XML Path Language）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>Ajax（异步 JavaScript 与 XML）</strong>是一种无需刷新整个网页即可在后台向服务器异步请求数据（多为 JSON 格式）并局部更新 DOM 页面的技术，导致原始 HTML 源码中不包含目标数据。<strong>XPath</strong> 是一种在 XML/HTML 文档树中通过路径表达式（如 <code class="inline-code">//div[@class="item"]/a/text()</code>）精准定位节点、提取文本与属性的查询语言，在 <code class="inline-code">lxml</code> 库中解析效率高。</p>
+<p><strong>采分点：</strong>Ajax 异步局部更新与源码不含数据特征（2 分）；XPath 路径定位原理与典型语法（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p>\textbf{3.3 判断正误并说明理由：`<code class="inline-code">使用 </code>requests.get()<code class="inline-code"> 下载网络图片或 PDF 文件时，应该读取响应对象的 </code>response.text<code class="inline-code"> 属性并以文本模式 </code>'w'` 写入本地。''}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ <code class="inline-code">response.text</code> 会将响应体按字符编码解码为字符串，仅适用于 HTML/TXT 等文本网页；图片、PDF、音视频属于二进制字节流，必须读取 <code class="inline-code">response.content</code>（<code class="inline-code">bytes</code> 类型），并以二进制写入模式 <code class="inline-code">'wb'</code> 保存本地，否则文件会损坏无法打开。若接口返回 JSON 数据，则应直接调用 <code class="inline-code">response.json()</code>。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；区分 <code class="inline-code">.text</code>、<code class="inline-code">.content</code> 与 <code class="inline-code">.json()</code>（2 分）；指出 <code class="inline-code">'wb'</code> 二进制写模式（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 章节练习 4</span></div>
+  <div class="qa-question"><p><strong>3.4 判断正误并说明理由：``只要在浏览器右键查看网页源代码时能看到目标数据，就说明该网页一定是 Ajax 动态渲染的，必须使用 Selenium 模拟浏览器抓取。''</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 恰好相反。右键`<code class="inline-code">查看网页源代码''看到的是服务器首次返回的原始 HTML：若其中<strong>能直接看到</strong>目标数据，说明是<strong>静态加载网页</strong>，直接用 </code>requests` 获取源码并解析即可；只有当原始源码中<strong>找不到</strong>、而在开发者工具 Elements 中能看到时，才属于动态加载，此时优先通过 Network（XHR/Fetch）抓包定位 JSON 接口直接请求，仅在接口加密复杂时才退而使用 Selenium。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；静/动态网页判别标准准确（2 分）；动态网页优先 XHR 抓包而非盲目用 Selenium（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 三、简答题</span></div>
+  <div class="qa-question"><p>\textbf{3.5 对比正则表达式（<code class="inline-code">re</code>）、BeautifulSoup（<code class="inline-code">bs4</code>）与 XPath（<code class="inline-code">lxml</code>）三种网页数据解析技术的原理、优缺点与适用场景。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li>\textbf{正则表达式（<code class="inline-code">re</code>）}：基于字符串模式匹配，不依赖 DOM 树结构；优点是速度快、擅长提取非结构化文本中的数字/比例/邮箱等子串；缺点是语法晦涩、难以维护复杂嵌套 HTML。</li>
+<li>\textbf{BeautifulSoup（<code class="inline-code">bs4</code>）}：将 HTML 解析为 Python 对象树，支持标签名、属性与 CSS 选择器定位；优点是语法直观易上手、容错性好；缺点是解析速度相对较慢。</li>
+<li>\textbf{XPath（<code class="inline-code">lxml</code>）}：基于底层 C 语言库解析树结构，用路径表达式定位节点；优点是解析效率极高、定位精准强大；缺点是需要掌握路径表达式语法。</li>
+</ul>
+<p><strong>采分点：</strong>三种技术核心原理（2 分）；各自优缺点与场景对比完整（3 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 章节练习 6</span></div>
+  <div class="qa-question"><p>\textbf{3.6 简述网站常见的 4 种反爬虫机制及爬虫程序的合规应对策略，并说明 <code class="inline-code">requests.get()</code> 中 <code class="inline-code">headers</code>、<code class="inline-code">params</code>、<code class="inline-code">timeout</code>、<code class="inline-code">proxies</code> 四个参数的作用。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>常见反爬与应对</strong>：（1） 检测 <code class="inline-code">User-Agent</code>（应对：构造并轮换真实浏览器请求头）；（2） 访问频率限制与 IP 封禁（应对：加入 <code class="inline-code">time.sleep(random.uniform(1, 3))</code> 随机延时或使用合规代理 IP 池）；（3） 登录态与 Cookie/Referer 校验（应对：携带合法 Cookie/Session 与 Referer）；（4） 异步加载与 JS 加密（应对：Network 抓包分析 XHR 接口或借助 Selenium 渲染）。</li>
+<li><strong>四参数作用</strong>：<code class="inline-code">headers</code> 传递请求头伪装浏览器；<code class="inline-code">params</code> 传递 URL 查询字符串参数；<code class="inline-code">timeout</code> 设置超时秒数防止程序无限阻塞；<code class="inline-code">proxies</code> 配置代理服务器字典以切换出口 IP。</li>
+</ul>
+<p><strong>采分点：</strong>4 类反爬与对应策略匹配（3 分）；4 个参数作用准确（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
+  <div class="qa-question"><p><strong>3.7 【编程逻辑与伪代码】参照《当当网图书畅销榜爬虫》案例，编写静态网页分页抓取与结构化存储的精细伪代码：循环抓取第 1 至第 10 页，伪装请求头并设置随机延时，使用 BeautifulSoup 解析每本图书的书名、作者、现价与评论数，存入字典列表并最终导出为 CSV 文件。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import requests, time, random, pandas as pd
+from bs4 import BeautifulSoup
+
+headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0 (Windows NT 10.0; Win64; x64)&quot;}
+book_list = []  # 结构化容器：列表嵌套字典
+
+for page in range(1, 11):
+    url = f&quot;http://bang.dangdang.com/books/bestsellers/01.00.00.00.00.00-recent7-0-0-1-{page}&quot;
+    try:
+        resp = requests.get(url, headers=headers, timeout=10)
+        resp.raise_for_status()
+        resp.encoding = resp.apparent_encoding
+        soup = BeautifulSoup(resp.text, &quot;lxml&quot;)
+        for li in soup.select(&quot;ul.bang_list li&quot;):
+            title = li.select_one(&quot;div.name a&quot;).get_text(strip=True)
+            author = li.select_one(&quot;div.publisher_info a&quot;).get_text(strip=True)
+            price = li.select_one(&quot;span.price_n&quot;).get_text(strip=True).replace(&quot;¥&quot;, &quot;&quot;)
+            comments = li.select_one(&quot;div.star a&quot;).get_text(strip=True)
+            book_list.append({
+                &quot;书名&quot;: title, &quot;作者&quot;: author,
+                &quot;现价&quot;: float(price), &quot;评论数&quot;: comments
+            })
+        time.sleep(random.uniform(1, 2.5))  # 控制频率防封禁
+    except Exception as e:
+        print(f&quot;第 {page} 页抓取失败: {e}&quot;)
+
+df = pd.DataFrame(book_list).drop_duplicates(subset=[&quot;书名&quot;])
+df.to_csv(&quot;dangdang_books.csv&quot;, index=False, encoding=&quot;utf-8-sig&quot;)</pre>
+<p><strong>采分点：</strong>分页 URL 构造、请求头、超时与异常处理（2 分）；BeautifulSoup 节点遍历与字段清洗提取（3 分）；字典列表汇总、随机延时及 CSV 持久化（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 8 · 章节练习 8</span></div>
+  <div class="qa-question"><p>\textbf{3.8 【编程逻辑与伪代码】参照综合练习 02《上市公司分红数据爬虫》：某财经网站通过 Ajax JSON 接口分页返回分红方案文本（如 <code class="inline-code">"10转4派5.5"</code>、<code class="inline-code">"10送2"</code> 或 <code class="inline-code">"--"</code>）。请编写：(1) 用正则表达式将分红方案文本清洗为`<code class="inline-code">每股送转股数''与</code>`每股派现金额（元）''的函数；(2) 请求 JSON 接口并调用该函数完成结构化入表的主流程伪代码。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import re, requests, pandas as pd
+
+def parse_dividend(plan_text):
+    # 将 &quot;10转4派5.5&quot; 清洗为 (每股送转, 每股派现)
+    if not plan_text or plan_text == &quot;--&quot;:
+        return 0.0, 0.0
+    m_bonus = re.search(r&quot;10[送转](\d+(?:\.\d+)?)&quot;, plan_text)
+    m_cash  = re.search(r&quot;派(\d+(?:\.\d+)?)&quot;, plan_text)
+    bonus_per_share = float(m_bonus.group(1)) / 10.0 if m_bonus else 0.0
+    cash_per_share  = float(m_cash.group(1)) / 10.0  if m_cash  else 0.0
+    return round(bonus_per_share, 4), round(cash_per_share, 4)
+
+def crawl_dividends(api_url, max_pages=5):
+    headers = {&quot;User-Agent&quot;: &quot;Mozilla/5.0&quot;}
+    records = []
+    for p in range(1, max_pages + 1):
+        params = {&quot;pageNumber&quot;: p, &quot;pageSize&quot;: 50}
+        resp = requests.get(api_url, headers=headers, params=params, timeout=10)
+        data = resp.json().get(&quot;result&quot;, {}).get(&quot;data&quot;, [])
+        for item in data:
+            bonus, cash = parse_dividend(item.get(&quot;IMPL_PLAN_PROFILE&quot;, &quot;&quot;))
+            records.append({
+                &quot;股票代码&quot;: item.get(&quot;SECURITY_CODE&quot;),
+                &quot;股票简称&quot;: item.get(&quot;SECURITY_NAME_ABBR&quot;),
+                &quot;每股送转&quot;: bonus,
+                &quot;每股派现&quot;: cash
+            })
+    return pd.DataFrame(records)</pre>
+<p><strong>采分点：</strong>正则准确提取送转与派现数值并除以 10 折算为每股指标（3 分）；空值/<code class="inline-code">"--"</code> 容错处理（1 分）；Ajax <code class="inline-code">params</code> 分页与 <code class="inline-code">resp.json()</code> 解析入表（3 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第2章 网络爬虫基础（原始课件）</div>
+    <div class="dl-only-note">原件文件（02-网络爬虫基础.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/02-%E7%BD%91%E7%BB%9C%E7%88%AC%E8%99%AB%E5%9F%BA%E7%A1%80.md" download="02-网络爬虫基础.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 综合练习 02：上市公司分红数据网络爬虫程序</div>
+    <div class="dl-only-note">原件文件（练习02-上市公司分红数据网络爬虫程序-Python爬虫综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A002-%E4%B8%8A%E5%B8%82%E5%85%AC%E5%8F%B8%E5%88%86%E7%BA%A2%E6%95%B0%E6%8D%AE%E7%BD%91%E7%BB%9C%E7%88%AC%E8%99%AB%E7%A8%8B%E5%BA%8F-Python%E7%88%AC%E8%99%AB%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习02-上市公司分红数据网络爬虫程序-Python爬虫综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

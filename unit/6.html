@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第7章 Matplotlib 数据可视化编程</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="6">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 06 · Ch07</span>
+        <span class="hero-star-pill s4">★★★★☆ 呈现关键</span>
+      </div>
+      <h1>第7章 Matplotlib 数据可视化编程</h1>
+      <div class="hero-tags"><span class="hero-tag">🎨 Figure/Axes四层架构</span>
+        <span class="hero-tag">⚙️ rcParams中文与负号配置</span>
+        <span class="hero-tag">📊 13类商务图表选型</span>
+        <span class="hero-tag">📈 twinx双轴与股票仪表盘</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🎨 架构配置与图表元素</button>
+<button class="nav-tab" type="button" data-target="tab3">📊 13类图表与商务选型</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab5">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第7章 Matplotlib 数据可视化&quot;]:::root
+  R --&gt; A[&quot;体系结构与全局配置 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;图表元素与多子图布局 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;基本图表 7类 ★★★★★&quot;]:::s5
+  R --&gt; D[&quot;高级图表 7类 ★★★★&quot;]:::s4
+  R --&gt; E[&quot;商务选型与股票实战 ★★★★★&quot;]:::s5
+
+  A --&gt; A1[&quot;Figure / Axes / Axis / Artist&quot;]:::s4
+  A --&gt; A2[&quot;rcParams 中文与负号配置&quot;]:::s5
+
+  B --&gt; B1[&quot;标题 / 轴标签 / 图例 / 网格 / text&quot;]:::s5
+  B --&gt; B2[&quot;subplot(从1编号) / subplots / savefig&quot;]:::s5
+
+  C --&gt; C1[&quot;柱形 bar / 条形 barh&quot;]:::s5
+  C --&gt; C2[&quot;折线 plot / 面积 stackplot&quot;]:::s5
+  C --&gt; C3[&quot;散点 scatter / 饼图与圆环图 pie&quot;]:::s5
+
+  D --&gt; D1[&quot;气泡图 / 双轴组合图 twinx&quot;]:::s5
+  D --&gt; D2[&quot;直方图 hist / 箱形图 boxplot&quot;]:::s5
+  D --&gt; D3[&quot;雷达图 / 树状图 / 玫瑰图&quot;]:::s4
+
+  E --&gt; E1[&quot;五大商务分析目标选型指南&quot;]:::s5
+  E --&gt; E2[&quot;股票 2x2 仪表盘四步答题法&quot;]:::s5
+
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章在闭卷笔试（100 分）中横跨三大题型——<strong>名词解释（20 分）</strong>常考<em>数据可视化、Figure/Axes、直方图、箱形图、气泡图、组合图、雷达图、玫瑰图</em>；<strong>简答题（20 分）</strong>高频考查<em>直方图 vs 柱形图区别、商务图表选型原则、中文乱码配置与 <code class="inline-code">twinx()</code> 次坐标轴</em>；<strong>商业案例设计大题（60 分）</strong>中，数据可视化是<strong>“结果呈现与决策支持”</strong>环节的核心得分点！</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>知识模块星级权重表</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>知识模块</th><th>考频星级</th><th>主要考查题型</th><th>核心得分点</th></tr></thead><tbody><tr><td><strong>Matplotlib 概述与体系结构</strong></td><td>★★★★☆</td><td>名词解释、简答</td><td><strong>数据可视化定义</strong>、<code class="inline-code">pyplot</code>、<strong>Figure/Axes/Axis/Artist</strong> 四层结构</td></tr><tr><td><strong>中文与负号显示配置</strong></td><td>★★★★★</td><td>简答、代码/伪代码</td><td><strong><code class="inline-code">rcParams['font.sans-serif']</code></strong>、<strong><code class="inline-code">rcParams['axes.unicode_minus'] = False</code></strong></td></tr><tr><td><strong>基本图表绘制与商务选型</strong></td><td>★★★★★</td><td>简答、案例大题</td><td><code class="inline-code">bar</code>/<code class="inline-code">barh</code>/<code class="inline-code">plot</code>/<code class="inline-code">stackplot</code>/<code class="inline-code">scatter</code>/<code class="inline-code">pie</code> 及对应商务场景</td></tr><tr><td><strong>图表美化与多子图布局</strong></td><td>★★★★★</td><td>简答、案例大题</td><td><strong><code class="inline-code">subplot</code>/<code class="inline-code">subplots</code></strong>、标题/轴标签/图例/网格线/刻度范围/数据标签/<strong><code class="inline-code">savefig</code></strong></td></tr><tr><td><strong>高级图表绘制与实战应用</strong></td><td>★★★★☆</td><td>名词解释、案例大题</td><td>气泡图、<strong>双轴组合图(<code class="inline-code">twinx</code>)</strong>、<strong>直方图(<code class="inline-code">hist</code>)</strong>、<strong>箱形图(<code class="inline-code">boxplot</code>)</strong>、雷达图、树状图、玫瑰图</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：写代码题时牢记“五大死穴”——① 漏写中文与负号 <code class="inline-code">rcParams</code> 配置；② <code class="inline-code">savefig()</code> 写在 <code class="inline-code">show()</code> 之后导致保存<strong>空白图片</strong>；③ <code class="inline-code">subplot(2, 2, index)</code> 误从 <code class="inline-code">0</code> 开始编号（正确为<strong>从 <code class="inline-code">1</code> 开始</strong>）；④ <code class="inline-code">pie(y, labels=x)</code> 把类别和数值位置写反；⑤ 雷达图忘记用 <code class="inline-code">np.concatenate</code> 将首尾数据闭合。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：Matplotlib 概述与四层对象体系结构</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 数据可视化定义与 Matplotlib 定位</h4>
+<ol>
+<li><strong>数据可视化（Data Visualization）</strong>：一种将<strong>庞杂抽象的数据</strong>转化为<strong>直观易懂的图形</strong>的数据呈现技术，能帮助分析人员和决策者快速把握数据的<strong>分布特征、变化趋势和内在规律</strong>，更加轻松地理解和探索信息。</li>
+<li><strong>Matplotlib 与 <code class="inline-code">pyplot</code></strong>：Matplotlib 是 Python 中最常用、最著名的数据可视化模块；其核心子模块 <strong><code class="inline-code">matplotlib.pyplot</code></strong>（通常以 <code class="inline-code">import matplotlib.pyplot as plt</code> 导入）提供类似 MATLAB 风格的命令式绘图接口。</li>
+<li><strong>数据来源</strong>：绘图数据既可直接书写在代码中（列表、NumPy 数组），也可以通过 <code class="inline-code">pandas</code> 的 <strong><code class="inline-code">read_excel()</code></strong> 等函数从 Excel 工作簿导入。</li>
+</ol>
+<h4>2. 四层对象体系结构（自顶向下）</h4>
+<div class="table-wrap"><table><thead><tr><th>层级</th><th>英文对象</th><th>核心职责与常用接口</th></tr></thead><tbody><tr><td><strong>第 1 层</strong></td><td><strong>Figure（画布/图形窗口）</strong></td><td>最顶层容器，代表整张图像或窗口，可包含一个或多个 <code class="inline-code">Axes</code>。通过 <strong><code class="inline-code">fig = plt.figure(figsize=(6, 6))</code></strong> 创建（未显式创建时默认自动建立）。</td></tr><tr><td><strong>第 2 层</strong></td><td><strong>Axes（坐标系/子图区域）</strong></td><td>真正承载数据绘图的独立区域，包含坐标轴、标题、图例与数据图形。通过 <strong><code class="inline-code">plt.subplot()</code></strong>、<code class="inline-code">fig.add_subplot()</code> 或 <strong><code class="inline-code">plt.subplots()</code></strong> 划分多个 <code class="inline-code">Axes</code>。</td></tr><tr><td><strong>第 3 层</strong></td><td><strong>Axis（坐标轴）</strong></td><td><code class="inline-code">Axes</code> 中的具体数轴对象（X 轴、Y 轴或极坐标系的径向轴/角度轴），负责控制<strong>刻度（Ticks）</strong>、<strong>刻度标签（Tick Labels）</strong>和<strong>刻度范围（<code class="inline-code">xlim</code>/<code class="inline-code">ylim</code>）</strong>。</td></tr><tr><td><strong>第 4 层</strong></td><td><strong>Artist（图元对象）</strong></td><td>画布上所有可见元素的基类，包括线条（<code class="inline-code">Line2D</code>）、矩形柱子（<code class="inline-code">Patch</code>）、文本（<code class="inline-code">Text</code>）、图例（<code class="inline-code">Legend</code>）等，均附着于 <code class="inline-code">Figure</code> 或 <code class="inline-code">Axes</code> 上渲染。</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：中文与负号全局配置及规范绘图六步法</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 中文乱码与负号异常解决（代码题固定采分点）</h4>
+<ul>
+<li><strong>原因</strong>：Matplotlib 默认使用英文字体（<em>DejaVu Sans</em>），字库不含中文导致显示为<strong>方框</strong>；切换为部分中文字体后，字体的负号编码与 Unicode 减号不兼容，导致坐标轴负号显示异常。</li>
+<li><strong>标准配置（所有含中文脚本开头必写）</strong>：</li>
+</ul>
+<pre class="ascii-diagram">import matplotlib.pyplot as plt
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]  # 设置中文字体（也可用 &#x27;SimHei&#x27; 黑体、&#x27;KaiTi&#x27; 楷体、&#x27;SimSun&#x27; 宋体）
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False             # 关闭 Unicode 负号，改用 ASCII 减号，解决负号显示为方块</pre>
+<ul>
+<li><strong>颜色定义格式</strong>：支持单字符缩写（<code class="inline-code">'r'</code> 红、<code class="inline-code">'g'</code> 绿、<code class="inline-code">'b'</code> 蓝、<code class="inline-code">'c'</code> 青、<code class="inline-code">'y'</code> 黄、<code class="inline-code">'k'</code> 黑、<code class="inline-code">'w'</code> 白）、标准英文颜色名（<code class="inline-code">'skyblue'</code>、<code class="inline-code">'lightcoral'</code>）及十六进制 RGB 字符串（如 <code class="inline-code">'#FF5733'</code>）。</li>
+</ul>
+<h4>2. 规范商务图表绘制六步标准流程</h4>
+<ol>
+<li><strong>导入模块与环境配置</strong>：导入 <code class="inline-code">matplotlib.pyplot as plt</code>，配置 <code class="inline-code">rcParams</code> 中文字体与 <code class="inline-code">axes.unicode_minus = False</code>。</li>
+<li><strong>准备与清洗数据</strong>：通过列表或 <code class="inline-code">pd.read_excel()</code> 导入数据，完成缺失值处理与分组聚合。</li>
+<li><strong>创建画布与子图布局</strong>：调用 <code class="inline-code">plt.figure(figsize=...)</code> 设置画布尺寸；多图联动时使用 <code class="inline-code">plt.subplot()</code> 或 <code class="inline-code">plt.subplots()</code>。</li>
+<li><strong>绘制核心图形</strong>：按分析目标调用对应函数（<code class="inline-code">bar</code>/<code class="inline-code">plot</code>/<code class="inline-code">scatter</code>/<code class="inline-code">hist</code>/<code class="inline-code">boxplot</code> 等），设置颜色、线型、标记及 <code class="inline-code">label</code>。</li>
+<li><strong>添加图表元素与美化</strong>：设置 <code class="inline-code">title()</code>、<code class="inline-code">xlabel()</code>/<code class="inline-code">ylabel()</code>、<code class="inline-code">legend()</code>、<code class="inline-code">grid()</code>、<code class="inline-code">xlim()</code>/<code class="inline-code">ylim()</code> 及数据标签 <code class="inline-code">text()</code>。</li>
+<li><strong>先保存后展示</strong>：先调用 <strong><code class="inline-code">plt.savefig('result.png', dpi=300, bbox_inches='tight')</code></strong>，最后调用 <strong><code class="inline-code">plt.show()</code></strong>。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：<code class="inline-code">plt.show()</code> 会清空当前图形缓存！若将 <code class="inline-code">plt.savefig()</code> 写在 <code class="inline-code">plt.show()</code> 之后，保存出来的将是<strong>空白图片</strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：图表元素定制、多子图布局与双轴机制</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 图表核心元素定制 API</h4>
+<ol>
+<li><strong>图表标题</strong>：<code class="inline-code">plt.title(label='销售额对比图', fontdict={'family': 'KaiTi', 'color': 'k', 'size': 30}, loc='center')</code>（<code class="inline-code">loc</code> 可选 <code class="inline-code">'left'</code>/<code class="inline-code">'center'</code>/<code class="inline-code">'right'</code>）。</li>
+<li><strong>坐标轴标题</strong>：<code class="inline-code">plt.xlabel('月份', fontdict=..., labelpad=20)</code>、<code class="inline-code">plt.ylabel('销售额(万元)', ...)</code>（<code class="inline-code">labelpad</code> 控制标题与坐标轴间距）。</li>
+<li><strong>图例</strong>：必须先在绘图函数中传入 <strong><code class="inline-code">label='...'</code></strong>，再调用 <strong><code class="inline-code">plt.legend(loc='upper left', fontsize=15)</code></strong>；复杂图可用 <code class="inline-code">bbox_to_anchor=(1.15, -0.07)</code> 精确定位。</li>
+<li><strong>网格线</strong>：<code class="inline-code">plt.grid(visible=True, axis='y', color='r', linestyle='dotted', linewidth=1)</code>（<em>Matplotlib 3.5+ 用 <code class="inline-code">visible=True</code> 替代旧版 <code class="inline-code">b=True</code>，考场写 <code class="inline-code">plt.grid(True, ...)</code> 兼容性最佳</em>）。</li>
+<li><strong>刻度与范围</strong>：<code class="inline-code">plt.xlim(50, 600)</code>、<code class="inline-code">plt.ylim(40, 100)</code> 防止波动被误导性压缩或放大；<code class="inline-code">plt.xticks(ticks, labels, rotation=45)</code> 旋转防重叠；<strong><code class="inline-code">plt.axis('off')</code></strong> 关闭坐标轴（常用于树状图）。</li>
+<li><strong>数据标签与箭头注释</strong>：</li>
+<ul>
+<li>批量标注数值：</li>
+</ul>
+</ol>
+<pre class="ascii-diagram">     for a, b in zip(x, y):
+         plt.text(x=a, y=b, s=b, ha=&#x27;center&#x27;, va=&#x27;bottom&#x27;, fontsize=12)</pre>
+<ul>
+<li>重点箭头注释：<code class="inline-code">plt.annotate('峰值', xy=(x_max, y_max), xytext=(...), arrowprops=dict(arrowstyle='-&gt;'))</code>。</li>
+</ul>
+<h4>2. 多子图布局：<code class="inline-code">subplot()</code> vs <code class="inline-code">subplots()</code></h4>
+<ul>
+<li><strong><code class="inline-code">plt.subplot(nrows, ncols, index)</code>（命令式/状态机风格）</strong>：</li>
+<ul>
+<li>将画布划分为 <code class="inline-code">nrows</code> 行 × <code class="inline-code">ncols</code> 列，激活第 <code class="inline-code">index</code> 个区域（可简写为三位整数如 <code class="inline-code">plt.subplot(221)</code>，也支持 <code class="inline-code">projection='polar'</code>）。</li>
+<li><strong>编号规则</strong>：按<strong>从左到右、从上到下</strong>的顺序，<strong>从 <code class="inline-code">1</code> 开始</strong>连续编号（2×2 中：1 左上、2 右上、3 左下、4 右下）。</li>
+</ul>
+<li><strong><code class="inline-code">fig, axes = plt.subplots(nrows, ncols, figsize=(12, 8))</code>（面向对象风格）</strong>：</li>
+<ul>
+<li>一次性返回画布 <code class="inline-code">fig</code> 和子图二维数组 <code class="inline-code">axes</code>，通过 <code class="inline-code">axes[0, 0].bar(...)</code> 精准控制，配合 <strong><code class="inline-code">plt.tight_layout()</code></strong> 自动防重叠，更适合复杂商业仪表盘。</li>
+</ul>
+</ul>
+<h4>3. 次坐标轴 <code class="inline-code">twinx()</code> 使用场景与规范</h4>
+<ul>
+<li><strong>适用场景</strong>：在同一坐标系中绘制双指标组合图，且两指标<strong>量纲（单位）不同</strong>或<strong>数值量级相差悬殊</strong>时（如<em>月度销售额/万元</em> vs <em>同比增长率/%</em>；<em>股票成交量/手</em> vs <em>收盘价/元</em>）。</li>
+<li><strong>核心机制</strong>：<code class="inline-code">ax_r = ax.twinx()</code>（或 <code class="inline-code">plt.twinx()</code>）创建<strong>共享 X 轴、独立右侧 Y 轴</strong>的新坐标系，避免小量级指标被压扁成底部直线。</li>
+<li><strong>避坑规范</strong>：主轴与次轴必须<strong>分别设置 <code class="inline-code">ylabel()</code> 和 <code class="inline-code">legend()</code></strong>，且两个图例的 <code class="inline-code">loc</code> 必须错开（如 <code class="inline-code">'upper left'</code> 与 <code class="inline-code">'upper right'</code>）防止重叠。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：基本图表与高级图表全景对比表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 基本图表（7 类）</h4>
+<div class="table-wrap"><table><thead><tr><th>图表类型</th><th>核心 API 及常用参数</th><th>视觉特征与作用</th><th>典型商务适用场景</th></tr></thead><tbody><tr><td><strong>柱形图</strong></td><td><code class="inline-code">plt.bar(x, y, width=0.5, color='r', label=...)</code></td><td>垂直矩形高度对比各类别数值</td><td><strong>离散类别数据大小对比</strong>（如各城市销售额、各月销售额）</td></tr><tr><td><strong>条形图</strong></td><td><code class="inline-code">plt.barh(x, y, height=0.5, color='r')</code></td><td>柱形图 x/y 轴调换（水平矩形）</td><td><strong>类别名称较长或类别数量较多</strong>时的排名对比（注意粗细参数为 <strong><code class="inline-code">height</code></strong>）</td></tr><tr><td><strong>折线图</strong></td><td><code class="inline-code">plt.plot(x, y, color='r', linestyle='dashdot', linewidth=2, marker='*')</code></td><td>点线相连，突出连续变化斜率</td><td><strong>一段时间内的数据趋势与拐点</strong>（如 1–12 月销量走势、股价收盘价走势）</td></tr><tr><td><strong>面积图</strong></td><td><code class="inline-code">plt.stackplot(x, y, color='r')</code></td><td>折线与坐标轴围成的填充区域</td><td>强调随时间变化的<strong>趋势与体量累积感</strong>（如月度销售额累积体量）</td></tr><tr><td><strong>散点图</strong></td><td><code class="inline-code">plt.scatter(x, y, s=100, color='r', marker='o', edgecolor='k')</code></td><td>二维离散点分布，可叠加 <code class="inline-code">LinearRegression</code> 趋势线</td><td><strong>发现两连续变量间的相关性与离群点</strong>（如车速与刹车距离、个股与大盘收益率）</td></tr><tr><td><strong>饼图</strong></td><td><code class="inline-code">plt.pie(y, labels=x, autopct='%.2f%%', explode=[...], startangle=90)</code></td><td>扇形圆心角表示占比，<code class="inline-code">explode</code> 分离突出重点块</td><td>展示<strong>各类别占比结构</strong>（类别宜 <strong>≤ 6 项</strong>，第 1 参数必为数值 <code class="inline-code">y</code>）</td></tr><tr><td><strong>圆环图</strong></td><td><code class="inline-code">plt.pie(y, ..., wedgeprops={'width': 0.3, 'edgecolor': 'white'})</code></td><td>通过 <strong><code class="inline-code">wedgeprops</code></strong> 挖空饼图中心形成环形</td><td>同饼图（展示构成占比），视觉更清爽、中心可放汇总 KPI</td></tr></tbody></table></div>
+<h4>2. 高级图表（7 类）</h4>
+<div class="table-wrap"><table><thead><tr><th>图表类型</th><th>核心 API 及常用参数</th><th>视觉特征与作用</th><th>典型商务适用场景</th></tr></thead><tbody><tr><td><strong>气泡图</strong></td><td><code class="inline-code">plt.scatter(x, y, s=z*300)</code> + 循环 <code class="inline-code">plt.text()</code> 标名称</td><td>散点图升级版，用 <strong>x、y 坐标 + 气泡面积 <code class="inline-code">s</code></strong> 展示<strong>三个变量</strong></td><td>多维产品/客户矩阵分析（如销售量、销售额与毛利率三变量）</td></tr><tr><td><strong>双轴组合图</strong></td><td>同坐标系叠加 <code class="inline-code">bar()</code> + <code class="inline-code">plot()</code>，配合 <strong><code class="inline-code">plt.twinx()</code></strong></td><td>单图共享 X 轴、左右独立双 Y 轴联动展示</td><td>双量纲指标监控（如销售额柱形 + 同比增长率折线；成交量 + 收盘价）</td></tr><tr><td><strong>直方图</strong></td><td><code class="inline-code">plt.hist(x, bins=9, edgecolor='white')</code></td><td><strong>相邻无间隙矩形</strong>，横轴为连续区间（分箱 <code class="inline-code">bins</code>），纵轴为频数</td><td>展示<strong>连续型数据的分布形态</strong>（正态/偏态/峰度，如年龄分布、日收益率分布）</td></tr><tr><td><strong>箱形图</strong></td><td><code class="inline-code">plt.boxplot(x, vert=True, widths=0.5, labels=..., showmeans=True)</code></td><td>基于<strong>五数概括</strong>（下边缘、Q1、Q2、Q3、上边缘）与异常值点</td><td>展示<strong>离散程度、偏态及异常值</strong>，适合多组并行对比（如多地区销售/多股波动）</td></tr><tr><td><strong>雷达图</strong></td><td><code class="inline-code">projection='polar'</code> + <code class="inline-code">ax.plot(angles, stats)</code> + <code class="inline-code">ax.fill()</code></td><td>多条辐射轴构成<strong>首尾闭合多边形</strong>（须 <code class="inline-code">np.concatenate</code> 闭合）</td><td><strong>多维指标综合画像对比</strong>（如多品牌性能对比、企业多维财务评估）</td></tr><tr><td><strong>树状图（矩形树图）</strong></td><td><code class="inline-code">import squarify as sf</code> → <code class="inline-code">sf.plot(sizes=y, label=x, value=percent)</code> + <code class="inline-code">plt.axis('off')</code></td><td>通过嵌套矩形的<strong>面积、排列与颜色</strong>展示比例</td><td><strong>类别较多（&gt;6项）时的占比与层级展示</strong>，有效替代拥挤的饼图</td></tr><tr><td><strong>玫瑰图（南丁格尔图）</strong></td><td><code class="inline-code">projection='polar'</code> + <code class="inline-code">ax.bar(theta, radius, width)</code> + <code class="inline-code">set_theta_zero_location('N')</code></td><td>极坐标扇形，<strong>圆心角相同，以扇面半径长度</strong>展示指标大小</td><td>周期性或方位性多维数据展示（如 12 个月季节性销量、各方向风速频数）</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点五：直方图 vs 柱形图核心区别与五大商务选型指南</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 直方图（Histogram）与柱形图（Bar Chart）五大核心区别</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>柱形图（<code class="inline-code">plt.bar()</code>）</th><th>直方图（<code class="inline-code">plt.hist()</code>）</th></tr></thead><tbody><tr><td><strong>数据类型</strong></td><td><strong>离散型/分类数据</strong>（城市、月份、产品类别）</td><td><strong>连续型数值数据</strong>（年龄、股票日收益率、客单价）</td></tr><tr><td><strong>坐标轴含义</strong></td><td>横轴为类别名称，纵轴为指标数值</td><td>横轴为连续数值区间（<strong>分箱 <code class="inline-code">bins</code></strong>），纵轴为频数/频率</td></tr><tr><td><strong>图形间隙与顺序</strong></td><td>柱子之间<strong>有明显间隙</strong>，类别顺序可自由重排（如排序）</td><td>矩形<strong>紧密相连无间隙</strong>，区间必须按数值连续排列不可调换</td></tr><tr><td><strong>分析目的</strong></td><td>侧重<strong>类别间数值大小的对比</strong></td><td>侧重观察单变量的<strong>分布形态</strong>（对称性、偏态、峰值与离散区间）</td></tr><tr><td><strong>实现函数</strong></td><td><strong><code class="inline-code">plt.bar()</code></strong></td><td><strong><code class="inline-code">plt.hist()</code></strong></td></tr></tbody></table></div>
+<h4>2. 五大商业分析目标选型指南（案例大题必背）</h4>
+<ol>
+<li><strong>比较类（对比各类别大小/排名）</strong>：类别较少选<strong>柱形图</strong>；类别多或名称长选<strong>条形图</strong>；多维综合水平对比选<strong>雷达图</strong>。</li>
+<li><strong>趋势类（展示随时间变化的规律）</strong>：突出变化斜率与拐点选<strong>折线图</strong>；强调趋势与累积体量选<strong>面积图</strong>；周期性/季节性数据选<strong>玫瑰图</strong>。</li>
+<li><strong>构成/占比类（展示部分与整体关系）</strong>：类别 <strong>≤ 6 项</strong>选<strong>饼图/圆环图</strong>；类别较多时选<strong>树状图（矩形树图）</strong>或堆叠柱形图。</li>
+<li><strong>分布类（观察离散、偏态与异常值）</strong>：单变量频数分布选<strong>直方图</strong>；多组分布对比与异常值检测选<strong>箱形图</strong>（箱体高度 <span class="math-inline">IQR = Q<sub>3</sub> - Q<sub>1</sub></span>，超出 <span class="math-inline">[Q<sub>1</sub> - 1.5· IQR,\; Q<sub>3</sub> + 1.5· IQR]</span> 为异常值）。</li>
+<li><strong>关系类（探索变量相关性与联动）</strong>：两连续变量相关性选<strong>散点图</strong>（配线性趋势线）；三变量关系选<strong>气泡图</strong>；双量纲指标联动选<strong>双轴组合图（<code class="inline-code">twinx()</code>）</strong>。</li>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点六：股票交易多维可视化实战模板与工具对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 期末案例大题“结果呈现与决策支持”四步满分结构</h4>
+<ol>
+<li><strong>明确业务问题与指标</strong>：承接 Pandas 清洗聚合后的核心指标（如收盘价、成交量、日收益率、大盘收益率）。</li>
+<li><strong>图表选型矩阵与理由</strong>：针对趋势/关系/分布/对比 4 个维度列出所选图表及选型依据。</li>
+<li><strong>核心绘图代码框架</strong>：写全 <code class="inline-code">rcParams</code> 中文负号配置、多子图布局、<code class="inline-code">twinx()</code> 双轴、趋势线、网格与 <code class="inline-code">savefig()</code>。</li>
+<li><strong>图形解读与商业决策建议</strong>：指出量价背离、尖峰厚尾、高 Beta 风险或异常波动日，提出风控或运营建议。</li>
+</ol>
+<h4>2. 练习05 实战模板：股票 2×2 综合分析仪表盘</h4>
+<pre class="ascii-diagram">import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+
+#1.全局中文与负号配置（必写采分点）
+plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+
+df = pd.read_excel(&#x27;stock_analysis_result.xlsx&#x27;)
+fig = plt.figure(figsize=(14, 10))
+
+#【图1：双轴组合图】成交量（柱形）+ 收盘价（折线） -&gt; 量价联动分析
+ax1 = plt.subplot(2, 2, 1)
+ax1.bar(df[&#x27;trade_date&#x27;], df[&#x27;volume&#x27;], color=&#x27;skyblue&#x27;, alpha=0.6, label=&#x27;成交量(手)&#x27;)
+ax1.set_ylabel(&#x27;成交量(手)&#x27;)
+ax1.legend(loc=&#x27;upper left&#x27;)
+ax1_r = ax1.twinx()  # 次坐标轴解决量纲悬殊
+ax1_r.plot(df[&#x27;trade_date&#x27;], df[&#x27;close&#x27;], color=&#x27;r&#x27;, linewidth=2, label=&#x27;收盘价(元)&#x27;)
+ax1_r.set_ylabel(&#x27;收盘价(元)&#x27;)
+ax1_r.legend(loc=&#x27;upper right&#x27;)
+plt.title(&#x27;股票量价联动趋势图（双轴组合图）&#x27;)
+
+#【图2：散点图 + 线性回归趋势线】个股 vs 大盘收益率 -&gt; 相关性与 Beta 风险
+plt.subplot(2, 2, 2)
+x = df[&#x27;mkt_ret&#x27;].values.reshape(-1, 1)
+y = df[&#x27;ret&#x27;].values
+plt.scatter(x, y, s=40, color=&#x27;r&#x27;, edgecolor=&#x27;k&#x27;, alpha=0.7, label=&#x27;交易日样本&#x27;)
+model = LinearRegression().fit(x, y)
+plt.plot(x, model.predict(x), color=&#x27;k&#x27;, linewidth=2, label=&#x27;线性拟合趋势线&#x27;)
+plt.xlabel(&#x27;大盘日收益率(%)&#x27;); plt.ylabel(&#x27;个股日收益率(%)&#x27;)
+plt.title(&#x27;个股与大盘收益率相关性分析&#x27;); plt.legend(loc=&#x27;upper left&#x27;); plt.grid(True, linestyle=&#x27;dotted&#x27;)
+
+#【图3：直方图】股票日收益率分布 -&gt; 观察集中区间与偏态厚尾
+plt.subplot(2, 2, 3)
+plt.hist(df[&#x27;ret&#x27;], bins=15, color=&#x27;c&#x27;, edgecolor=&#x27;white&#x27;)
+plt.xlabel(&#x27;日收益率(%)&#x27;); plt.ylabel(&#x27;交易日频数&#x27;)
+plt.title(&#x27;股票日收益率分布直方图&#x27;); plt.grid(True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;)
+
+#【图4：箱形图】多股日收益率波动性与异常值对比 -&gt; 横向风险评估
+plt.subplot(2, 2, 4)
+plt.boxplot([df[&#x27;ret_A&#x27;], df[&#x27;ret_B&#x27;], df[&#x27;ret_C&#x27;]],
+            vert=True, widths=0.5, labels=[&#x27;股票A&#x27;, &#x27;股票B&#x27;, &#x27;股票C&#x27;], showmeans=True)
+plt.ylabel(&#x27;日收益率(%)&#x27;); plt.title(&#x27;多只股票收益率分布与异常值箱形图&#x27;)
+plt.grid(True, axis=&#x27;y&#x27;, linestyle=&#x27;dotted&#x27;)
+
+#4.防重叠排版，先保存后显示
+plt.tight_layout()
+plt.savefig(&#x27;stock_dashboard.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre>
+<div class="callout term"><p><strong>术语对照</strong>：<strong>Matplotlib vs PyEcharts</strong> —— Matplotlib 偏重<strong>静态、出版级</strong>图表（PNG/SVG/PDF），底层可控性强，是闭卷笔试代码考查标准工具；PyEcharts 基于百度 ECharts，生成 HTML 格式<strong>交互式 Web 图表</strong>（支持悬停提示、缩放、动态筛选、地图与 K 线图），适合商业大屏与管理层汇报。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释自测</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释 Matplotlib 对象体系中的 Figure（画布）与 Axes（坐标系/子图）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>体系地位</strong>：二者是 Matplotlib 自顶向下四层对象体系（Figure → Axes → Axis → Artist）的核心两层容器。</li>
+<li><strong>Figure（画布）</strong>：最顶层的整张图像或图形窗口（<code class="inline-code">plt.figure(figsize=...)</code>），可容纳一个或多个独立子图区域。</li>
+<li><strong>Axes（坐标系/子图）</strong>：<code class="inline-code">Figure</code> 中真正用于绘制数据图形的区域，包含坐标轴 <code class="inline-code">Axis</code>、标题、图例与具体数据图元 <code class="inline-code">Artist</code>，可通过 <code class="inline-code">plt.subplot()</code> 或 <code class="inline-code">plt.subplots()</code> 划分。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释箱形图（Box Plot / 箱线图）及其在商务分析中的作用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>核心定义</strong>：一种用于展示数据分布特征的统计图（Matplotlib 中用 <code class="inline-code">plt.boxplot()</code> 绘制），基于<strong>五数概括</strong>（下边缘、下四分位数 <span class="math-inline">Q<sub>1</sub></span>、中位数 <span class="math-inline">Q<sub>2</sub></span>、上四分位数 <span class="math-inline">Q<sub>3</sub></span>、上边缘）构建。</li>
+<li><strong>异常值判定</strong>：箱体高度为四分位距 <span class="math-inline">IQR = Q<sub>3</sub> - Q<sub>1</sub></span>，超出 <span class="math-inline">[Q<sub>1</sub> - 1.5· IQR,\; Q<sub>3</sub> + 1.5· IQR]</span> 的数据点标记为<strong>异常值（离群点）</strong>；设 <code class="inline-code">showmeans=True</code> 可同时标出均值。</li>
+<li><strong>商务价值</strong>：抗异常值干扰、快速识别异常交易/异常客户，并支持多组数据（如多地区销售、多只股票收益率）在同一坐标系下并行比较波动性与偏态。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 3 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释雷达图（Radar Chart）与玫瑰图（Nightingale Rose Chart）的异同。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>共同点</strong>：二者均基于极坐标系（<code class="inline-code">projection='polar'</code>）绘制，适合多维数据可视化。</li>
+<li><strong>雷达图</strong>：将多条指标轴从中心向外辐射，用首尾闭合的折线与填充区域（<code class="inline-code">ax.plot()</code> + <code class="inline-code">ax.fill()</code>，需 <code class="inline-code">np.concatenate</code> 闭合首尾）同时比较多个对象的<strong>综合画像</strong>（如多品牌性能评估）。</li>
+<li><strong>玫瑰图</strong>：将柱形图转化为极坐标扇形（<code class="inline-code">ax.bar()</code>），在<strong>圆心角相同</strong>的前提下，以<strong>扇面半径长度</strong>展示各维度指标大小，常用于周期性或方位性数据（如 12 个月季节性销量、风速频数）。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">二、高频简答题自测</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 10分</span></div>
+  <div class="qa-question"><p><strong>直方图（Histogram）与柱形图（Bar Chart）的核心区别是什么？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点（答出 4–5 点得满分）</strong>：</p>
+<ol>
+<li><strong>数据类型不同</strong>：柱形图展示<strong>离散型/分类数据</strong>（城市、月份）；直方图展示<strong>连续型数值数据</strong>的分箱频数分布（年龄、日收益率）。</li>
+<li><strong>坐标轴含义不同</strong>：柱形图横轴为类别名称、纵轴为指标数值；直方图横轴为连续数值区间（<code class="inline-code">bins</code>）、纵轴为频数或频率。</li>
+<li><strong>图形间隙与顺序不同</strong>：柱形图柱子间<strong>有间隙</strong>，类别顺序可重排；直方图矩形<strong>紧密相连无间隙</strong>，区间须按数值连续排列不可调换。</li>
+<li><strong>分析目的不同</strong>：柱形图侧重类别间<strong>数值大小对比</strong>；直方图侧重观察单变量的<strong>分布形态</strong>（对称、偏态、峰值）。</li>
+<li><strong>实现函数不同</strong>：柱形图用 <code class="inline-code">plt.bar()</code>，直方图用 <code class="inline-code">plt.hist()</code>。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 10分</span></div>
+  <div class="qa-question"><p><strong>Matplotlib 绘图时出现中文乱码和负号显示异常的原因及解决方法是什么？并写出 <code class="inline-code">savefig()</code> 与 <code class="inline-code">show()</code> 的正确调用顺序。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>原因</strong>：Matplotlib 默认英文字体（DejaVu Sans）不含中文字符导致中文变方框；切换部分中文字体后，负号编码与 Unicode 减号不兼容导致负号显示异常。</li>
+<li><strong>解决方法（两行必写代码）</strong>：</li>
+<ul>
+<li><code class="inline-code">plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']</code>（或 <code class="inline-code">'SimHei'</code>）</li>
+<li><code class="inline-code">plt.rcParams['axes.unicode_minus'] = False</code></li>
+</ul>
+<li><strong>保存与显示顺序</strong>：必须<strong>先调用 <code class="inline-code">plt.savefig('xxx.png', dpi=300)</code>，再调用 <code class="inline-code">plt.show()</code></strong>；因为 <code class="inline-code">plt.show()</code> 会清空图形缓存，写反将导致保存空白图片。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 10分</span></div>
+  <div class="qa-question"><p><strong>什么是组合图？什么情况下必须使用次坐标轴（<code class="inline-code">twinx()</code>）？使用时需注意哪些规范？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>组合图定义</strong>：在同一坐标系中叠加绘制多类图形（如柱形图 + 折线图），用于呈现双指标联动关系。</li>
+<li><strong>必须使用 <code class="inline-code">twinx()</code> 的场景</strong>：当两个指标<strong>量纲（单位）不同</strong>或<strong>数值量级相差悬殊</strong>时（如月度销售额/万元 vs 同比增长率/%；股票成交量 vs 收盘价），共用单纵轴会把小量级指标压扁在底部无法观察。</li>
+<li><strong>使用规范</strong>：</li>
+<ul>
+<li><code class="inline-code">twinx()</code> 创建<strong>共享 X 轴、独立右侧 Y 轴</strong>的新坐标系；</li>
+<li>主轴与次轴必须<strong>分别设置 <code class="inline-code">ylabel()</code> 和 <code class="inline-code">legend()</code></strong>，并将两个图例位置错开（如 <code class="inline-code">'upper left'</code> 与 <code class="inline-code">'upper right'</code>）避免重叠。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 10分</span></div>
+  <div class="qa-question"><p><strong>简述 <code class="inline-code">plt.subplot(nrows, ncols, index)</code> 的编号规则，以及它与 <code class="inline-code">plt.subplots()</code> 的区别。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>参数含义</strong>：<code class="inline-code">nrows</code> 为行数，<code class="inline-code">ncols</code> 为列数，<code class="inline-code">index</code> 为当前激活的子图编号。</li>
+<li><strong>编号规则</strong>：按<strong>从左到右、从上到下</strong>的顺序，严格<strong>从 <code class="inline-code">1</code> 开始</strong>连续编号（切勿从 <code class="inline-code">0</code> 开始）。</li>
+<li><strong>与 <code class="inline-code">plt.subplots()</code> 的区别</strong>：<code class="inline-code">plt.subplot()</code> 属命令式/状态机接口，每次仅激活一个子图需多次调用；<code class="inline-code">fig, axes = plt.subplots(nrows, ncols)</code> 属面向对象接口，一次性返回画布与子图数组，配合 <code class="inline-code">plt.tight_layout()</code> 更适合批量排版与复杂仪表盘定制。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、商业案例设计自测</div>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">案例设计题 · 15分</span></div>
+  <div class="qa-question"><p><strong>某电商平台已完成年度经营数据清洗，现有字段包括：① 1–12 月销售额（万元）与同比增长率（%）；② 15 个主营品类的年度销售额占比；③ 客户单笔订单金额（连续数值）；④ 华东/华南/华北三区每日客单价序列。请为以上 4 项分析任务分别选择合适的图表类型、阐明选型理由，并写出任务①的核心 Matplotlib 绘图逻辑。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>任务①（1–12 月销售额 + 同比增长率）</strong>：选用<strong>双轴组合图（柱形图 + 折线图 + <code class="inline-code">twinx()</code>）</strong>。理由：销售额展示月度体量对比（柱形），增长率展示变化趋势（折线），两者量纲和量级悬殊，必须用 <code class="inline-code">twinx()</code> 添加次坐标轴。</li>
+<li><strong>任务②（15 个品类销售额占比）</strong>：选用<strong>树状图（矩形树图，<code class="inline-code">squarify.plot()</code>）</strong>或<strong>水平条形图（<code class="inline-code">plt.barh()</code>）</strong>。理由：类别数（15 项）远超饼图建议上限（≤6 项），强行用饼图会扇区拥挤难以辨识，矩形树图通过面积和颜色直观展示多类别占比。</li>
+<li><strong>任务③（客户单笔订单金额分布）</strong>：选用<strong>直方图（<code class="inline-code">plt.hist()</code>）</strong>。理由：订单金额为连续型数值变量，需分箱观察消费集中区间、右偏长尾等分布形态。</li>
+<li><strong>任务④（三区每日客单价对比与异常监测）</strong>：选用<strong>箱形图（<code class="inline-code">plt.boxplot(..., showmeans=True)</code>）</strong>。理由：可并行对比三区客单价的中位数、离散程度（IQR）并快速识别异常大额/低价订单。</li>
+<li><strong>任务①核心代码逻辑</strong>（需含 <code class="inline-code">rcParams</code> 中文负号、<code class="inline-code">bar</code> + <code class="inline-code">twinx()</code> + <code class="inline-code">plot</code>、双轴分别 <code class="inline-code">ylabel</code>/<code class="inline-code">legend</code>、<code class="inline-code">savefig</code> 在 <code class="inline-code">show</code> 前）：</li>
+</ol>
+<pre class="ascii-diagram">plt.rcParams[&#x27;font.sans-serif&#x27;] = [&#x27;Microsoft YaHei&#x27;]
+plt.rcParams[&#x27;axes.unicode_minus&#x27;] = False
+fig, ax1 = plt.subplots(figsize=(10, 5))
+ax1.bar(months, sales, color=&#x27;skyblue&#x27;, label=&#x27;销售额(万元)&#x27;)
+ax1.set_ylabel(&#x27;销售额(万元)&#x27;); ax1.legend(loc=&#x27;upper left&#x27;)
+ax2 = ax1.twinx()
+ax2.plot(months, growth, color=&#x27;r&#x27;, marker=&#x27;o&#x27;, label=&#x27;同比增长率(%)&#x27;)
+ax2.set_ylabel(&#x27;同比增长率(%)&#x27;); ax2.legend(loc=&#x27;upper right&#x27;)
+plt.title(&#x27;年度月度销售额与同比增长率联动分析&#x27;)
+plt.savefig(&#x27;ecom_sales.png&#x27;, dpi=300, bbox_inches=&#x27;tight&#x27;)
+plt.show()</pre></div>
+</article>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 6 章：Matplotlib 数据可视化编程（7 题）（共 7 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{6.1 解释 Matplotlib 的三层体系结构（Backend、Artist、Scripting）及画布（<code class="inline-code">Figure</code>）与坐标系（<code class="inline-code">Axes</code>）的关系。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>Matplotlib 自底向上分为三层：<strong>Backend 层</strong>负责底层图形渲染与输出到屏幕或文件（PNG/PDF）；<strong>Artist 层</strong>封装图表上所有可见对象（标题、坐标轴、曲线、图例等）；<strong>Scripting 层</strong>（即 <code class="inline-code">matplotlib.pyplot</code>）面向分析人员提供简洁快捷的绘图 API。\textbf{<code class="inline-code">Figure</code>} 是最外层的整张画布容器，\textbf{<code class="inline-code">Axes</code>} 是画布内包含坐标轴与数据图形的单个子图区域，一张 <code class="inline-code">Figure</code> 可包含一个或多个 <code class="inline-code">Axes</code>。</p>
+<p><strong>采分点：</strong>三层结构名称与职责（2.5 分）；<code class="inline-code">Figure</code> 与 <code class="inline-code">Axes</code> 的包含关系（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p><strong>6.2 解释箱形图（Boxplot）的五个关键统计量及其异常值判定边界。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>箱形图基于五数概括直观展示数值分布的集中趋势、离散程度与偏态：从下到上依次为<strong>下须线（非异常最小值）</strong>、<strong>下四分位数 <span class="math-inline">Q<sub>1</sub></span>（25%）</strong>、<strong>中位数 <span class="math-inline">Q<sub>2</sub></span>（50%）</strong>、<strong>上四分位数 <span class="math-inline">Q<sub>3</sub></span>（75%）</strong>以及<strong>上须线（非异常最大值）</strong>。记四分位距 <span class="math-inline">\mathrm{IQR} = Q<sub>3</sub> - Q<sub>1</sub></span>，凡小于 <span class="math-inline">Q<sub>1</sub> - 1.5\mathrm{IQR}</span> 或大于 <span class="math-inline">Q<sub>3</sub> + 1.5\mathrm{IQR}</span> 的数据点均以独立散点标出，作为<strong>潜在异常值</strong>。</p>
+<p><strong>采分点：</strong>五数统计量准确（2 分）；<span class="math-inline">\mathrm{IQR}</span> 定义与 <span class="math-inline">1.5\mathrm{IQR}</span> 异常值边界公式准确（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p>\textbf{6.3 判断正误并说明理由：`<code class="inline-code">在 Matplotlib 绘图脚本末尾，应当先调用 </code>plt.show()<code class="inline-code"> 预览图表，再调用 </code>plt.savefig('chart.png')` 将图像保存到本地。''}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 顺序完全颠倒。调用 <code class="inline-code">plt.show()</code> 显示并关闭交互窗口后，Matplotlib 会<strong>自动清空当前画布（Figure）并释放内存</strong>，随后再执行 <code class="inline-code">plt.savefig()</code> 只会保存一张纯空白图片。正确规范是\textbf{先 <code class="inline-code">plt.savefig('chart.png', dpi=300, bbox_inches='tight')</code>，后 <code class="inline-code">plt.show()</code>}。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；说明 <code class="inline-code">show()</code> 后清空画布导致白图的原因（2 分）；给出正确先存后显顺序（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 三、简答题</span></div>
+  <div class="qa-question"><p><strong>6.4 比较直方图（Histogram）与柱形图（Bar Chart）的核心区别，并说明在商务数据分析中如何按分析目标选择合适图表。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>直方图 vs 柱形图</strong>：（1） <strong>数据类型</strong>：直方图展示<strong>连续数值变量</strong>的频数/频率分布，柱形图展示<strong>离散分类变量</strong>的数值对比；（2） <strong>图形外观</strong>：直方图相邻矩形无缝紧贴（区间连续），柱形图各柱之间留有间隙（类别独立）；（3） <strong>横轴顺序</strong>：直方图区间按数值递增不可随意调换，柱形图类别可按指标大小排序。</li>
+<li><strong>按分析目标选图</strong>：<strong>比较类别大小</strong>用柱形图/条形图；<strong>展示时间趋势</strong>用折线图/面积图；<strong>分析数值分布与异常</strong>用直方图/箱形图；<strong>探索两变量相关性</strong>用散点图；<strong>呈现结构占比</strong>用饼图/环形图/堆叠柱形图；<strong>多维综合评估</strong>用雷达图。</li>
+</ul>
+<p><strong>采分点：</strong>直方图与柱形图三项差异（2.5 分）；至少五类业务目标与图表匹配正确（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
+  <div class="qa-question"><p>\textbf{6.5 简述 Matplotlib 绘图出现中文乱码与负号异常的原因及解决方法，并说明何时需要使用次坐标轴（<code class="inline-code">twinx()</code>）及注意事项。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>中文与负号配置</strong>：Matplotlib 默认西文字体不含汉字字形，导致中文显示为方框；切换中文字体后又常因字符集差异导致负号乱码。标准解决方法为在绘图前全局配置：<code class="inline-code">plt.rcParams['font.sans-serif'] = ['SimHei']</code>（或黑体/微软雅黑）以及 <code class="inline-code">plt.rcParams['axes.unicode_minus'] = False</code>。</li>
+<li>\textbf{次坐标轴 <code class="inline-code">twinx()</code>}：当需在同一张组合图中同时呈现<strong>量纲不同或数量级悬殊</strong>的两个指标（如股票收盘价 10--50 元与成交量数百万手、销售额与同比增长率）时，必须通过 <code class="inline-code">ax2 = ax1.twinx()</code> 共享 X 轴并建立右侧独立 Y 轴。<strong>注意事项</strong>：须用不同颜色/线型明确区分主次系列，清晰标注左右 Y 轴名称与单位，并合并两轴图例避免误导读者。</li>
+</ul>
+<p><strong>采分点：</strong>中文与负号两条 <code class="inline-code">rcParams</code> 配置精准无拼写错误（2.5 分）；<code class="inline-code">twinx()</code> 适用场景与标注规范（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
+  <div class="qa-question"><p>\textbf{6.6 【编程逻辑与伪代码】参照练习 05：利用 <code class="inline-code">plt.subplots(2, 2, figsize=(12, 8))</code> 绘制股票交易数据 <span class="math-inline">2 × 2</span> 综合分析仪表盘，包含：左上为``收盘价折线 + 成交量柱形''双轴组合图，右上为个股与大盘日收益率散点图，左下为个股日收益率分布直方图，右下为三只股票日收益率波动对比箱形图。要求包含中文与负号全局配置、标题、坐标轴标签、防重叠排版及先保存后显示规范。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import matplotlib.pyplot as plt
+
+  # 1. 全局中文与负号配置
+plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+
+  # 子图1 (0,0)：双轴量价组合图
+ax1 = axes[0, 0]
+ax1.plot(df[&quot;trade_date&quot;], df[&quot;close&quot;], color=&quot;tab:red&quot;, label=&quot;收盘价&quot;)
+ax1.set_title(&quot;量价联动趋势图&quot;); ax1.set_ylabel(&quot;收盘价(元)&quot;)
+ax1_r = ax1.twinx()
+ax1_r.bar(df[&quot;trade_date&quot;], df[&quot;volume&quot;], color=&quot;tab:blue&quot;, alpha=0.35, label=&quot;成交量&quot;)
+ax1_r.set_ylabel(&quot;成交量&quot;)
+
+  # 子图2 (0,1)：收益率相关性散点图
+axes[0, 1].scatter(df[&quot;ret_index&quot;], df[&quot;ret_stock&quot;], alpha=0.6, color=&quot;tab:green&quot;)
+axes[0, 1].set_title(&quot;个股与大盘日收益率相关性&quot;)
+axes[0, 1].set_xlabel(&quot;大盘收益率&quot;); axes[0, 1].set_ylabel(&quot;个股收益率&quot;)
+
+  # 子图3 (1,0)：收益率分布直方图
+axes[1, 0].hist(df[&quot;ret_stock&quot;].dropna(), bins=30, edgecolor=&quot;white&quot;)
+axes[1, 0].set_title(&quot;个股日收益率分布直方图&quot;)
+axes[1, 0].set_xlabel(&quot;日收益率&quot;); axes[1, 0].set_ylabel(&quot;频数&quot;)
+
+  # 子图4 (1,1)：多股波动性对比箱形图
+axes[1, 1].boxplot([df_multi[&quot;A&quot;], df_multi[&quot;B&quot;], df_multi[&quot;C&quot;]],
+                   labels=[&quot;股票A&quot;, &quot;股票B&quot;, &quot;股票C&quot;])
+axes[1, 1].set_title(&quot;三只股票日收益率风险对比&quot;)
+
+plt.tight_layout()
+plt.savefig(&quot;stock_dashboard.png&quot;, dpi=300, bbox_inches=&quot;tight&quot;)
+plt.show()</pre>
+<p><strong>采分点：</strong>中文与负号全局配置（1.5 分）；<code class="inline-code">subplots(2,2)</code> 四张图表函数与 <code class="inline-code">twinx()</code> 全部正确（4 分）；<code class="inline-code">tight_layout()</code> 与先保存后显示（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
+  <div class="qa-question"><p><strong>6.7 【编程逻辑与伪代码】企业需对甲、乙两个品牌在``价格竞争力、产品质量、物流速度、售后服务、复购意愿''五个维度的客户满意度评分（满分 5 分）进行可视化对比。请编写使用 Matplotlib 极坐标系绘制规范</strong>闭合雷达图<strong>的核心代码逻辑。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import numpy as np
+import matplotlib.pyplot as plt
+
+plt.rcParams[&quot;font.sans-serif&quot;] = [&quot;SimHei&quot;]
+plt.rcParams[&quot;axes.unicode_minus&quot;] = False
+
+labels = [&quot;价格竞争力&quot;, &quot;产品质量&quot;, &quot;物流速度&quot;, &quot;售后服务&quot;, &quot;复购意愿&quot;]
+brand_a = [4.2, 4.6, 3.8, 4.5, 4.3]
+brand_b = [4.7, 3.9, 4.4, 3.7, 4.0]
+
+  # 计算各维度角度并首尾闭合
+angles = np.linspace(0, 2 * np.pi, len(labels), endpoint=False).tolist()
+angles_closed = angles + angles[:1]
+a_closed = brand_a + brand_a[:1]
+b_closed = brand_b + brand_b[:1]
+
+fig, ax = plt.subplots(figsize=(6, 6), subplot_kw={&quot;polar&quot;: True})
+ax.plot(angles_closed, a_closed, &quot;o-&quot;, linewidth=2, label=&quot;品牌甲&quot;)
+ax.fill(angles_closed, a_closed, alpha=0.2)
+ax.plot(angles_closed, b_closed, &quot;s-&quot;, linewidth=2, label=&quot;品牌乙&quot;)
+ax.fill(angles_closed, b_closed, alpha=0.2)
+
+ax.set_thetagrids(np.degrees(angles), labels)
+ax.set_ylim(0, 5)
+ax.set_title(&quot;双品牌五维客户满意度雷达图&quot;, pad=16)
+ax.legend(loc=&quot;upper right&quot;)
+plt.savefig(&quot;brand_radar.png&quot;, dpi=300, bbox_inches=&quot;tight&quot;)
+plt.show()</pre>
+<p><strong>采分点：</strong>极坐标子图 <code class="inline-code">polar=True</code> 创建（2 分）；<code class="inline-code">np.linspace</code> 角度切分与首尾拼接闭合技巧（3 分）；填充、刻度标签、图例与规范保存（2 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第7章 Matplotlib 数据可视化编程（原始课件）</div>
+    <div class="dl-only-note">原件文件（07-Matplotlib数据可视化编程.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/07-Matplotlib%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E7%BC%96%E7%A8%8B.md" download="07-Matplotlib数据可视化编程.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 练习05 股票交易数据分析可视化综合练习</div>
+    <div class="dl-only-note">原件文件（练习05-股票交易数据分析可视化-Matplotlib综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A005-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%8F%AF%E8%A7%86%E5%8C%96-Matplotlib%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习05-股票交易数据分析可视化-Matplotlib综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

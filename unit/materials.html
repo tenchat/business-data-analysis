@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>模拟卷与打印资料中心 · 商务数据分析方法与实现</title>
+  <style>
+    :root {
+      --theme: #0066cc;
+      --theme-dark: #004999;
+      --theme-light: #edf5ff;
+      --theme-soft: #f5f9ff;
+      --red: #c9182b;
+      --red-light: #fff1f2;
+      --gold: #a85500;
+      --gold-light: #fff7eb;
+      --green: #16794c;
+      --green-light: #edfbf4;
+      --purple: #6d28d9;
+      --purple-light: #f5f0ff;
+      --paper: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.86);
+      --ink: #1d1d1f;
+      --ink-muted: #515154;
+      --ink-subtle: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+        radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+        var(--paper);
+      line-height: 1.68;
+      padding: 32px 24px 64px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .hero {
+      margin-bottom: 22px;
+    }
+    .kicker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: rgba(0, 102, 204, 0.1); color: var(--theme);
+    }
+    .pill.red { background: rgba(201, 24, 43, 0.1); color: var(--red); }
+    .hero h1 {
+      font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;
+    }
+    .hero p { color: var(--ink-muted); font-size: 0.95rem; max-width: 780px; }
+
+    .seg-bar {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px;
+      border-radius: 16px; background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+      backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+      margin-bottom: 22px;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--ink-muted);
+      padding: 8px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .seg-btn:hover { background: rgba(0, 102, 204, 0.06); color: var(--theme); }
+    .seg-btn.active {
+      background: var(--theme); color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 102, 204, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .doc-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(0, 102, 204, 0.28);
+    }
+    .doc-card.hidden { display: none; }
+    .doc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+      background: var(--theme-light); color: var(--theme);
+    }
+    .badge.exam { background: var(--red-light); color: var(--red); }
+    .badge.ans { background: var(--green-light); color: var(--green); }
+    .badge.plan { background: var(--gold-light); color: var(--gold); }
+    .badge.card { background: var(--purple-light); color: var(--purple); }
+    .doc-num { font-size: 0.75rem; color: var(--ink-subtle); font-weight: 600; }
+    .doc-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .doc-card p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 14px; flex: 1; }
+    .doc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .act-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      text-decoration: none; cursor: pointer; border: 1px solid var(--border);
+      background: #ffffff; color: var(--ink); transition: all 0.16s ease;
+    }
+    .act-btn.primary {
+      background: var(--theme); color: #ffffff; border-color: var(--theme);
+    }
+    .act-btn.primary:hover { background: var(--theme-dark); }
+    .act-btn:hover:not(.primary) { border-color: var(--theme); color: var(--theme); background: var(--theme-soft); }
+
+    .preview-panel {
+      display: none;
+      margin-top: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .preview-panel.open { display: block; }
+    .preview-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px; border-bottom: 1px solid var(--border);
+      background: var(--theme-soft);
+    }
+    .preview-title { font-size: 0.95rem; font-weight: 700; color: var(--theme-dark); }
+    .preview-controls { display: flex; gap: 8px; }
+    .preview-frame { width: 100%; height: 78vh; border: none; background: #ffffff; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker-row">
+        <span class="pill">PRINT SUITE · 15 份 LaTeX 印刷级 PDF</span>
+        <span class="pill red">严格对齐官方复习提纲 + 闭卷考情（20+20+60）</span>
+      </div>
+      <h1>📄 模拟卷、讲义与打印资料中心</h1>
+      <p>汇总全套 LaTeX 精排印刷资料：知识点汇总（含 7 张 TikZ 矢量图）、全书章节练习（已同步至各章末尾分栏）、5 套无重叠闭卷模拟卷与独立评分答案册、一页纸考前速查卡及 7 天倒计时复习计划。支持一键页内预览、新标签打开或直接下载打印。</p>
+    </section>
+
+    <div class="seg-bar" role="tablist">
+      <button class="seg-btn active" type="button" data-filter="all">全部资料 (15)</button>
+      <button class="seg-btn" type="button" data-filter="core">提纲精解 / 讲义 / 练习 / 速查 / 计划 (5)</button>
+      <button class="seg-btn" type="button" data-filter="exam">模拟试卷 A–E (5)</button>
+      <button class="seg-btn" type="button" data-filter="ans">独立答案册 A–E (5)</button>
+    </div>
+
+    <section class="grid" id="docGrid"></section>
+
+    <section class="preview-panel" id="previewPanel">
+      <div class="preview-head">
+        <span class="preview-title" id="previewTitle">PDF 在线预览</span>
+        <div class="preview-controls">
+          <a class="act-btn" id="previewOpenNew" href="#" target="_blank" rel="noopener">↗️ 新标签打开</a>
+          <button class="act-btn" id="previewClose" type="button">✕ 关闭预览</button>
+        </div>
+      </div>
+      <iframe class="preview-frame" id="previewFrame" title="PDF 预览"></iframe>
+    </section>
+  </div>
+
+  <script>
+    const docs = [
+      {
+        num: '15', cat: 'core', badge: '🔥 官方提纲必背', badgeClass: 'exam',
+        title: '15_官方复习提纲精解.pdf',
+        file: '../pdfs/15_官方复习提纲精解.pdf',
+        desc: '严格对照老师下发的官方复习提纲：28 个重点术语直背版 + 15 道重点简答题满分采分点 + 60 分大题四阶段编程逻辑（含 sklearn/scipy）与 4 种合法表达方式！'
+      },
+      {
+        num: '01', cat: 'core', badge: '核心讲义', badgeClass: '',
+        title: '01_知识点汇总.pdf',
+        file: '../pdfs/01_知识点汇总.pdf',
+        desc: '全书 7 大模块完整精讲，内含 7 张 TikZ 矢量流程图/架构图、全书对比表、高频名词/简答及 60 分大题五步满分模板。'
+      },
+      {
+        num: '02', cat: 'core', badge: '章节练习', badgeClass: '',
+        title: '02_章节练习.pdf',
+        file: '../pdfs/02_章节练习.pdf',
+        desc: '覆盖全部 7 章共 52 道闭卷巩固练习（名词解释+判断辨析+简答+伪代码），内嵌采分点答案；同时已拆分嵌入各章末尾分栏。'
+      },
+      {
+        num: '13', cat: 'core', badge: '考前急救', badgeClass: 'card',
+        title: '13_考前速查卡.pdf',
+        file: '../pdfs/13_考前速查卡.pdf',
+        desc: '双栏高密度 2 页 A4（正反打印 1 张纸）：Top 25 名词速背、核心 API 语法表、60 分大题伪代码骨架与 Top 10 避坑清单。'
+      },
+      {
+        num: '14', cat: 'core', badge: '冲刺计划', badgeClass: 'plan',
+        title: '14_复习计划.pdf',
+        file: '../pdfs/14_复习计划.pdf',
+        desc: '7 天倒计时每日三段式冲刺计划（含考前 D-1 纯复盘日与限时模考安排，可按实际考试日期修改 plan.json 重算）。'
+      },
+      {
+        num: '03', cat: 'exam', badge: '模拟卷 A · 基础', badgeClass: 'exam',
+        title: '03_模拟卷A.pdf',
+        file: '../pdfs/03_模拟卷A.pdf',
+        desc: '重点覆盖 Ch01 Python 基础/函数/文件/数据库 + Ch02-03 网络爬虫；案例：图书电商竞品价格与销量爬虫监控项目（留足答题空白）。'
+      },
+      {
+        num: '04', cat: 'ans', badge: '答案册 A', badgeClass: 'ans',
+        title: '04_模拟卷A_答案.pdf',
+        file: '../pdfs/04_模拟卷A_答案.pdf',
+        desc: '模拟卷 A 完整评分标准与采分点、易错警示、TikZ 标准流程图及 55 行带编号精细伪代码（爬虫分页清洗+SQLite 事务入库）。'
+      },
+      {
+        num: '05', cat: 'exam', badge: '模拟卷 B · 核心', badgeClass: 'exam',
+        title: '05_模拟卷B.pdf',
+        file: '../pdfs/05_模拟卷B.pdf',
+        desc: '重点覆盖 Ch04 NumPy + Ch06 Pandas 与统计检验；案例：A 股科技板块龙头股票交易数据清洗、收益率计算与相关性/ANOVA 分析。'
+      },
+      {
+        num: '06', cat: 'ans', badge: '答案册 B', badgeClass: 'ans',
+        title: '06_模拟卷B_答案.pdf',
+        file: '../pdfs/06_模拟卷B_答案.pdf',
+        desc: '模拟卷 B 详细采分点、TikZ 6 阶段标准流程图及 NumPy 矢量化/Pandas 重采样/t 检验/单因素 ANOVA 带行号精细伪代码。'
+      },
+      {
+        num: '07', cat: 'exam', badge: '模拟卷 C · 综合', badgeClass: 'exam',
+        title: '07_模拟卷C.pdf',
+        file: '../pdfs/07_模拟卷C.pdf',
+        desc: '重点覆盖 Ch07 Matplotlib + Ch08 PyEcharts + Excel 数据透视；案例：MCN 短视频平台美妆达人账号与爆款传播全链路分析。'
+      },
+      {
+        num: '08', cat: 'ans', badge: '答案册 C', badgeClass: 'ans',
+        title: '08_模拟卷C_答案.pdf',
+        file: '../pdfs/08_模拟卷C_答案.pdf',
+        desc: '模拟卷 C 逐题采分点、TikZ 全链路流程图、分阶段数据结构演进表及 47 行带编号精细伪代码与 PyEcharts 看板集成方案。'
+      },
+      {
+        num: '09', cat: 'exam', badge: '模拟卷 D · 提高', badgeClass: 'exam',
+        title: '09_模拟卷D.pdf',
+        file: '../pdfs/09_模拟卷D.pdf',
+        desc: '提高卷：Ajax 动态抓取 + 多表融合 + 双因素方差分析与多元线性回归；案例：新零售线上口碑与线下会员促销归因分析。'
+      },
+      {
+        num: '10', cat: 'ans', badge: '答案册 D', badgeClass: 'ans',
+        title: '10_模拟卷D_答案.pdf',
+        file: '../pdfs/10_模拟卷D_答案.pdf',
+        desc: '模拟卷 D 详细评分细则（标注参考思路不唯一）、常见扣分坑、TikZ 端到端流程图及四大模块带行号精细伪代码。'
+      },
+      {
+        num: '11', cat: 'exam', badge: '模拟卷 E · 挑战', badgeClass: 'exam',
+        title: '11_模拟卷E.pdf',
+        file: '../pdfs/11_模拟卷E.pdf',
+        desc: '挑战卷：存储架构权衡、边界条件与全链路 BI 决策；案例：新能源车企上市公司分红价值评估与车主舆论情感监控系统。'
+      },
+      {
+        num: '12', cat: 'ans', badge: '答案册 E', badgeClass: 'ans',
+        title: '12_模拟卷E_答案.pdf',
+        file: '../pdfs/12_模拟卷E_答案.pdf',
+        desc: '模拟卷 E 高阶评分细则与边界防踩坑警示、TikZ 标准流程图及分红正则清洗/Ajax 情感分析/PyEcharts K 线看板精细伪代码。'
+      }
+    ];
+
+    const grid = document.getElementById('docGrid');
+    const previewPanel = document.getElementById('previewPanel');
+    const previewTitle = document.getElementById('previewTitle');
+    const previewFrame = document.getElementById('previewFrame');
+    const previewOpenNew = document.getElementById('previewOpenNew');
+    const previewClose = document.getElementById('previewClose');
+
+    function render(filter = 'all') {
+      grid.innerHTML = '';
+      docs.forEach(d => {
+        if (filter !== 'all' && d.cat !== filter) return;
+        const card = document.createElement('article');
+        card.className = 'doc-card';
+        card.innerHTML = `
+          <div>
+            <div class="doc-top">
+              <span class="badge ${d.badgeClass}">${d.badge}</span>
+              <span class="doc-num">No.${d.num}</span>
+            </div>
+            <h3>${d.title}</h3>
+            <p>${d.desc}</p>
+          </div>
+          <div class="doc-actions">
+            <button class="act-btn primary" type="button" data-preview="${d.file}" data-title="${d.title}">👁️ 页内预览</button>
+            <a class="act-btn" href="${d.file}" target="_blank" rel="noopener">↗️ 打开</a>
+            <a class="act-btn" href="${d.file}" download>⬇️ 下载</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('[data-preview]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const src = btn.dataset.preview;
+          previewTitle.textContent = `PDF 在线预览：${btn.dataset.title}`;
+          previewFrame.src = src;
+          previewOpenNew.href = src;
+          previewPanel.classList.add('open');
+          previewPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    document.querySelectorAll('.seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        render(b.dataset.filter);
+      });
+    });
+
+    previewClose.addEventListener('click', () => {
+      previewPanel.classList.remove('open');
+      previewFrame.src = 'about:blank';
+    });
+
+    render('all');
+  </script>
+</body>
+</html>

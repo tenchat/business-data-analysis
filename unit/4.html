@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第4-5章 NumPy 数值计算基础</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="4">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 04 · Ch04-05</span>
+        <span class="hero-star-pill s4">★★★★☆ 矢量化基础</span>
+      </div>
+      <h1>第4-5章 NumPy 数值计算基础</h1>
+      <div class="hero-tags"><span class="hero-tag">🧮 ndarray与同质性</span>
+        <span class="hero-tag">📡 广播机制与axis轴向</span>
+        <span class="hero-tag">⚡ 布尔/花式索引与视图副本</span>
+        <span class="hero-tag">🏆 argsort联动排名与线性方程组</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🧮 ndarray与数组操作</button>
+<button class="nav-tab" type="button" data-target="tab3">📡 广播机制与轴向统计</button>
+<button class="nav-tab" type="button" data-target="tab4">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab5">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第4-5章 NumPy 数值计算基础&quot;]:::root
+  R --&gt; A[&quot;ndarray与数组操作 ★★★★★&quot;]:::s5
+  R --&gt; B[&quot;广播机制与轴向统计 ★★★★★&quot;]:::s5
+  R --&gt; C[&quot;线性代数与商业实战 ★★★★&quot;]:::s4
+
+  A --&gt; A1[&quot;ndarray vs list / 核心属性&quot;]:::s5
+  A --&gt; A2[&quot;数组创建 / reshape与resize&quot;]:::s4
+  A --&gt; A3[&quot;布尔索引 / 花式索引 / 视图与副本&quot;]:::s5
+
+  B --&gt; B1[&quot;广播右对齐三规则 / ufunc&quot;]:::s5
+  B --&gt; B2[&quot;axis=0跨行按列 / axis=1跨列按行&quot;]:::s5
+  B --&gt; B3[&quot;sort与argsort联动排名&quot;]:::s5
+
+  C --&gt; C1[&quot;股票涨跌幅与GDP增长率切片&quot;]:::s4
+  C --&gt; C2[&quot;matrix_rank秩判定与linalg.solve&quot;]:::s4
+  C --&gt; C3[&quot;同质性分层数据结构设计&quot;]:::s4
+
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：闭卷笔试中，<strong>名词解释（20分）</strong>高频考查 <code class="inline-code">ndarray</code>、矢量化运算、广播机制、<code class="inline-code">axis</code> 轴、布尔索引、花式索引、<code class="inline-code">ufunc</code>、<code class="inline-code">argsort()</code>；<strong>简答题（20分）</strong>高频考查 <code class="inline-code">ndarray</code> 与 <code class="inline-code">list</code> 区别、广播匹配规则、<code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 区别、视图与副本区别、<code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 区别；<strong>商业案例大题（60分，编程逻辑/伪代码占30分）</strong>要求掌握“标签数组 + 数值矩阵”分层数据结构、布尔索引清洗异常值、切片矢量化求增长率/涨跌幅及 <code class="inline-code">argsort()</code> 联动排名。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>核心考点星级权重表</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>知识模块</th><th>核心考点</th><th>考查题型</th><th>重要程度</th></tr></thead><tbody><tr><td><strong>NumPy 概述与属性</strong></td><td><code class="inline-code">ndarray</code> 概念、<code class="inline-code">dtype</code>/<code class="inline-code">ndim</code>/<code class="inline-code">shape</code>/<code class="inline-code">size</code>/<code class="inline-code">itemsize</code>、<code class="inline-code">astype()</code></td><td>名词 / 简答 / 大题</td><td>★★★★★</td></tr><tr><td><strong>数组创建与重塑</strong></td><td><code class="inline-code">array</code>/<code class="inline-code">arange</code>/<code class="inline-code">ones</code>/<code class="inline-code">zeros</code>/<code class="inline-code">empty</code>/<code class="inline-code">full</code>、<code class="inline-code">reshape</code> vs <code class="inline-code">resize</code>、<code class="inline-code">flatten</code> vs <code class="inline-code">ravel</code>、拼接与转置</td><td>简答 / 大题</td><td>★★★★</td></tr><tr><td><strong>索引与内存机制</strong></td><td>切片降维、<strong>视图（View）vs 副本（Copy）</strong>、<strong>布尔索引</strong>、<strong>花式索引</strong></td><td>名词 / 简答 / 大题</td><td>★★★★★</td></tr><tr><td><strong>矢量化与广播机制</strong></td><td>逐元素四则运算、<strong>广播右对齐三规则</strong>、<code class="inline-code">ufunc</code>、涨跌幅/增长率公式</td><td>名词 / 简答 / 大题</td><td>★★★★★</td></tr><tr><td><strong>轴向统计与排序</strong></td><td><code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">max</code>/<code class="inline-code">min</code>/<code class="inline-code">argmin</code>/<code class="inline-code">argmax</code>、<strong><code class="inline-code">axis=0</code> vs <code class="inline-code">axis=1</code></strong>、<strong><code class="inline-code">sort</code> vs <code class="inline-code">argsort</code> 联动排名</strong></td><td>名词 / 简答 / 大题</td><td>★★★★★</td></tr><tr><td><strong>线性代数与存取</strong></td><td><code class="inline-code">dot</code>/<code class="inline-code">@</code> 矩阵乘法、<code class="inline-code">matrix_rank</code> 秩判定、<code class="inline-code">linalg.solve</code> 求解、<code class="inline-code">save</code>/<code class="inline-code">load</code>/<code class="inline-code">savetxt</code></td><td>简答 / 大题</td><td>★★★★</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：<code class="inline-code">ndarray</code> 与 Python <code class="inline-code">list</code> 核心对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>NumPy（Numerical Python）</strong> 是 Python 科学计算与商业数据分析最核心的第三方基础模块（标准导入：<code class="inline-code">import numpy as np</code>），也是 Pandas、SciPy、Scikit-learn 的底层数值引擎。其核心对象 <strong><code class="inline-code">ndarray</code>（N-dimensional Array）</strong> 用于存储固定大小、<strong>相同数据类型（同质性）</strong> 的多维数组。</p>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th>Python 内置 <code class="inline-code">list</code></th><th>NumPy <code class="inline-code">ndarray</code></th></tr></thead><tbody><tr><td><strong>数据类型约束</strong></td><td><strong>异质性</strong>：可混合存放任意类型对象</td><td><strong>同质性</strong>：所有元素必须为同一 <code class="inline-code">dtype</code></td></tr><tr><td><strong>内存布局</strong></td><td>存放对象指针，内存分散、额外开销大</td><td>底层 C 语言<strong>连续内存块</strong>，紧凑高效</td></tr><tr><td><strong>运算方式</strong></td><td><code class="inline-code">+</code> 为拼接、<code class="inline-code">*</code> 为重复；数学运算须写 <code class="inline-code">for</code>/<code class="inline-code">while</code> 循环</td><td>支持<strong>矢量化运算</strong>与<strong>广播机制</strong>，免显式循环直接批处理</td></tr><tr><td><strong>执行效率</strong></td><td>解释器逐元素循环，大数据下极慢</td><td>循环下沉至编译后 C 代码，快几十至上百倍</td></tr><tr><td><strong>维度与生态</strong></td><td>嵌套列表管理繁琐</td><td>原生多维轴操作、布尔/花式索引、统计与线性代数完备</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：忽视 <code class="inline-code">ndarray</code> <strong>同质性</strong>会导致灾难性类型提升！若将“地区名称”和“GDP 数值”直接放进同一个 <code class="inline-code">np.array()</code> 中，NumPy 会将所有数值强制转为字符串（<code class="inline-code">&lt;U...</code>），后续无法做任何算术统计。商业案例大题中必须采用<strong>分层数据结构</strong>：<code class="inline-code">regions</code>（一维字符串数组）+ <code class="inline-code">years</code>（一维整数数组）+ <code class="inline-code">gdp_matrix</code>（二维浮点矩阵）。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：<code class="inline-code">ndarray</code> 核心属性与类型转换</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 五大核心元数据属性</h4>
+<ol>
+<li><strong><code class="inline-code">ndarray.dtype</code></strong>（课件核心）：数组中元素的<strong>统一数据类型</strong>（如 <code class="inline-code">int32</code>、<code class="inline-code">int64</code>、<code class="inline-code">float64</code>、<code class="inline-code">bool</code>、<code class="inline-code">&lt;U4</code>），决定内存占用与计算精度。</li>
+<li><strong><code class="inline-code">ndarray.ndim</code></strong>（课件核心）：数组的<strong>维数（轴的个数）</strong>，一维向量为 <code class="inline-code">1</code>，二维矩阵为 <code class="inline-code">2</code>。</li>
+<li><strong><code class="inline-code">ndarray.shape</code></strong>（课件核心）：数组的<strong>形状</strong>，返回表示各维度长度的整数元组，如 <code class="inline-code">(4, 5)</code> 表示 4 行 5 列（4 只股票 × 5 个交易日）。</li>
+<li><strong><code class="inline-code">ndarray.size</code></strong>（考纲拓展）：数组中<strong>元素的总个数</strong>，等于 <code class="inline-code">shape</code> 元组中各维度长度的乘积。</li>
+<li><strong><code class="inline-code">ndarray.itemsize</code></strong>（考纲拓展）：数组中<strong>单个元素所占的字节数</strong>（如 <code class="inline-code">float64</code> 占 8 字节）。</li>
+</ol>
+<h4>2. 数据类型转换 <code class="inline-code">astype()</code></h4>
+<ul>
+<li>语法：<code class="inline-code">new_arr = arr.astype(np.float64)</code>（或 <code class="inline-code">int</code>、<code class="inline-code">str</code>）。</li>
+<li><strong>重要特性</strong>：<code class="inline-code">astype()</code> <strong>总会创建一个新的数组（副本 Copy）</strong>，不会原地修改原数组；浮点数转整数时<strong>直接截断小数部分</strong>（非四舍五入）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：数组创建、重塑、转置与拼接</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 常用数组创建函数速查</h4>
+<div class="table-wrap"><table><thead><tr><th>函数</th><th>功能说明</th><th>示例</th></tr></thead><tbody><tr><td><code class="inline-code">np.array(obj, dtype=None)</code></td><td>将列表、元组等序列转为 <code class="inline-code">ndarray</code></td><td><code class="inline-code">np.array([[1, 2], [3, 4]])</code></td></tr><tr><td><code class="inline-code">np.arange([start,] stop[, step])</code></td><td>等差步长一维数组（<strong>左闭右开</strong>）</td><td><code class="inline-code">np.arange(0, 10, 2)</code> → <code class="inline-code">[0,2,4,6,8]</code></td></tr><tr><td><code class="inline-code">np.ones(shape)</code> / <code class="inline-code">np.zeros(shape)</code></td><td>指定形状的全 <code class="inline-code">1</code> / 全 <code class="inline-code">0</code> 数组（默认 <code class="inline-code">float64</code>）</td><td><code class="inline-code">np.zeros((3, 4))</code></td></tr><tr><td><strong><code class="inline-code">np.empty(shape)</code></strong></td><td><strong>只分配内存不初始化</strong>（内容为内存残余垃圾值）</td><td><code class="inline-code">np.empty((2, 2))</code></td></tr><tr><td><code class="inline-code">np.full(shape, fill_value)</code></td><td>用<strong>指定值</strong>填充指定形状数组</td><td><code class="inline-code">np.full((2, 3), 9)</code></td></tr><tr><td><code class="inline-code">np.linspace(start, stop, num)</code></td><td>在 <code class="inline-code">[start, stop]</code>（默认<strong>闭区间</strong>）生成 <code class="inline-code">num</code> 个等距点</td><td><code class="inline-code">np.linspace(0, 1, 5)</code></td></tr><tr><td><code class="inline-code">np.eye(N)</code></td><td>生成 <span class="math-inline">N × N</span> 单位矩阵（主对角线为 1）</td><td><code class="inline-code">np.eye(3)</code></td></tr><tr><td><code class="inline-code">np.random.*</code></td><td><code class="inline-code">rand</code> <span class="math-inline">[0,1)</span> 均匀、<code class="inline-code">randn</code> 标准正态、<code class="inline-code">randint</code> 随机整数、<code class="inline-code">seed</code> 固定种子</td><td><code class="inline-code">np.random.randint(0, 100, (3, 4))</code></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：切勿将 <code class="inline-code">np.empty()</code> 当作全 <code class="inline-code">0</code> 数组用于累加！它只分配内存不填充任何值，里面是随机内存残余值，需要全 <code class="inline-code">0</code> 必须使用 <code class="inline-code">np.zeros()</code>。</p></div>
+<h4>2. 形状变换、转置、展平与拼接对比</h4>
+<ol>
+<li><strong>形状重塑：<code class="inline-code">reshape()</code> vs <code class="inline-code">resize()</code></strong></li>
+<ul>
+<li><strong><code class="inline-code">arr.reshape(new_shape)</code></strong>：<strong>返回新数组</strong>（通常为视图，不改原数组），允许某一维写 <code class="inline-code">-1</code> 自动推算，要求元素总数不变。</li>
+<li><strong><code class="inline-code">arr.resize(new_shape)</code></strong>：<strong>就地修改（in-place）</strong>原数组本身，<strong>无返回值（<code class="inline-code">None</code>）</strong>，切忌写 <code class="inline-code">b = a.resize((2, 3))</code>。</li>
+</ul>
+<li><strong>维度转换（转置与轴交换）</strong></li>
+<ul>
+<li><strong><code class="inline-code">arr.transpose()</code> / <code class="inline-code">arr.T</code></strong>：行列互换（返回视图），<em>如将“行=地区、列=年份”的 GDP 矩阵转为“行=年份、列=地区”</em>。</li>
+<li><strong><code class="inline-code">arr.swapaxes(axis1, axis2)</code></strong>：交换指定的两个轴（返回视图）。</li>
+</ul>
+<li><strong>展平为一维：<code class="inline-code">flatten()</code> vs <code class="inline-code">ravel()</code></strong></li>
+<ul>
+<li><strong><code class="inline-code">arr.flatten()</code></strong>：总是返回<strong>副本（Copy）</strong>，修改结果不影响原数组。</li>
+<li><strong><code class="inline-code">arr.ravel()</code></strong>：尽可能返回<strong>视图（View）</strong>，内存开销更小，修改结果可能影响原数组。</li>
+</ul>
+<li><strong>数组拼接与分割</strong></li>
+<ul>
+<li>拼接：<code class="inline-code">np.concatenate((a, b), axis=0)</code>（<code class="inline-code">axis=0</code> 纵向拼行，<code class="inline-code">axis=1</code> 横向拼列）；<strong><code class="inline-code">np.vstack()</code></strong>（垂直按行堆叠）；<strong><code class="inline-code">np.hstack()</code></strong>（水平按列堆叠）。</li>
+<li>分割：<code class="inline-code">np.split(arr, indices_or_sections, axis=0)</code> 及 <code class="inline-code">vsplit</code>、<code class="inline-code">hsplit</code>。</li>
+</ul>
+</ol>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：视图与副本、布尔索引与花式索引</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 视图（View）与副本（Copy）内存机制</h4>
+<ul>
+<li><strong>视图（View）</strong>：与原数组<strong>共享同一块底层内存</strong>，不复制数据，<strong>修改视图会直接修改原数组</strong>。</li>
+<ul>
+<li>典型操作：<strong>普通切片</strong>、<code class="inline-code">reshape()</code>（绝大多数情况）、<code class="inline-code">ravel()</code>、<code class="inline-code">transpose()</code> / <code class="inline-code">.T</code>、<code class="inline-code">swapaxes()</code>。</li>
+</ul>
+<li><strong>副本（Copy）</strong>：开辟独立新内存完整复制数据，<strong>修改副本不影响原数组</strong>。</li>
+<ul>
+<li>典型操作：显式调用 <strong><code class="inline-code">arr.copy()</code></strong>、<strong>布尔索引</strong>、<strong>花式索引</strong>、<strong><code class="inline-code">flatten()</code></strong>、<strong><code class="inline-code">astype()</code></strong>。</li>
+</ul>
+<li><strong>切片降维与标量扩散</strong>：多维扩展索引 <code class="inline-code">close_price[0, 1]</code> 用逗号分隔；<strong>整数索引与切片混合使用会降低维度</strong>（如 <code class="inline-code">close_price[0, 1:4]</code> 降为一维，而 <code class="inline-code">close_price[0:1, 1:4]</code> 保持二维）；标量赋值 <code class="inline-code">arr[1:3] = 0</code> 会广播扩散至整个切片区域。</li>
+</ul>
+<h4>2. 布尔索引（Boolean Indexing）★★★★★</h4>
+<ul>
+<li><strong>核心原理</strong>：矢量化比较运算（<code class="inline-code">==</code>, <code class="inline-code">!=</code>, <code class="inline-code">&gt;</code>, <code class="inline-code">&lt;</code>, <code class="inline-code">&gt;=</code>, <code class="inline-code">&lt;=</code>）生成同形状布尔数组，将其作为下标即可筛选出 <code class="inline-code">True</code> 对应位置的元素，<strong>返回副本</strong>。</li>
+<li><strong>多条件组合铁律</strong>：必须使用位运算符 <strong><code class="inline-code">&amp;</code>（与）、<code class="inline-code">|</code>（或）、<code class="inline-code">~</code>（非）</strong>，且<strong>每个条件必须加小括号 <code class="inline-code">()</code></strong>（因位运算符优先级高于比较运算符，且不能用 <code class="inline-code">and</code>/<code class="inline-code">or</code>/<code class="inline-code">not</code>）。</li>
+<li><strong>高频商业应用</strong>：</li>
+<ul>
+<li>条件筛选：<code class="inline-code">close_price[(bank_array == '中国银行') | (bank_array == '工商银行')]</code></li>
+<li><strong>异常值一键清洗</strong>：<code class="inline-code">close_price[close_price &lt; 0] = 0</code>（将录入错误的负值置零）</li>
+<li>布尔与切片混合：<code class="inline-code">close_price[bank_array != '农业银行', 2:5]</code></li>
+</ul>
+</ul>
+<h4>3. 花式索引（Fancy Indexing）★★★★</h4>
+<ul>
+<li><strong>核心原理</strong>：利用<strong>整数列表或整数 <code class="inline-code">ndarray</code></strong> 作为下标，按<strong>任意指定顺序</strong>（甚至重复）一次性提取子集，<strong>返回副本</strong>。</li>
+<li><strong>典型示例</strong>：<code class="inline-code">bank_array[[3, 2, 1]]</code> 按 3、2、1 顺序抽取银行名称；二维按行重排 <code class="inline-code">arr[[3, 0], :]</code>。常与 <code class="inline-code">argsort()</code> 配合实现跨数组联动排序。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：布尔索引多条件误写 <code class="inline-code">arr[arr &gt; 10 and arr &lt; 20]</code> 或漏写括号 <code class="inline-code">arr[arr &gt; 10 &amp; arr &lt; 20]</code> 均会报错！正确写法必须是 <code class="inline-code">arr[(arr &gt; 10) &amp; (arr &lt; 20)]</code>。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：广播机制（Broadcasting）右对齐三规则</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <p><strong>广播机制（Broadcasting）</strong> 是指当两个形状不同的数组进行二元算术运算时，NumPy 自动将较小数组沿缺失维度或长度为 1 的维度进行<strong>逻辑扩展（无需实际复制内存）</strong>，使其与较大数组形状兼容的机制。</p>
+<div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  S[&quot;输入两数组形状 shapeA 与 shapeB&quot;]:::root --&gt; R1[&quot;规则1：从最右侧（尾部）维度向左对齐，维数少者左侧补 1&quot;]:::s5
+  R1 --&gt; R2{&quot;规则2：逐维检查长度是否相等，或至少一方为 1？&quot;}:::s4
+  R2 -- &quot;全部维度满足&quot; --&gt; R3[&quot;规则3：长度为 1 的维度沿该轴逻辑拉伸匹配&quot;]:::s3
+  R2 -- &quot;任一维度既不等又不为 1&quot; --&gt; ERR[&quot;抛出 ValueError：无法广播！&quot;]:::s5
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="table-wrap"><table><thead><tr><th>数组 A 形状</th><th>数组 B 形状</th><th>右对齐补 1 后</th><th>是否兼容</th><th>结果形状与说明</th></tr></thead><tbody><tr><td><code class="inline-code">(4, 5)</code></td><td>标量 <code class="inline-code">()</code></td><td><code class="inline-code">(4, 5)</code> vs <code class="inline-code">(1, 1)</code></td><td>✅ 兼容</td><td><code class="inline-code">(4, 5)</code>，标量广播至全矩阵</td></tr><tr><td><code class="inline-code">(4, 5)</code></td><td><code class="inline-code">(5,)</code></td><td><code class="inline-code">(4, 5)</code> vs <code class="inline-code">(1, 5)</code></td><td>✅ 兼容</td><td><code class="inline-code">(4, 5)</code>，按行向下广播</td></tr><tr><td><code class="inline-code">(4, 5)</code></td><td><code class="inline-code">(4, 1)</code></td><td><code class="inline-code">(4, 5)</code> vs <code class="inline-code">(4, 1)</code></td><td>✅ 兼容</td><td><code class="inline-code">(4, 5)</code>，按列向右广播</td></tr><tr><td><code class="inline-code">(4, 5)</code></td><td><code class="inline-code">(4,)</code></td><td><code class="inline-code">(4, 5)</code> vs <code class="inline-code">(1, 4)</code></td><td>❌ <strong>报错</strong></td><td>末尾 <code class="inline-code">5 != 4</code> 且均不为 1；需先 <code class="inline-code">reshape(-1, 1)</code> 转为 <code class="inline-code">(4, 1)</code></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：<code class="inline-code">axis</code> 轴向统计与通用函数 <code class="inline-code">ufunc</code></h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. <code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 深度辨析（最高频失分点）</h4>
+<ul>
+<li><strong>口诀记忆</strong>：<strong><code class="inline-code">axis=0</code> 跨行按列算（纵轴压缩行），<code class="inline-code">axis=1</code> 跨列按行算（横轴压缩列）</strong>；不指定 <code class="inline-code">axis</code>（默认 <code class="inline-code">None</code>）时对全体元素求单一标量。</li>
+<li><strong>统计聚合函数</strong>：</li>
+<ul>
+<li>课件核心：<code class="inline-code">sum()</code>、<code class="inline-code">mean()</code>、<code class="inline-code">max()</code>、<code class="inline-code">min()</code>；</li>
+<li>考纲拓展：<code class="inline-code">std()</code>（标准差）、<code class="inline-code">var()</code>（方差）、<code class="inline-code">median()</code>（中位数）、<strong><code class="inline-code">argmin()</code> / <code class="inline-code">argmax()</code></strong>（最小/最大值下标）、<code class="inline-code">cumsum()</code>（累加和）。</li>
+</ul>
+<li><strong>商业场景对照</strong>：</li>
+<ul>
+<li>对“行=地区、列=年份”的 GDP 矩阵：<code class="inline-code">gdp.sum(axis=0)</code> → <strong>每年全国 GDP 总额</strong>（保留列数）；</li>
+<li>对“行=股票、列=日期”的收盘价矩阵：<code class="inline-code">close_price.mean(axis=1)</code> → <strong>每只股票区间均价</strong>（保留行数）。</li>
+</ul>
+</ul>
+<h4>2. 通用函数（<code class="inline-code">ufunc</code>，Universal Function）</h4>
+<p>对 <code class="inline-code">ndarray</code> 中每个元素执行矢量化逐元素运算的底层 C 函数，天然支持广播：</p>
+<ul>
+<li><strong>一元 ufunc</strong>：<code class="inline-code">np.abs()</code>、<code class="inline-code">np.sqrt()</code>、<code class="inline-code">np.exp()</code>、<code class="inline-code">np.log()</code>、<code class="inline-code">np.round(arr, 3)</code>（保留小数）、<code class="inline-code">np.isnan()</code>。</li>
+<li><strong>二元 ufunc</strong>：<code class="inline-code">np.add()</code>、<code class="inline-code">np.subtract()</code>、<code class="inline-code">np.multiply()</code>、<code class="inline-code">np.divide()</code>、<code class="inline-code">np.maximum()</code>、<code class="inline-code">np.minimum()</code>、<strong><code class="inline-code">np.where(cond, x, y)</code></strong>（矢量化三元条件选择）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：<code class="inline-code">sort</code> 与 <code class="inline-code">argsort</code> 联动排名</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>维度</th><th><code class="inline-code">sort()</code></th><th><code class="inline-code">argsort()</code></th></tr></thead><tbody><tr><td><strong>返回内容</strong></td><td>返回排序后的<strong>元素值本身</strong></td><td>返回排序后元素在原数组中的<strong>下标索引数组</strong></td></tr><tr><td><strong>原地/新数组</strong></td><td><code class="inline-code">np.sort(arr)</code> 返回新数组；<code class="inline-code">arr.sort()</code> 就地修改返回 <code class="inline-code">None</code></td><td>始终返回新索引数组，不改变原数组</td></tr><tr><td><strong>默认轴向</strong></td><td>二维数组不传参数默认<strong>按行排序（<code class="inline-code">axis=-1</code> 即 <code class="inline-code">axis=1</code>）</strong></td><td>同左（<code class="inline-code">axis=0</code> 按列、<code class="inline-code">axis=1</code> 按行）</td></tr><tr><td><strong>降序技巧</strong></td><td><code class="inline-code">np.sort(arr)[::-1]</code></td><td><strong><code class="inline-code">np.argsort(-arr)</code></strong> 或 <code class="inline-code">np.argsort(arr)[::-1]</code></td></tr></tbody></table></div>
+<ul>
+<li><strong>商业联动排名核心模板（练习03 GDP 排名 / 银行收盘价排名）</strong>：</li>
+</ul>
+<pre class="ascii-diagram">  # 1. 按指定年份 GDP 降序获取下标索引
+  desc_idx = np.argsort(-year_gdp)
+  # 2. 花式索引联动重排地区名与 GDP 数值，保持严格对应
+  sorted_regions = regions[desc_idx]
+  sorted_gdp = year_gdp[desc_idx]
+  # 3. 结合 argmax / argmin 定位极值地区
+  max_region = regions[np.argmax(year_gdp)]</pre>
+<ul>
+<li><strong>去重与频次</strong>：<code class="inline-code">np.unique(arr, return_counts=True)</code> 返回排序后的唯一值及出现频次。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点四：涨跌幅矢量化公式、线性方程组与文件存取</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 股票涨跌幅 / 年度 GDP 增长率矢量化切片公式（大题必背）</h4>
+<div class="formula-box">涨跌幅 / 增长率 = (当期值 - 前期值) ÷ (前期值)</div>
+<pre class="ascii-diagram">  # close_price 形状 (4, 5)，列为连续 5 个交易日；结果形状为 (4, 4)
+change_rate = (close_price[:, 1:] - close_price[:, :-1]) / close_price[:, :-1]
+growth_rate = np.round((gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1], 3)</pre>
+<div class="callout warn"><p><strong>易错避坑</strong>：计算涨跌幅/增长率时，分母必须是<strong>前期值 <code class="inline-code">arr[:, :-1]</code></strong> 而非当期值 <code class="inline-code">arr[:, 1:]</code>，且输出列数比原矩阵少 1 列。</p></div>
+<h4>2. 线性代数与线性方程组 <span class="math-inline">Ax = b</span> 求解（练习03任务二）</h4>
+<ul>
+<li><strong>矩阵乘法</strong>：必须用 <strong><code class="inline-code">A @ B</code></strong> 或 <strong><code class="inline-code">np.dot(A, B)</code></strong>（区别于 <code class="inline-code">*</code> 的逐元素乘法 Hadamard 积）；求逆 <code class="inline-code">np.linalg.inv(A)</code>，行列式 <code class="inline-code">np.linalg.det(A)</code>。</li>
+<li><strong>秩判定与求解三步法</strong>：构造增广矩阵 <code class="inline-code">B = np.column_stack((A, b))</code>（或 <code class="inline-code">np.hstack</code>），计算 <span class="math-inline">r(A) = np.linalg.matrix\<sub>rank</sub>(A)</span> 与 <span class="math-inline">r(B) = np.linalg.matrix\<sub>rank</sub>(B)</span>，设未知数个数为 <span class="math-inline">n</span>：</li>
+<ol>
+<li><strong><span class="math-inline">r(A) &lt; r(B)</span></strong>：方程组<strong>无解</strong>；</li>
+<li><strong><span class="math-inline">r(A) = r(B) = n</span></strong>：<strong>有唯一解</strong>，方阵调用 <strong><code class="inline-code">np.linalg.solve(A, b)</code></strong>（超定满秩用 <code class="inline-code">np.linalg.lstsq(A, b, rcond=None)[0]</code>）；</li>
+<li><strong><span class="math-inline">r(A) = r(B) &lt; n</span></strong>：<strong>有无穷多解</strong>（自由变量数 <span class="math-inline">n - r(A)</span>，可用 <code class="inline-code">lstsq</code> 求特解）。</li>
+</ol>
+</ul>
+<h4>3. 数组文件存取</h4>
+<ul>
+<li><strong>二进制（高效保留形状与 <code class="inline-code">dtype</code>）</strong>：<code class="inline-code">np.save('a.npy', arr)</code> / <code class="inline-code">np.load('a.npy')</code>；多数组打包 <code class="inline-code">np.savez('all.npz', a=arr1, b=arr2)</code>。</li>
+<li><strong>纯文本</strong>：<code class="inline-code">np.savetxt('a.csv', arr, delimiter=',', fmt='%.3f')</code> / <code class="inline-code">np.loadtxt('a.csv', delimiter=',', skiprows=1)</code>。</li>
+<li><strong>衔接 Excel</strong>：NumPy 不直接读写 <code class="inline-code">.xlsx</code>，先用 <code class="inline-code">pandas.read_excel()</code> 读取后取 <code class="inline-code">.values</code> 转 <code class="inline-code">ndarray</code> 运算，再封装 <code class="inline-code">DataFrame.to_excel()</code> 导出。</li>
+</ul>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释与概念辨析</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释什么是 NumPy 中的“广播机制（Broadcasting）”？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>核心定义（2分）</strong>：当两个形状不同的 <code class="inline-code">ndarray</code> 数组执行二元算术运算时，NumPy 自动将较小数组沿缺失维度或长度为 <code class="inline-code">1</code> 的维度进行<strong>逻辑扩展</strong>（不实际复制底层内存），使其与较大数组形状兼容的规则机制。</li>
+<li><strong>匹配规则（2分）</strong>：从最右侧（尾部）维度向左对齐，维数少者左侧补 <code class="inline-code">1</code>，逐维要求长度相等或至少一方为 <code class="inline-code">1</code>。</li>
+<li><strong>典型示例（1分）</strong>：如形状为 <code class="inline-code">(4, 5)</code> 的股票收盘价矩阵可直接与标量或 <code class="inline-code">(5,)</code> 的一维数组相加减。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释什么是“视图（View）”与“副本（Copy）”，并各举两例典型操作。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>视图（2分）</strong>：与原数组共享同一块底层数据内存，不复制数据，节省空间，但<strong>修改视图会同步修改原数组</strong>；典型操作：<strong>普通切片</strong>、<code class="inline-code">reshape()</code>、<code class="inline-code">ravel()</code>、<code class="inline-code">transpose()</code>。</li>
+<li><strong>副本（2分）</strong>：新开辟独立内存完整复制原数据，<strong>修改副本不影响原数组</strong>；典型操作：<strong><code class="inline-code">.copy()</code></strong>、<strong>布尔索引</strong>、<strong>花式索引</strong>、<code class="inline-code">flatten()</code>、<code class="inline-code">astype()</code>。</li>
+<li><strong>补充辨析（1分）</strong>：另需注意 <code class="inline-code">resize()</code> 与 <code class="inline-code">arr.sort()</code> 属于就地修改（in-place），直接改变原数组且返回 <code class="inline-code">None</code>。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">二、高频简答题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 8分</span></div>
+  <div class="qa-question"><p><strong>NumPy 的 <code class="inline-code">ndarray</code> 数组与 Python 内置列表（<code class="inline-code">list</code>）有何主要区别？为什么商业数据分析优先使用 NumPy？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>数据类型约束（2分）</strong>：<code class="inline-code">list</code> 异质，可存放任意不同类型元素；<code class="inline-code">ndarray</code> <strong>同质</strong>，所有元素必须具有相同的 <code class="inline-code">dtype</code>。</li>
+<li><strong>内存布局与开销（2分）</strong>：<code class="inline-code">list</code> 存放对象指针、内存分散开销大；<code class="inline-code">ndarray</code> 在内存中<strong>连续存储</strong>底层数据块，空间紧凑。</li>
+<li><strong>运算方式与效率（3分）</strong>：<code class="inline-code">list</code> 的 <code class="inline-code">+</code> 是拼接、<code class="inline-code">*</code> 是重复，做数学运算必须写显式 <code class="inline-code">for</code>/<code class="inline-code">while</code> 循环；<code class="inline-code">ndarray</code> 基于 C 语言实现，支持<strong>矢量化运算</strong>与<strong>广播机制</strong>，免循环直接批量运算，速度提升数十至上百倍。</li>
+<li><strong>多维与分析生态（1分）</strong>：<code class="inline-code">ndarray</code> 原生支持多维数组、布尔/花式索引、轴向聚合与线性代数，高度契合商业矩阵与面板数据分析。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 8分</span></div>
+  <div class="qa-question"><p><strong>在 NumPy 二维数组操作中，<code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 分别代表什么含义？在统计运算与排序中如何区分应用？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>轴向含义（2分）</strong>：对于二维数组（行 × 列），<code class="inline-code">axis=0</code> 表示<strong>纵轴（跨行/沿列方向操作）</strong>，<code class="inline-code">axis=1</code> 表示<strong>横轴（跨列/沿行方向操作）</strong>。</li>
+<li><strong>在统计聚合函数中（3分）</strong>：</li>
+<ul>
+<li><code class="inline-code">axis=0</code> 跨行汇总，计算<strong>每一列</strong>的统计值（如“地区×年份”GDP 矩阵用 <code class="inline-code">sum(axis=0)</code> 得每年全国总额）；</li>
+<li><code class="inline-code">axis=1</code> 跨列汇总，计算<strong>每一行</strong>的统计值（如“股票×日期”矩阵用 <code class="inline-code">mean(axis=1)</code> 得每只股票均价）；</li>
+<li>不传 <code class="inline-code">axis</code> 时对全体元素求单一标量。</li>
+</ul>
+<li><strong>在排序函数中（3分）</strong>：<code class="inline-code">axis=0</code> 按列上下排序，<code class="inline-code">axis=1</code> 按行左右排序；<strong>不传参数时默认按行排序（<code class="inline-code">axis=-1</code>）</strong>。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 8分</span></div>
+  <div class="qa-question"><p><strong>比较 <code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 的异同，并结合商业数据分析场景说明 <code class="inline-code">argsort()</code> 的独特价值。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>相同点（2分）</strong>：均用于对 <code class="inline-code">ndarray</code> 排序，默认升序，均支持 <code class="inline-code">axis</code> 参数（<code class="inline-code">axis=0</code> 按列、<code class="inline-code">axis=1</code> 按行，默认按行）。</li>
+<li><strong>不同点（3分）</strong>：<code class="inline-code">sort()</code> 返回<strong>排好序的元素值本身</strong>（<code class="inline-code">np.sort</code> 返回新数组、<code class="inline-code">arr.sort</code> 就地修改）；<code class="inline-code">argsort()</code> 返回<strong>排序后各元素在原数组中的下标索引数组</strong>，不改变原数组。</li>
+<li><strong>商业场景联动价值（3分）</strong>：因 <code class="inline-code">ndarray</code> 同质性，商业数据常将“实体名称（地区/银行）”与“数值指标（GDP/收盘价）”拆分存储。单独对数值 <code class="inline-code">sort()</code> 会丢失与名称的对应关系；而通过 <code class="inline-code">idx = np.argsort(-year_gdp)</code> 获取降序下标后，可用花式索引 <code class="inline-code">regions[idx]</code> 与 <code class="inline-code">year_gdp[idx]</code> <strong>联动重排名称与数值</strong>，输出完整排行榜。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 8分</span></div>
+  <div class="qa-question"><p><strong>请写出以下广播运算的结果或是否报错，并说明理由：(1) <code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(5,)</code>；(2) <code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(4, 1)</code>；(3) <code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(4,)</code>。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong><code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(5,)</code> → ✅ 兼容，结果 <code class="inline-code">(4, 5)</code>（2分）</strong>：右对齐左侧补 1 为 <code class="inline-code">(1, 5)</code>，第 0 轴 <code class="inline-code">1</code> 拉伸为 <code class="inline-code">4</code>，第 1 轴 <code class="inline-code">5 == 5</code>。</li>
+<li><strong><code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(4, 1)</code> → ✅ 兼容，结果 <code class="inline-code">(4, 5)</code>（2分）</strong>：第 0 轴 <code class="inline-code">4 == 4</code>，第 1 轴 <code class="inline-code">1</code> 拉伸为 <code class="inline-code">5</code>。</li>
+<li><strong><code class="inline-code">(4, 5)</code> 与 <code class="inline-code">(4,)</code> → ❌ 抛出 <code class="inline-code">ValueError</code>（4分）</strong>：右对齐左侧补 1 后变为 <code class="inline-code">(1, 4)</code>，最右侧维度 <code class="inline-code">5 != 4</code> 且均不为 <code class="inline-code">1</code>，违反广播规则；修正方法为先用 <code class="inline-code">arr.reshape(-1, 1)</code>（或 <code class="inline-code">arr[:, np.newaxis]</code>）转为 <code class="inline-code">(4, 1)</code> 后再运算。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、商业案例编程与伪代码题</div>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">案例编程题 1 · 15分</span></div>
+  <div class="qa-question"><p><strong>已知全国 31 个地区 2015–2021 年 GDP 数据已拆分为 <code class="inline-code">regions</code>（一维字符串数组，shape=(31,)）、<code class="inline-code">years</code>（一维整数数组，shape=(7,)）和 <code class="inline-code">gdp_matrix</code>（二维浮点数组，shape=(31, 7)）。请写出 NumPy 代码完成：</strong></p>
+<ol>
+<li>将矩阵中录入错误的负值置为 <code class="inline-code">0</code>；</li>
+<li>不使用循环计算 2016–2021 各地区年度 GDP 增长率并保留 3 位小数；</li>
+<li>按 2021 年（末列）GDP 降序输出排名前 5 的地区名称及对应 GDP；</li>
+<li>将原矩阵转置为“行=年份、列=地区”。</li>
+</ol></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<pre class="ascii-diagram">import numpy as np
+
+  # 1. 布尔索引异常值清洗（3分）
+gdp_matrix[gdp_matrix &lt; 0] = 0
+
+  # 2. 矢量化切片计算年度增长率并保留3位小数（4分）
+growth_rate = (gdp_matrix[:, 1:] - gdp_matrix[:, :-1]) / gdp_matrix[:, :-1]
+growth_rate = np.round(growth_rate, 3)
+
+  # 3. argsort 降序联动排名前5（5分）
+gdp_2021 = gdp_matrix[:, -1]
+desc_idx = np.argsort(-gdp_2021)[:5]
+top5_regions = regions[desc_idx]
+top5_gdp = gdp_2021[desc_idx]
+for rank, (reg, val) in enumerate(zip(top5_regions, top5_gdp), start=1):
+    print(f&quot;第{rank}名: {reg} - {val:.2f}&quot;)
+
+  # 4. 矩阵转置（3分）
+gdp_T = gdp_matrix.transpose()  # 或 gdp_matrix.T</pre></div>
+</article>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">案例编程题 2 · 10分</span></div>
+  <div class="qa-question"><p><strong>请简述如何利用 NumPy 判断并求解任意线性方程组 <span class="math-inline">Ax = b</span>，并写出核心函数逻辑。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案与采分点</strong>：</p>
+<ol>
+<li><strong>判定原理（4分）</strong>：构造增广矩阵 <span class="math-inline">B = [A \mid b]</span>，用 <code class="inline-code">np.linalg.matrix_rank()</code> 分别求 <span class="math-inline">r(A)</span> 与 <span class="math-inline">r(B)</span>，并与未知数个数 <span class="math-inline">n</span> 比较：<span class="math-inline">r(A) &lt; r(B)</span> 无解；<span class="math-inline">r(A) = r(B) = n</span> 有唯一解；<span class="math-inline">r(A) = r(B) &lt; n</span> 有无穷多解。</li>
+<li><strong>核心代码实现（6分）</strong>：</li>
+</ol>
+<pre class="ascii-diagram">def solve_linear_system(A, b):
+    A = np.array(A, dtype=float)
+    b = np.array(b, dtype=float).reshape(-1, 1)
+    n = A.shape[1]
+    aug = np.hstack((A, b))
+    r_A = np.linalg.matrix_rank(A)
+    r_aug = np.linalg.matrix_rank(aug)
+
+    if r_A &lt; r_aug:
+        return &quot;无解&quot;, None
+    elif r_A == r_aug == n:
+        x = np.linalg.solve(A, b) if A.shape[0] == n else np.linalg.lstsq(A, b, rcond=None)[0]
+        return &quot;唯一解&quot;, x.flatten()
+    else:
+        x_p = np.linalg.lstsq(A, b, rcond=None)[0]
+        return f&quot;无穷多解（自由变量数={n - r_A}）&quot;, x_p.flatten()</pre></div>
+</article>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 4 章：NumPy 数值计算与数据分析基础（7 题）（共 7 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{4.1 解释 <code class="inline-code">ndarray</code> 多维数组及其五个核心属性（<code class="inline-code">ndim</code>、<code class="inline-code">shape</code>、<code class="inline-code">size</code>、<code class="inline-code">dtype</code>、<code class="inline-code">itemsize</code>）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><code class="inline-code">ndarray</code>（N-dimensional array）是 NumPy 的核心数据结构，是在连续内存块中存储<strong>同质（相同数据类型）</strong>元素的多维数组对象，支持高速矢量化计算。其五大核心属性为：<code class="inline-code">ndim</code>（数组维度/轴的数量）、<code class="inline-code">shape</code>（各维度长度组成的元组）、<code class="inline-code">size</code>（元素总个数）、<code class="inline-code">dtype</code>（元素数据类型，如 <code class="inline-code">float64</code>）、<code class="inline-code">itemsize</code>（单个元素占用的字节数）。</p>
+<p><strong>采分点：</strong>同质性与连续内存特征（1.5 分）；五个属性含义全部准确（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p>\textbf{4.2 解释 NumPy 的矢量化运算（Vectorization）与通用函数（<code class="inline-code">ufunc</code>）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>矢量化运算</strong>是指直接对整个数组执行算术、比较或聚合运算，将循环下沉至底层预编译的 C 语言代码执行，从而彻底消除显式 Python <code class="inline-code">for</code> 循环、使运算速度提升数十至数百倍。\textbf{通用函数（<code class="inline-code">ufunc</code>）}是指能够对 <code class="inline-code">ndarray</code> 执行<strong>元素级（element-wise）</strong>快速运算并支持广播机制的函数，如 <code class="inline-code">np.sqrt()</code>、<code class="inline-code">np.exp()</code>、<code class="inline-code">np.where()</code>、<code class="inline-code">np.add()</code> 等。</p>
+<p><strong>采分点：</strong>矢量化去循环与底层 C 加速原理（2 分）；<code class="inline-code">ufunc</code> 元素级操作定义及举例（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p>\textbf{4.3 判断正误并说明理由：`<code class="inline-code">NumPy 中对数组进行常规切片（如 </code>sub = arr[1:3, :]<code class="inline-code">）会生成一个独立的数组副本，因此修改 </code>sub<code class="inline-code"> 不会影响原数组 </code>arr`。''}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ NumPy 常规切片返回的是原数组的<strong>视图（View）</strong>，与原数组共享底层同一块数据内存，以节省大矩阵计算时的内存开销；因此原地修改 <code class="inline-code">sub</code> 会同步改变 <code class="inline-code">arr</code>。只有布尔索引、花式索引或显式调用 <code class="inline-code">.copy()</code> 才会返回独立内存的<strong>副本（Copy）</strong>。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；指出切片返回视图并共享内存（2 分）；列举返回副本的正确方式（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 三、简答题</span></div>
+  <div class="qa-question"><p><strong>4.4 简述 NumPy 的广播机制（Broadcasting）及其维度匹配规则，并举例说明商业计算中的应用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>广播机制允许 NumPy 在执行二元运算时自动将形状不同但兼容的数组沿缺失或长度为 1 的维度进行虚拟扩展，而无需真正复制内存。其<strong>两条匹配规则</strong>为：（1） <strong>右对齐维度</strong>：若两数组维度数不同，在维度较少数组的形状左侧补 1；（2） <strong>逐维检查兼容</strong>：从后向前逐维比对，每一维长度必须<strong>相等或其中一方为 1</strong>，否则抛出 <code class="inline-code">ValueError</code>。<strong>商业应用示例</strong>：形状为 <span class="math-inline">(31, 6)</span> 的各省 6 年 GDP 矩阵减去形状为 <span class="math-inline">(1, 6)</span> 的各年全国均值向量，可一步完成所有省份每年的去均值标准化。</p>
+<p><strong>采分点：</strong>广播概念与不复制内存优势（1.5 分）；右对齐与相等/为 1 两条规则（2.5 分）；商业举例恰当（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
+  <div class="qa-question"><p>\textbf{4.5 比较二维数组中 <code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 的方向含义，以及 <code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 的异同与商业价值。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li>\textbf{<code class="inline-code">axis</code> 方向}：在二维矩阵（行 <span class="math-inline">×</span> 列）中，<code class="inline-code">axis=0</code> 表示<strong>沿行方向（纵向跨行，对每一列汇总）</strong>，如 <code class="inline-code">arr.mean(axis=0)</code> 计算各列均值；<code class="inline-code">axis=1</code> 表示<strong>沿列方向（横向跨列，对每一行汇总）</strong>，如 <code class="inline-code">arr.sum(axis=1)</code> 计算各行总和。</li>
+<li>\textbf{<code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code>}：<code class="inline-code">sort()</code> 直接返回排序后的数值（<code class="inline-code">arr.sort()</code> 原地修改，<code class="inline-code">np.sort(arr)</code> 返回副本）；<code class="inline-code">argsort()</code> 不改变原数值，而是返回<strong>排序后元素在原数组中的下标索引</strong>。<strong>商业价值</strong>：由于 <code class="inline-code">ndarray</code> 同质，地区名（字符串数组）与 GDP（数值矩阵）常分开存储，利用 <code class="inline-code">argsort()</code> 获取排名下标后，可联动索引地区名数组同步输出 Top-N 榜单。</li>
+</ul>
+<p><strong>采分点：</strong><code class="inline-code">axis=0/1</code> 汇总方向无混淆（2 分）；<code class="inline-code">sort</code> 与 <code class="inline-code">argsort</code> 差异（1.5 分）；分层数组联动排名的商业价值（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
+  <div class="qa-question"><p>\textbf{4.6 【编程逻辑与伪代码】参照综合练习 03（任务一）：已知字符串一维数组 <code class="inline-code">regions</code>（长度为 31，存放省份名）、整型一维数组 <code class="inline-code">years</code>（<code class="inline-code">[2015..2021]</code>）以及浮点型二维数组 <code class="inline-code">gdp</code>（形状 <span class="math-inline">31 × 7</span>）。请编写无循环的 NumPy 矢量化代码完成：（1） 将录入错误的负值置为 0，并用同列均值填充 <code class="inline-code">NaN</code>；（2） 计算 2016--2021 各年各省 GDP 增长率（保留 3 位小数）；（3） 输出 2021 年 GDP 排名前 5 的省份及对应数值。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import numpy as np
+
+  # 1. 清洗异常负值与 NaN 缺失值
+gdp = gdp.copy()
+gdp[gdp &lt; 0] = 0.0
+col_means = np.nanmean(gdp, axis=0)
+nan_rows, nan_cols = np.where(np.isnan(gdp))
+gdp[nan_rows, nan_cols] = col_means[nan_cols]
+
+  # 2. 矢量化切片计算 2016-2021 年同比增长率
+growth_rate = np.round((gdp[:, 1:] - gdp[:, :-1]) / gdp[:, :-1], 3)
+
+  # 3. 2021年（最后一列）降序联动排名 Top-5
+gdp_2021 = gdp[:, -1]
+top5_idx = np.argsort(gdp_2021)[::-1][:5]
+for rank, idx in enumerate(top5_idx, start=1):
+    print(f&quot;第{rank}名: {regions[idx]} - {gdp_2021[idx]:.2f}&quot;)</pre>
+<p><strong>采分点：</strong>布尔索引置 0 与 <code class="inline-code">nanmean</code> 按列填充（2.5 分）；切片矢量化求增长率无循环（2.5 分）；<code class="inline-code">argsort()[::-1][:5]</code> 联动输出省份与数值（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
+  <div class="qa-question"><p>\textbf{4.7 【编程逻辑与伪代码】参照综合练习 03（任务二）：给定系数矩阵 <span class="math-inline">A</span> 与常数项向量 <span class="math-inline">b</span>，请利用 <code class="inline-code">numpy.linalg</code> 模块编写通用线性方程组 <span class="math-inline">Ax = b</span> 解的判定与求解函数 <code class="inline-code">solve_linear_system(A, b)</code>，要求完整区分唯一解、无穷多解与无解三种情况。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import numpy as np
+
+def solve_linear_system(A, b):
+    A = np.array(A, dtype=float)
+    b = np.array(b, dtype=float).reshape(-1, 1)
+    aug = np.hstack((A, b))  # 构造增广矩阵 [A | b]
+    rank_A   = np.linalg.matrix_rank(A)
+    rank_aug = np.linalg.matrix_rank(aug)
+    n_vars   = A.shape[1]
+
+    if rank_A &lt; rank_aug:
+        return &quot;无解&quot;, None
+    elif rank_A == rank_aug == n_vars:
+        x = np.linalg.solve(A, b.ravel()) if A.shape[0] == n_vars \
+            else np.linalg.lstsq(A, b.ravel(), rcond=None)[0]
+        return &quot;唯一解&quot;, np.round(x, 4)
+    else:
+        return &quot;无穷多解&quot;, None</pre>
+<p><strong>采分点：</strong>构造增广矩阵并调用 <code class="inline-code">matrix_rank</code>（2 分）；三种秩判定条件（<span class="math-inline">r(A)&lt;r(\tilde{A})</span>、<span class="math-inline">r(A)=r(\tilde{A})=n</span>、<span class="math-inline">r(A)=r(\tilde{A})&lt;n</span>）严密准确（3 分）；调用 <code class="inline-code">np.linalg.solve</code> 求解（2 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第4章 NumPy 数值计算基础（课件讲义）</div>
+    <div class="dl-only-note">原件文件（04-Numpy基础.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/04-Numpy%E5%9F%BA%E7%A1%80.md" download="04-Numpy基础.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 练习03 NumPy 综合练习（GDP分析与线性方程组）</div>
+    <div class="dl-only-note">原件文件（练习03-Numpy综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A003-Numpy%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习03-Numpy综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

@@ -1,0 +1,1695 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>考情总览与备考攻略 · 商务数据分析方法与实现</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  </style>
+  <style>
+    .btn-outline {
+      border: 1px solid var(--theme);
+      background: var(--theme-soft);
+      color: var(--theme);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-outline:hover {
+      background: var(--theme);
+      color: #ffffff;
+    }
+    .btn-outline.btn-xs {
+      padding: 2px 9px;
+      font-size: 0.74rem;
+    }
+    .term-name {
+      font-weight: 700;
+      color: var(--theme-dark);
+    }
+    .raw-transcript p {
+      margin-bottom: 10px;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      text-indent: 2em;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .mini-box {
+      background: var(--theme-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .mini-box h4 {
+      margin-bottom: 6px;
+      color: var(--theme-dark);
+    }
+    .flow-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: 10px 0;
+      padding: 12px 14px;
+      background: var(--theme-soft);
+      border: 1px dashed var(--theme);
+      border-radius: 12px;
+      font-weight: 700;
+      color: var(--theme-dark);
+      font-size: 0.9rem;
+    }
+    .flow-step {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .flow-arrow {
+      color: var(--theme);
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body data-unit-id="0">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">考前总纲 · 官方复习提纲 × 12-04 录音精炼</span>
+        <span class="hero-star-pill s5">★★★★★ 必读</span>
+      </div>
+      <h1>考情总览、官方提纲精解与 60 分大题高分攻略</h1>
+      <div class="hero-tags">
+        <span class="hero-tag">🔒 闭卷笔试（不带电脑）</span>
+        <span class="hero-tag">💯 20术语 + 20简答 + 60案例大题</span>
+        <span class="hero-tag">🎯 28重点术语 + 15重点简答全覆盖</span>
+        <span class="hero-tag">🔥 最高红线：30分精细编程逻辑</span>
+        <span class="hero-tag">📊 重庆大学 · 李勇教授</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="blueprint">题型与范围</button>
+        <button class="nav-tab" type="button" data-target="outline-terms">🎯 提纲28术语精解</button>
+        <button class="nav-tab" type="button" data-target="outline-short">📝 提纲15简答精解</button>
+        <button class="nav-tab" type="button" data-target="stars">全书星级权重图</button>
+        <button class="nav-tab" type="button" data-target="pitfalls">伪代码红线与避坑</button>
+        <button class="nav-tab" type="button" data-target="templates">高分答题模板</button>
+        <button class="nav-tab" type="button" data-target="summary-doc">📋 考前辅导纪要</button>
+        <button class="nav-tab" type="button" data-target="raw-doc">🎙️ 12-04 录音实录</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <!-- Section 1: Blueprint -->
+    <section class="section active" id="section-blueprint">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>一、期末闭卷考试题型与分值分布（总计 100 分）</h2>
+          <span class="star-badge s5">★★★★★ 核心考情</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>题型</th>
+                <th>题量</th>
+                <th>分值</th>
+                <th>考查重点与作答策略（源自官方复习提纲 + 12-04 课堂录音）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>一、术语解释</strong></td>
+                <td>约 5 个词语</td>
+                <td><strong>20 分</strong>（约4分/题）</td>
+                <td>全部出自讲义与作业，官方复习提纲重点圈定 <strong>28 个高频术语</strong>（涵盖语言分类、组合数据类型、流程控制、作用域、文件/路径/Unicode、异常、爬虫/HTML/正则、数据清洗、DataFrame与行列标签、可视化/直方图/雷达图/箱型图）。<strong>请切换至「🎯 提纲28术语精解」配合默写模式稳拿满分！</strong></td>
+              </tr>
+              <tr>
+                <td><strong>二、简答题</strong></td>
+                <td>约 4 题</td>
+                <td><strong>20 分</strong>（约5分/题）</td>
+                <td>官方复习提纲重点圈定 <strong>15 道核心简答题</strong>（涵盖 Python 主体框架、模块导入、推导式、函数调用与参数传递、lambda、文件与数据库操作、动静态爬虫、list vs ndarray、Pandas 读写 Excel/CSV 与拼接、PyEcharts 实现）。<strong>请切换至「📝 提纲15简答精解」逐题自测！</strong></td>
+              </tr>
+              <tr>
+                <td><strong>三、Python 数据分析案例分析题</strong></td>
+                <td>1 大题（5 项任务）</td>
+                <td><strong>60 分</strong></td>
+                <td>给定商业领域数据分析案例背景，以<strong>项目设计开发负责人</strong>身份完成：① 描述要解决的管理问题（约6分）；② 设计数据处理逻辑流程图（必须包含 <strong>5 大核心环节</strong>，约8分）；③ 设计各阶段基本数据结构（简易写法：<code>某数据(具体数据项, 数据类型)</code>，约8分）；<strong>④ 4 大主要环节编程逻辑（独占 30 分，支持 4 种合法书写方式！）</strong>；⑤ 基于设想分析结果提出管理解决方案（约8分）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout exam">
+          <div class="callout-title">🔥 官方复习提纲明确要求（必背硬性指标）</div>
+          <p><strong>1. 流程图必须完整包含 5 大核心环节</strong>：</p>
+          <div class="flow-chain">
+            <span class="flow-step">① 数据获取</span><span class="flow-arrow">→</span>
+            <span class="flow-step">② 数据清洗</span><span class="flow-arrow">→</span>
+            <span class="flow-step">③ 数据存储</span><span class="flow-arrow">→</span>
+            <span class="flow-step">④ 数据分析处理</span><span class="flow-arrow">→</span>
+            <span class="flow-step">⑤ 数据分析结果可视化</span>
+          </div>
+          <p><strong>2. 编程逻辑 4 大子阶段及指定工具栈</strong>：① <strong>数据获取阶段</strong>（网络爬虫编程逻辑）；② <strong>数据清洗与保存</strong>（清洗逻辑 + 文件或数据库保存）；③ <strong>数据处理与分析阶段</strong>（综合利用 <strong>Numpy、Pandas、sklearn、scipy</strong> 等工具）；④ <strong>数据可视化阶段</strong>（综合利用 <strong>matplotlib、pyecharts</strong> 等工具）。</p>
+          <p><strong>3. 编程逻辑允许的 4 种合法书写方式</strong>：（1）直接写 <strong>Python 代码</strong>；（2）使用<strong>编写顺序行号的文字描述</strong>处理逻辑（伪代码思路）；（3）<strong>部分 Python 代码 + 部分文字说明</strong>混合表达（考场最推荐！）；（4）采用<strong>流程图</strong>方式表达编程逻辑。</p>
+        </div>
+
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 重要备考提示：提纲为重点而非全部</div>
+          <p><strong>官方复习提纲圈定的是核心重点考察范围，但并非考试全部内容！</strong>（考试范围为“讲义所覆盖的全部内容 + 作业和案例讨论”）。务必先将本页 <strong>28 个术语 + 15 道简答</strong> 100% 吃透保底，再结合侧栏 <strong>Unit 01 – Unit 07 全书 7 章讲义、代码例程与综合大作业</strong>全面巩固，防止偏题失分。</p>
+        </div>
+      </div>
+
+      <div class="card kp-card" data-stars="4">
+        <div class="card-header">
+          <h2>二、课程总评构成与考试口径铁律</h2>
+          <span class="star-badge s4">★★★★ 必看</span>
+        </div>
+        <div class="grid-3">
+          <div class="mini-box">
+            <h4>1. 课程总评构成</h4>
+            <p>总成绩 = <strong>期末闭卷考试（60%）</strong> + <strong>平时作业（20%）</strong>（作业01–06各2.5分+综合大作业5分）+ <strong>考勤（10%）</strong> + <strong>课堂表现（10%）</strong>。</p>
+          </div>
+          <div class="mini-box">
+            <h4>2. 权威命题口径</h4>
+            <p>严格以<strong>课堂 PPT 讲义 + 配套 Python 代码例程 + 作业与案例讨论</strong>为权威口径；闭卷不带电脑，<strong>不考死记硬背完整语法</strong>，核心考查“懂不懂全链路数据处理与编程逻辑”。</p>
+          </div>
+          <div class="mini-box">
+            <h4>3. 120 分钟时间分配建议</h4>
+            <p>术语解释 <strong>15 min</strong> → 简答题 <strong>20 min</strong> → 60 分案例大题 <strong>75 min</strong>（其中编程逻辑给足 35–40 min）→ 检查 <strong>10 min</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Official Outline 28 Terms -->
+    <section class="section" id="section-outline-terms">
+      <div class="callout tip">
+        <div class="callout-title">🧠 默写背诵指南（全部 28 个官方提纲重点术语）</div>
+        <p>点击顶部导航栏右侧的 <strong>「🧠 默写模式」</strong> 按钮，下方所有定义的<strong>加粗核心得分词</strong>将自动模糊遮罩，术语名称保持清晰可见；点击任意模糊词即可单独揭晓核对！每个术语右侧均可一键跳转对应单元精读。</p>
+      </div>
+
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>模块一：计算机语言与 Python 基础语法（#01 – #10）</h2>
+          <span class="star-badge s5">★★★★★ Unit 01 · Ch01（上）</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>术语名称</th>
+                <th>闭卷标准定义（开启顶部「🧠 默写模式」可模糊加粗关键词自测）</th>
+                <th>归属单元</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#01</td>
+                <td style="white-space:nowrap;"><span class="term-name">计算机高级语言</span></td>
+                <td>相对于机器语言和汇编语言而言，更接近<strong>人类自然语言和数学表达方式</strong>的程序设计语言；具有良好的<strong>可读性、可维护性与跨平台移植性</strong>，需通过编译器或解释器转换为机器指令后方可在计算机上执行。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#02</td>
+                <td style="white-space:nowrap;"><span class="term-name">解释型高级语言</span></td>
+                <td>源代码无需预先编译成独立的可执行机器码文件，而是在程序运行时由<strong>解释器逐行读取、词法/语法分析并即时翻译执行</strong>的高级语言（如 Python）；特点是<strong>跨平台性强、开发调试灵活</strong>，但运行速度相对编译型语言较慢。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#03</td>
+                <td style="white-space:nowrap;"><span class="term-name">编译型高级语言</span></td>
+                <td>在程序运行之前，需通过<strong>编译器将全部源代码一次性翻译并链接成特定平台的机器语言可执行文件</strong>（如 C、C++）的高级语言；特点是<strong>执行效率高、运行速度快</strong>，但修改代码需重新编译且跨平台性较弱。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#04</td>
+                <td style="white-space:nowrap;"><span class="term-name">列表（list）</span></td>
+                <td>Python 中最常用的<strong>有序、可变</strong>的序列数据类型，用<strong>方括号 <code>[]</code></strong> 表示，元素之间以逗号分隔；支持<strong>索引、切片、重复元素及异构数据类型</strong>，可通过 <code>append/insert/pop/sort</code> 等方法原地增删改排。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#05</td>
+                <td style="white-space:nowrap;"><span class="term-name">元组（tuple）</span></td>
+                <td>Python 中<strong>有序、不可变</strong>的序列数据类型，用<strong>圆括号 <code>()</code></strong> 表示（单元素元组须加尾部逗号如 <code>(1,)</code>）；创建后<strong>不能修改、添加或删除元素</strong>，常用于保护只读数据、函数多返回值及作为字典的键。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#06</td>
+                <td style="white-space:nowrap;"><span class="term-name">字典（dict）</span></td>
+                <td>Python 中以<strong>键值对（<code>key: value</code>）</strong>形式存储数据的<strong>可变映射类型</strong>，用<strong>花括号 <code>{}</code></strong> 表示；要求<strong>键（key）必须唯一且为不可变类型</strong>（如字符串、数字、元组），通过键实现 <strong>O(1) 快速查找</strong>与映射访问。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#07</td>
+                <td style="white-space:nowrap;"><span class="term-name">集合（set）</span></td>
+                <td>Python 中<strong>无序、元素互不相同（自动去重）</strong>的可变容器类型，用 <code>{a, b}</code> 或 <code>set()</code> 创建（空集合必须用 <code>set()</code>）；要求元素可哈希，支持数学上的<strong>交集（&amp;）、并集（|）、差集（-）、对称差集（^）</strong>运算。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#08</td>
+                <td style="white-space:nowrap;"><span class="term-name">分支</span></td>
+                <td>程序控制流中的<strong>选择结构</strong>，依据条件表达式的<strong>布尔值（True/False）</strong>决定执行哪一段代码路径；在 Python 中通过 <strong><code>if - elif - else</code></strong> 语句实现单分支、双分支及多分支逻辑判断。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#09</td>
+                <td style="white-space:nowrap;"><span class="term-name">循环</span></td>
+                <td>程序控制流中的<strong>重复执行结构</strong>，在满足特定条件或遍历可迭代对象时反复执行同一代码块；Python 提供<strong>遍历循环 <code>for</code></strong> 与<strong>条件循环 <code>while</code></strong>，并配合 <code>break</code>（终止循环）与 <code>continue</code>（跳过本次）进行控制。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#10</td>
+                <td style="white-space:nowrap;"><span class="term-name">代码块</span></td>
+                <td>在逻辑上归属于同一控制结构（如函数、类、分支、循环）的一组连续语句；Python 不使用花括号，而是强制采用<strong>相同的缩进（通常为 4 个空格）</strong>配合首行末尾的<strong>冒号（<code>:</code>）</strong>来界定代码块的起止层级。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="1">Unit 01</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>模块二：函数、文件操作与异常处理（#11 – #15）</h2>
+          <span class="star-badge s5">★★★★★ Unit 02 · Ch01（下）</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>术语名称</th>
+                <th>闭卷标准定义（开启顶部「🧠 默写模式」可模糊加粗关键词自测）</th>
+                <th>归属单元</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#11</td>
+                <td style="white-space:nowrap;"><span class="term-name">变量的作用域</span></td>
+                <td>指程序中<strong>能够识别和访问某个变量的有效范围</strong>；Python 按 <strong>LEGB 规则</strong>（局部 Local → 嵌套 Enclosing → 全局 Global → 内置 Built-in）逐层查找变量，函数内修改全局变量需使用 <strong><code>global</code></strong> 关键字声明。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="2">Unit 02</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#12</td>
+                <td style="white-space:nowrap;"><span class="term-name">文件</span></td>
+                <td>存储在<strong>外存储器（如硬盘、U盘）上具有名称的有序数据集合</strong>，用于实现数据的持久化保存；按内容编码形式可分为<strong>文本文件</strong>（如 <code>.txt/.csv/.py</code>）和<strong>二进制文件</strong>（如图片、音频、Excel/数据库文件）。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="2">Unit 02</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#13</td>
+                <td style="white-space:nowrap;"><span class="term-name">路径</span></td>
+                <td>用于在计算机文件系统中<strong>唯一标识和定位文件或目录所在位置的字符串地址</strong>；分为从根目录/盘符出发的<strong>绝对路径</strong>（如 <code>C:/data/a.csv</code>）和以当前工作目录为基准的<strong>相对路径</strong>（如 <code>./data/a.csv</code>）。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="2">Unit 02</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#14</td>
+                <td style="white-space:nowrap;"><span class="term-name">Unicode字符集</span></td>
+                <td>为世界上<strong>所有语言文字、符号和标点分配唯一数字编号（码点）</strong>的国际通用字符编码标准，解决了传统 ASCII 仅支持英文及各国编码冲突导致的乱码问题；Python 3 字符串默认采用 Unicode，常用变长实现编码为 <strong>UTF-8</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="2">Unit 02</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#15</td>
+                <td style="white-space:nowrap;"><span class="term-name">异常处理</span></td>
+                <td>在程序运行期间捕获并妥善处理<strong>运行时错误（异常对象）</strong>的容错机制，防止程序意外崩溃；Python 通过 <strong><code>try - except - else - finally</code></strong> 结构捕获指定异常、执行补救逻辑，并在 <code>finally</code> 中释放文件或数据库连接等关键资源。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="2">Unit 02</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>模块三：网络爬虫基础与数据清洗（#16 – #21）</h2>
+          <span class="star-badge s5">★★★★★ Unit 03 & Unit 05</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>术语名称</th>
+                <th>闭卷标准定义（开启顶部「🧠 默写模式」可模糊加粗关键词自测）</th>
+                <th>归属单元</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#16</td>
+                <td style="white-space:nowrap;"><span class="term-name">网页</span></td>
+                <td>万维网（WWW）上通过 <strong>HTTP/HTTPS 协议</strong>传输、由浏览器解析渲染并呈现给用户浏览的<strong>超文本文档页面</strong>，通常融合了 HTML 结构、CSS 样式、JavaScript 交互脚本以及图片/视频等多媒体资源。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="3">Unit 03</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#17</td>
+                <td style="white-space:nowrap;"><span class="term-name">网页源代码</span></td>
+                <td>构成网页底层逻辑的<strong>纯文本标记与脚本代码</strong>（主要包含 HTML、CSS 和 JavaScript 代码），是服务器响应请求后发往浏览器的原始文本，也是<strong>网络爬虫解析提取目标数据的直接对象</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="3">Unit 03</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#18</td>
+                <td style="white-space:nowrap;"><span class="term-name">HTML标签</span></td>
+                <td>超文本标记语言（HTML）中用<strong>尖括号（如 <code>&lt;div&gt;...&lt;/div&gt;</code>、<code>&lt;a href=&quot;...&quot;&gt;</code>）</strong>包围的语法元素，用于定义网页的<strong>文档结构、内容语义与属性（如 id、class）</strong>，常作为 BS4/XPath 定位数据的锚点。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="3">Unit 03</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#19</td>
+                <td style="white-space:nowrap;"><span class="term-name">网络爬虫</span></td>
+                <td>按照一定规则<strong>自动向目标网站发送网络请求、获取网页响应内容并解析提取所需数据</strong>的自动化程序或脚本；在商务数据分析中是获取电商、舆情、金融等外部公开数据的重要手段，须遵守 <strong>Robots 协议</strong>与法律法规。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="3">Unit 03</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#20</td>
+                <td style="white-space:nowrap;"><span class="term-name">正则表达式</span></td>
+                <td>一种使用<strong>特定元字符与语法规则描述字符串匹配模式</strong>的强大文本处理工具（Python 通过 <strong><code>re</code> 模块</strong>实现）；常用于从非结构化网页源码或文本中高效执行<strong>模式匹配、精确提取（<code>findall/search</code>）、替换与分割</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="3">Unit 03</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#21</td>
+                <td style="white-space:nowrap;"><span class="term-name">数据清洗</span></td>
+                <td>数据分析前对原始“脏数据”进行<strong>审查、纠错与规范化预处理</strong>的过程，核心操作包括<strong>缺失值处理（删除/填充）、重复值去重、异常值识别与修正、数据类型转换、格式标准化及无关噪声剔除</strong>，以保障后续分析结果准确可靠。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="5">Unit 05</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>模块四：Pandas 核心对象与数据可视化（#22 – #28）</h2>
+          <span class="star-badge s5">★★★★★ Unit 05 & Unit 06</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>编号</th>
+                <th>术语名称</th>
+                <th>闭卷标准定义（开启顶部「🧠 默写模式」可模糊加粗关键词自测）</th>
+                <th>归属单元</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#22</td>
+                <td style="white-space:nowrap;"><span class="term-name">DataFrame数据对象</span></td>
+                <td>Pandas 库中最核心的<strong>带行列标签的二维异构表格型数据结构</strong>（类似 Excel 工作表或关系型数据库表），由多个共享同一行索引的 <strong>Series 列对象</strong>组成，允许不同列存储不同数据类型，支持高效切片、清洗、分组聚合与统计建模。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="5">Unit 05</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#23</td>
+                <td style="white-space:nowrap;"><span class="term-name">DataFrame行标签</span></td>
+                <td>即 DataFrame 的<strong>行索引（<code>index</code> 属性，对应 <code>axis=0</code>）</strong>，用于唯一标识和定位二维表中的每一条记录（观测样本）；默认是从 <code>0</code> 开始的整数序列，也可自定义为日期、编号或业务主键，支持通过 <strong><code>df.loc[行标签]</code></strong> 按标签检索。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="5">Unit 05</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#24</td>
+                <td style="white-space:nowrap;"><span class="term-name">DataFrame列标签</span></td>
+                <td>即 DataFrame 的<strong>列索引/列名（<code>columns</code> 属性，对应 <code>axis=1</code>）</strong>，用于标识二维表中各个数据字段（变量/特征）的名称；可通过 <strong><code>df['列名']</code></strong> 或 <code>df.loc[:, '列名']</code> 快速选取、重命名或新增衍生指标列。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="5">Unit 05</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#25</td>
+                <td style="white-space:nowrap;"><span class="term-name">数据可视化</span></td>
+                <td>借助<strong>图形、图表、地图或交互式仪表盘等视觉元素</strong>，将抽象、复杂的数据集转化为直观易懂的视觉表达的技术与方法；核心价值在于帮助决策者快速洞察数据的<strong>分布特征、变化趋势、对比差异与变量关联</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="6">Unit 06</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#26</td>
+                <td style="white-space:nowrap;"><span class="term-name">直方图</span></td>
+                <td>用于展示<strong>连续型数值变量频数/频率分布特征</strong>的统计图表；横轴将数据划分为若干<strong>连续且相邻的区间（组距/bins）</strong>，纵轴表示各区间内的数据频数或密度，相邻矩形紧密相连无间隙，可直观判断分布的<strong>集中趋势、离散程度与偏态</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="6">Unit 06</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#27</td>
+                <td style="white-space:nowrap;"><span class="term-name">雷达图</span></td>
+                <td>又称蜘蛛网图，是从同一圆心向外辐射多条等角坐标轴、将<strong>多个维度的量化指标映射到各轴并连成闭合多边形</strong>的多变量对比图表；特别适用于<strong>多维综合评价与个体画像对比</strong>（如企业竞争力、客户价值、产品多维评分）。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="6">Unit 06</button></td>
+              </tr>
+              <tr>
+                <td style="white-space:nowrap;font-weight:700;color:var(--theme-dark);">#28</td>
+                <td style="white-space:nowrap;"><span class="term-name">箱型图</span></td>
+                <td>又称盒须图（Boxplot），是基于<strong>五数概括（最小值、下四分位数 Q1、中位数 Q2、上四分位数 Q3、最大值）</strong>绘制的分布统计图；箱体宽度为四分位距 <strong>IQR = Q3 - Q1</strong>，能直观反映数据的中位数、离散度、对称性并精准识别<strong>异常离群点</strong>。</td>
+                <td style="white-space:nowrap;"><button class="btn-outline btn-xs" type="button" data-jump-unit="6">Unit 06</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1.6: Official Outline 15 Short Answer Questions -->
+    <section class="section" id="section-outline-short">
+      <div class="quiz-toolbar">
+        <div>
+          <strong>📝 官方提纲全部 15 道重点简答题逐题自测</strong>
+          <span style="color:var(--ink-muted);font-size:0.84rem;margin-left:8px;">先在脑中默答采分点，再点击每题下方按钮展开核对（同样兼容顶部「🧠 默写模式」）</span>
+        </div>
+        <button id="toggleAllAnswers" class="btn-outline" type="button">全部展开答案</button>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #01</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="1" style="margin-left:auto;">直达 Unit 01</button>
+        </div>
+        <div class="qa-question">01. 简述 Python 主体框架。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>根据课程讲义，Python 整体主体框架由<strong>三大核心部分</strong>构成：</p>
+        <ol>
+          <li><strong>Python 模块资源库（采分点1）</strong>：包括 Python <strong>内建标准库</strong>（如 <code>os</code>、<code>math</code>、<code>sys</code>）以及用户自定义/<strong>第三方扩展模块库</strong>（如 <code>numpy</code>、<code>pandas</code>、<code>requests</code>），通过 <code>import</code> 导入以扩展系统功能。</li>
+          <li><strong>Python 运行时环境（采分点2）</strong>：由<strong>对象/类型系统</strong>（Object/Type structures）、<strong>内存分配器</strong>（Memory Allocator）和<strong>运行时状态</strong>（Current State of Python）组成，负责程序运行期间的对象管理、内存分配与状态维护。</li>
+          <li><strong>Python 内核——解释器（Interpreter）（采分点3，核心四步）</strong>：负责源代码的解析与执行，包含顺序衔接的四个阶段：
+            <ul>
+              <li><strong>Scanner（词法分析）</strong>：将源代码切分为一个个 <strong>token（词法单元）</strong>；</li>
+              <li><strong>Parser（语法分析）</strong>：基于 token 进行语法分析，建立<strong>抽象语法树（AST）</strong>；</li>
+              <li><strong>Compiler（编译器）</strong>：根据 AST 生成指令集合——<strong>Python 字节码（Bytecode）</strong>；</li>
+              <li><strong>Code Evaluator（代码求值器）</strong>：逐条解释并执行生成的字节码。</li>
+            </ul>
+          </li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #02</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="1" style="margin-left:auto;">直达 Unit 01</button>
+        </div>
+        <div class="qa-question">02. 简述 Python 中导入模块的主要方式。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Python 中导入模块主要有以下 <strong>4 种常见方式</strong>（答题时建议写出语法并举例）：</p>
+        <ol>
+          <li><strong>导入整个模块</strong>：<code>import 模块名</code>（如 <code>import math</code>），调用时须带模块名前缀 <code>math.sqrt(9)</code>，可避免命名冲突。</li>
+          <li><strong>导入模块并起别名</strong>：<code>import 模块名 as 别名</code>（如 <code>import pandas as pd</code>、<code>import numpy as np</code>），简化长模块名书写，是数据分析最常用方式。</li>
+          <li><strong>从模块中导入指定成员</strong>：<code>from 模块名 import 函数/类/变量名 [as 别名]</code>（如 <code>from math import sqrt</code> 或 <code>from scipy.stats import pearsonr</code>），导入后可直接调用，无需模块前缀。</li>
+          <li><strong>导入模块中全部公开成员</strong>：<code>from 模块名 import *</code>，可直接访问所有公开对象，但容易引发<strong>命名空间污染与变量覆盖</strong>，工程中不推荐滥用。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #03</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="1" style="margin-left:auto;">直达 Unit 01</button>
+        </div>
+        <div class="qa-question">03. 简述列表推导式的用法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong></p>
+        <ol>
+          <li><strong>定义与作用（采分点1）</strong>：列表推导式（List Comprehension）是 Python 提供的<strong>在一行内根据已有可迭代对象快速生成新列表</strong>的简洁语法，比传统 <code>for</code> 循环 + <code>append()</code> 代码更紧凑、<strong>执行效率更高</strong>。</li>
+          <li><strong>基本语法（采分点2）</strong>：
+            <ul>
+              <li>标准形式：<code>[表达式 for 变量 in 可迭代对象]</code>（如 <code>[x**2 for x in range(1, 6)]</code>）；</li>
+              <li>带条件过滤：<code>[表达式 for 变量 in 可迭代对象 if 条件]</code>（如 <code>[x for x in nums if x &gt; 0]</code>）；</li>
+              <li>带三元分支：<code>[表达式1 if 条件 else 表达式2 for 变量 in 可迭代对象]</code>；</li>
+              <li>多层嵌套：<code>[(x, y) for x in range(3) for y in range(2)]</code>。</li>
+            </ul>
+          </li>
+          <li><strong>注意事项（采分点3）</strong>：适用于逻辑清晰的转换与过滤；若嵌套过深或逻辑过于复杂，应改用常规循环以保持可读性。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #04</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="2" style="margin-left:auto;">直达 Unit 02</button>
+        </div>
+        <div class="qa-question">04. 简述 Python 中函数调用的方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong></p>
+        <ol>
+          <li><strong>基本调用格式（采分点1）</strong>：通过 <strong><code>函数名(实际参数列表)</code></strong> 触发函数体执行；无参函数也必须保留空括号 <code>func()</code>，调用前函数必须先定义（或已通过 <code>import</code> 导入）。</li>
+          <li><strong>不同场景下的调用方式（采分点2）</strong>：
+            <ul>
+              <li><strong>直接调用</strong>：自定义函数或内置函数（如 <code>len(lst)</code>、<code>calc_avg(scores)</code>）；</li>
+              <li><strong>模块/对象方法调用</strong>：通过点运算符调用（如 <code>np.mean(arr)</code>、<code>df.dropna()</code>）；</li>
+              <li><strong>接收返回值</strong>：函数执行完毕通过 <code>return</code> 返回结果，可用单变量接收或用<strong>多变量解包</strong>接收多返回值（无 <code>return</code> 时默认返回 <strong><code>None</code></strong>）。</li>
+            </ul>
+          </li>
+          <li><strong>高级调用形式（采分点3）</strong>：支持<strong>嵌套调用</strong>（一个函数内部调用另一个函数）、<strong>递归调用</strong>（函数自身调用自身，须有终止条件）以及将函数名作为对象传递给高阶函数（如 <code>map/sorted/apply</code>）。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #05</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="2" style="margin-left:auto;">直达 Unit 02</button>
+        </div>
+        <div class="qa-question">05. 简述 Python 中函数参数传递的方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>答题需从<strong>“调用传参方式”</strong>与<strong>“底层传递机制”</strong>两层展开：</p>
+        <ol>
+          <li><strong>5 种参数传递方式（采分点1）</strong>：
+            <ul>
+              <li><strong>位置参数</strong>：按形参定义顺序依次传入，数量和顺序必须匹配；</li>
+              <li><strong>关键字参数</strong>：按 <code>形参名=实参值</code> 传参，可不拘顺序（须放在位置参数之后）；</li>
+              <li><strong>默认参数</strong>：定义时为形参指定默认值，调用时可省略；</li>
+              <li><strong>可变位置参数 <code>*args</code></strong>：接收任意数量的位置参数并打包为<strong>元组（tuple）</strong>；</li>
+              <li><strong>可变关键字参数 <code>**kwargs</code></strong>：接收任意数量的关键字参数并打包为<strong>字典（dict）</strong>。</li>
+            </ul>
+          </li>
+          <li><strong>底层传递机制——对象引用传递（采分点2）</strong>：
+            <ul>
+              <li>传递<strong>不可变对象</strong>（int、float、str、tuple）时，函数内重新赋值不会影响外部原对象；</li>
+              <li>传递<strong>可变对象</strong>（list、dict、set）时，函数内对其进行<strong>原地修改</strong>会直接同步影响外部实参对象。</li>
+            </ul>
+          </li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #06</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="2" style="margin-left:auto;">直达 Unit 02</button>
+        </div>
+        <div class="qa-question">06. 简述匿名函数 lambda 的使用方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong></p>
+        <ol>
+          <li><strong>定义与语法（采分点1）</strong>：<code>lambda</code> 用于创建<strong>无需函数名、仅包含单个表达式</strong>的轻量级匿名函数，语法为：<strong><code>lambda 参数1, 参数2, ... : 表达式</code></strong>。</li>
+          <li><strong>核心特点（采分点2）</strong>：只能写<strong>单行表达式</strong>（不能包含多条语句、循环或显式 <code>return</code>），<strong>自动将表达式的计算结果作为返回值</strong>；即用即弃，代码精简。</li>
+          <li><strong>典型应用场景（采分点3）</strong>：常作为回调函数配合高阶函数使用：
+            <ul>
+              <li>排序键：<code>sorted(items, key=lambda x: x[1], reverse=True)</code>；</li>
+              <li>映射与过滤：<code>map(lambda x: x*2, lst)</code>、<code>filter(lambda x: x&gt;0, lst)</code>；</li>
+              <li>Pandas 特征转换：<code>df['等级'] = df['分值'].apply(lambda x: '高' if x&gt;=80 else '低')</code>。</li>
+            </ul>
+          </li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #07</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="2" style="margin-left:auto;">直达 Unit 02</button>
+        </div>
+        <div class="qa-question">07. 简述 Python 中操作文件的基本过程。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Python 文件操作遵循经典的<strong>“打开 → 读写 → 关闭”</strong>三步曲：</p>
+        <ol>
+          <li><strong>第一步：打开文件（采分点1）</strong>：调用内置函数 <strong><code>f = open(文件路径, mode='r', encoding='utf-8')</code></strong> 建立文件对象；常用打开模式包括只读 <code>'r'</code>、覆盖写 <code>'w'</code>、追加写 <code>'a'</code> 及二进制模式 <code>'rb'/'wb'</code>（文本文件建议显式指定 <code>encoding='utf-8'</code> 防中文乱码）。</li>
+          <li><strong>第二步：读取或写入数据（采分点2）</strong>：
+            <ul>
+              <li>读取方法：<code>read()</code>（读全部）、<code>readline()</code>（读一行）、<code>readlines()</code>（按行读入列表）或直接 <code>for line in f:</code> 迭代；</li>
+              <li>写入方法：<code>write(str)</code>（写字符串）、<code>writelines(list)</code>（写字符串列表）。</li>
+            </ul>
+          </li>
+          <li><strong>第三步：关闭文件释放资源（采分点3）</strong>：调用 <strong><code>f.close()</code></strong> 刷新缓冲区并释放系统文件句柄；工程最佳实践是使用<strong>上下文管理器 <code>with open(...) as f:</code></strong>，退出缩进块时自动安全关闭文件（即使发生异常也能保证释放）。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #08</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="2" style="margin-left:auto;">直达 Unit 02</button>
+        </div>
+        <div class="qa-question">08. 简述 Python 数据库操作的一般方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Python 遵循统一的 <strong>DB-API 2.0 规范</strong>（如 <code>sqlite3</code>、<code>pymysql</code>），标准操作流程为<strong>“导包 → 连库 → 建游标 → 执行 SQL → 提交/取结果 → 关连接”</strong>五步事务流程：</p>
+        <ol>
+          <li><strong>导入驱动模块并建立连接（采分点1）</strong>：导入数据库模块（如 <code>import sqlite3</code> 或 <code>pymysql</code>），调用 <strong><code>conn = connect(...)</code></strong> 传入主机、端口、用户名、密码与数据库名建立连接对象。</li>
+          <li><strong>创建游标对象（采分点2）</strong>：通过 <strong><code>cursor = conn.cursor()</code></strong> 获取游标，用于向数据库发送 SQL 指令并暂存查询结果。</li>
+          <li><strong>执行 SQL 语句（采分点3）</strong>：调用 <strong><code>cursor.execute(sql, params)</code></strong>（或批量 <code>executemany()</code>）执行建表、增删改查；推荐使用<strong>参数化占位符</strong>防止 SQL 注入。</li>
+          <li><strong>获取结果或事务提交/回滚（采分点4）</strong>：
+            <ul>
+              <li><strong>查询类（SELECT）</strong>：调用 <code>fetchone()</code> / <code>fetchall()</code> 提取记录；</li>
+              <li><strong>写入类（INSERT/UPDATE/DELETE）</strong>：必须调用 <strong><code>conn.commit()</code></strong> 提交事务生效，若异常则在 <code>except</code> 中调用 <strong><code>conn.rollback()</code></strong> 回滚。</li>
+            </ul>
+          </li>
+          <li><strong>关闭资源（采分点5）</strong>：按顺序先 <strong><code>cursor.close()</code></strong> 再 <strong><code>conn.close()</code></strong>，释放数据库连接资源。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #09</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="3" style="margin-left:auto;">直达 Unit 03</button>
+        </div>
+        <div class="qa-question">09. 简述 Python 静态网页数据爬取的基本方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>静态网页的目标数据直接包含在服务器首次返回的 HTML 源代码中，基本爬取流程分为 <strong>4 个步骤</strong>：</p>
+        <ol>
+          <li><strong>明确目标 URL 与请求头伪装（采分点1）</strong>：分析目标网页 URL 规律（含分页参数），构造包含 <strong><code>User-Agent</code></strong>（及必要 <code>Cookie/Referer</code>）的 <code>headers</code> 字典以模拟正常浏览器访问。</li>
+          <li><strong>发送 HTTP 请求获取网页源码（采分点2）</strong>：使用 <strong><code>requests.get(url, headers=headers, params=..., timeout=...)</code></strong> 发送请求；检查状态码 <code>response.status_code == 200</code>，设置正确编码（如 <code>response.encoding = response.apparent_encoding</code>）后通过 <strong><code>response.text</code></strong> 获取 HTML 源码。</li>
+          <li><strong>解析 HTML 并提取目标字段（采分点3）</strong>：采用 <strong>正则表达式（<code>re.findall</code>）</strong>、<strong>BeautifulSoup（<code>find/find_all/select</code>）</strong> 或 <strong>lxml/XPath</strong> 定位对应 HTML 标签与属性，提取所需结构化字段。</li>
+          <li><strong>数据清洗与持久化存储（采分点4）</strong>：剔除空白符与脏标签，配合 <code>time.sleep()</code> 控制请求频率，将结果保存至 <strong>CSV/Excel/JSON 文件或数据库</strong>。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #10</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="3" style="margin-left:auto;">直达 Unit 03</button>
+        </div>
+        <div class="qa-question">10. 简述 Python 动态网页数据爬取的基本方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>动态网页的数据并非直接写在初始 HTML 中，而是由浏览器执行 <strong>JavaScript / Ajax 异步请求</strong>动态加载渲染，因此直接请求主页面往往拿不到数据。主要有<strong>两大核心方法</strong>：</p>
+        <ol>
+          <li><strong>方法一：抓包逆向 Ajax/JSON 数据接口（首选，效率最高）（采分点1）</strong>：
+            <ul>
+              <li>打开浏览器开发者工具（F12）→ 切换到 <strong>Network（网络）→ XHR / Fetch</strong> 面板，触发翻页或滚动加载；</li>
+              <li>找到实际返回数据的真实异步接口 URL、请求方式（GET/POST）、请求参数（params/data）及请求头；</li>
+              <li>直接用 <strong><code>requests.get()</code> / <code>requests.post()</code></strong> 请求该接口，调用 <strong><code>response.json()</code></strong> 直接解析 JSON 字典提取数据。</li>
+            </ul>
+          </li>
+          <li><strong>方法二：使用浏览器自动化工具模拟渲染（采分点2）</strong>：
+            <ul>
+              <li>当接口参数加密复杂或强依赖前端交互时，采用 <strong>Selenium</strong>（或 Playwright）驱动真实浏览器（如 Chrome/Headless Chrome）；</li>
+              <li>自动执行打开页面、滚动、点击翻页并设置<strong>显式/隐式等待</strong>，待 JS 渲染完毕后获取 <strong><code>driver.page_source</code></strong> 或直接定位 DOM 元素提取数据。</li>
+            </ul>
+          </li>
+          <li><strong>反爬与合规控制（采分点3）</strong>：合理控制请求延时、维护会话 <code>Session/Cookie</code>，并遵守目标站点 Robots 协议。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #11</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="4" style="margin-left:auto;">直达 Unit 04</button>
+        </div>
+        <div class="qa-question">11. 简述 Python 中的 list 数据结构和 Numpy 中的 ndarray 数据结构的区别。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>可从<strong>数据类型、内存布局、运算方式、性能与维度支持</strong>五个维度对比作答：</p>
+        <ol>
+          <li><strong>元素数据类型（采分点1）</strong>：<code>list</code> 是<strong>异构容器</strong>，同一列表可混合存储整数、字符串、对象等不同类型；<code>ndarray</code> 是<strong>同构数组</strong>，所有元素必须具有<strong>相同的数据类型（<code>dtype</code>）</strong>。</li>
+          <li><strong>内存存储结构（采分点2）</strong>：<code>list</code> 存放的是指向分散对象的<strong>指针数组</strong>，内存开销大；<code>ndarray</code> 在内存中采用<strong>连续的定长数据块</strong>存储，紧凑且缓存命中率高。</li>
+          <li><strong>运算方式（采分点3）</strong>：<code>list</code> 的 <code>+</code> 表示列表拼接、<code>*</code> 表示重复，数值计算需写显式 <code>for</code> 循环；<code>ndarray</code> 支持<strong>元素级向量化运算与广播机制（Broadcasting）</strong>，可直接对整个数组执行加减乘除与矩阵运算。</li>
+          <li><strong>计算性能与维度（采分点4）</strong>：<code>ndarray</code> 底层由 <strong>C 语言实现</strong>，在大规模数值计算中速度远超 <code>list</code>；且原生支持<strong>多维数组（张量）</strong>、切片视图（共享内存）及丰富的科学计算与线性代数函数库。</li>
+          <li><strong>可变性差异（采分点5）</strong>：<code>list</code> 长度动态可变（支持 <code>append/pop</code>）；<code>ndarray</code> 创建时<strong>大小固定</strong>，改变形状或拼接会生成新数组。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #12</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="5" style="margin-left:auto;">直达 Unit 05</button>
+        </div>
+        <div class="qa-question">12. 简述 Pandas 中操作 EXCEL 文件的基本方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Pandas 借助底层引擎（如 <code>openpyxl</code>）对 <code>.xlsx/.xls</code> 文件进行读写，核心方法分为<strong>读取、写入与多表操作</strong>三部分：</p>
+        <ol>
+          <li><strong>读取 Excel 文件：<code>pd.read_excel()</code>（采分点1）</strong>：
+            <ul>
+              <li>基本语法：<code>df = pd.read_excel('路径.xlsx', sheet_name=0, header=0, usecols=..., index_col=...)</code>；</li>
+              <li>关键参数：<strong><code>sheet_name</code></strong> 指定工作表名或索引（设为 <code>None</code> 可一次读取全部工作表为字典）；<code>header</code> 指定表头行；<code>usecols</code> 指定读取列。</li>
+            </ul>
+          </li>
+          <li><strong>写入 Excel 文件：<code>df.to_excel()</code>（采分点2）</strong>：
+            <ul>
+              <li>基本语法：<code>df.to_excel('输出.xlsx', sheet_name='Sheet1', index=False)</code>；</li>
+              <li>关键参数：<strong><code>index=False</code></strong> 表示不将默认行号索引写入表格列中（最常用规范）。</li>
+            </ul>
+          </li>
+          <li><strong>同一工作簿写入多个 Sheet（采分点3）</strong>：使用上下文管理器 <strong><code>with pd.ExcelWriter('结果.xlsx') as writer:</code></strong>，在块内多次调用 <code>df1.to_excel(writer, sheet_name='表1', index=False)</code> 即可将多个 DataFrame 分别写入不同工作表。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #13</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="5" style="margin-left:auto;">直达 Unit 05</button>
+        </div>
+        <div class="qa-question">13. 简述 Pandas 中操作 CSV 文件的基本方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>CSV 是以逗号分隔的纯文本表格格式，Pandas 读写高效且灵活：</p>
+        <ol>
+          <li><strong>读取 CSV 文件：<code>pd.read_csv()</code>（采分点1）</strong>：
+            <ul>
+              <li>基本语法：<code>df = pd.read_csv('data.csv', sep=',', encoding='utf-8', header=0, index_col=None, na_values=...)</code>；</li>
+              <li>常用核心参数：<strong><code>sep</code></strong>（分隔符，默认逗号 <code>','</code>，TSV 用 <code>'\t'</code>）；<strong><code>encoding</code></strong>（中文常用 <code>'utf-8'</code>、<code>'utf-8-sig'</code> 或 <code>'gbk'</code> 解决乱码）；<code>usecols</code> 筛选列；<code>nrows</code>/<code>chunksize</code> 支持大文件分块读取。</li>
+            </ul>
+          </li>
+          <li><strong>写入 CSV 文件：<code>df.to_csv()</code>（采分点2）</strong>：
+            <ul>
+              <li>基本语法：<code>df.to_csv('out.csv', index=False, encoding='utf-8-sig', sep=',')</code>；</li>
+              <li>常用核心参数：<strong><code>index=False</code></strong> 去掉多余行索引列；<strong><code>encoding='utf-8-sig'</code></strong> 带 BOM 头，确保在 Windows Excel 中直接双击打开中文不乱码；<code>mode='a'</code> 可实现追加写入。</li>
+            </ul>
+          </li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #14</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="5" style="margin-left:auto;">直达 Unit 05</button>
+        </div>
+        <div class="qa-question">14. 简述 Pandas 中数据表拼接的方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Pandas 提供<strong>三大核心数据表拼接/合并方法</strong>，各自适用不同业务场景：</p>
+        <ol>
+          <li><strong><code>pd.concat([df1, df2], axis=0/1, join='outer'/'inner', ignore_index=True)</code>（轴向堆叠拼接）（采分点1）</strong>：
+            <ul>
+              <li><code>axis=0</code> 实现<strong>纵向（按行）堆叠</strong>，常用于合并字段相同的多月份/多批次数据表（配合 <code>ignore_index=True</code> 重建连续行索引）；</li>
+              <li><code>axis=1</code> 实现<strong>横向（按列）拼接</strong>，按行索引对齐合并。</li>
+            </ul>
+          </li>
+          <li><strong><code>pd.merge(left, right, on='主键', how='inner'/'left'/'right'/'outer')</code>（按键值关系连接）（采分点2）</strong>：
+            <ul>
+              <li>类似 SQL 的 <strong>JOIN 操作</strong>，根据一个或多个共同字段（<code>on</code> 或 <code>left_on/right_on</code>）横向关联两张表；</li>
+              <li>通过 <strong><code>how</code></strong> 指定连接方式：内连接 <code>inner</code>（取交集）、左连接 <code>left</code>（保留左表全部）、右连接 <code>right</code>、全外连接 <code>outer</code>（取并集）。</li>
+            </ul>
+          </li>
+          <li><strong><code>df1.join(df2, how='left')</code>（按行索引横向连接）（采分点3）</strong>：默认基于两表的<strong>行索引（index）</strong>快速执行横向合并，适合索引已对齐的场景（也可通过 <code>on</code> 指定关联列）。</li>
+        </ol>
+        </div>
+      </div>
+
+      <div class="qa-item qa-card short" data-stars="5">
+        <div class="qa-meta">
+          <span class="qa-type">提纲简答 #15</span>
+          <span class="star-badge s5">★★★★★ 提纲必背</span>
+          <button class="btn-outline btn-xs" type="button" data-jump-unit="7" style="margin-left:auto;">直达 Unit 07</button>
+        </div>
+        <div class="qa-question">15. 简述 Python 中实现 Echarts 图表的基本方法。</div>
+        <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+        <div class="qa-answer">
+          <p><strong>【标准答案与采分点】</strong>Python 通过第三方库 <strong><code>pyecharts</code></strong> 对接百度 ECharts，生成可交互的 HTML 动态图表，标准实现流程采用<strong>“导包 → 实例化图表 → 添加数据 → 配置全局/系列项 → 渲染输出”</strong>五步链式调用：</p>
+        <ol>
+          <li><strong>导入图表类与配置项模块（采分点1）</strong>：从 <code>pyecharts.charts</code> 导入目标图表类（如 <code>Bar</code>、<code>Line</code>、<code>Pie</code>、<code>Funnel</code>、<code>WordCloud</code>），从 <code>pyecharts import options as opts</code> 导入配置项。</li>
+          <li><strong>创建图表对象并加载数据（采分点2）</strong>：实例化图表（可传入 <code>init_opts=opts.InitOpts(width=..., height=..., theme=...)</code>），调用 <strong><code>.add_xaxis(...)</code></strong> 与 <strong><code>.add_yaxis("系列名", 数据列表)</code></strong>（饼图/漏斗图用 <code>.add("系列名", [list(z) for z in zip(x, y)])</code>）注入数据（注意须转为 Python 原生 <code>list</code>）。</li>
+          <li><strong>设置全局与系列配置项（采分点3）</strong>：
+            <ul>
+              <li><strong><code>.set_global_opts(...)</code></strong>：配置标题 <code>TitleOpts</code>、图例 <code>LegendOpts</code>、提示框 <code>TooltipOpts</code>、工具箱 <code>ToolboxOpts</code>、区域缩放 <code>DataZoomOpts</code> 及视觉映射 <code>VisualMapOpts</code>；</li>
+              <li><strong><code>.set_series_opts(...)</code></strong>：配置数据标签 <code>LabelOpts</code>、标记点/线 <code>MarkPointOpts/MarkLineOpts</code> 等。</li>
+            </ul>
+          </li>
+          <li><strong>渲染输出交互图表（采分点4）</strong>：调用 <strong><code>.render("chart.html")</code></strong> 生成独立离线交互网页文件（或在 Jupyter 中调用 <code>.render_notebook()</code> 直接内嵌展示）；支持通过 <code>Grid / Page / Tab / Overlap</code> 组合多图大屏。</li>
+        </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Star Weight Map -->
+    <section class="section" id="section-stars">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>三、全书 7 大模块星级权重地图（点击直达各章）</h2>
+          <span class="star-badge s5">★★★★★ 复习优先级</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>学习单元</th>
+                <th>重要星级</th>
+                <th>核心高频考点</th>
+                <th>对应期末题型落点</th>
+                <th>快捷入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Unit 01 · Ch01（上）Python 概述与基础语法</strong></td>
+                <td><span class="star-badge s4">★★★★☆</span></td>
+                <td>解释器四步流程、三大主体框架、四大组合数据类型对比、深浅拷贝、推导式、流程控制</td>
+                <td>术语解释、简答题</td>
+                <td><button class="btn-outline" type="button" data-jump-unit="1">进入第1章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 02 · Ch01（下）函数、文件、异常与数据库</strong></td>
+                <td><span class="star-badge s5">★★★★★</span></td>
+                <td>LEGB作用域/函数传参/lambda、open()与with、Unicode/路径、try-except-else-finally、<strong>DB-API 五步事务入库</strong></td>
+                <td>术语解释、简答、<strong>大题存储环节</strong></td>
+                <td><button class="btn-outline" type="button" data-jump-unit="2">进入第2章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 03 · Ch02-03 网络爬虫基础与编程</strong></td>
+                <td><span class="star-badge s5">★★★★★ 最高</span></td>
+                <td>网页/源码/HTML标签/Robots、requests 4大参数、<strong>静态爬取(re/BS4/XPath)与动态爬取(Ajax/Selenium)</strong>、反爬</td>
+                <td>全题型覆盖、<strong>30分编程逻辑绝对核心</strong></td>
+                <td><button class="btn-outline" type="button" data-jump-unit="3">🔥 必攻第3章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 04 · Ch04-05 NumPy 数值计算基础</strong></td>
+                <td><span class="star-badge s4">★★★★☆</span></td>
+                <td>ndarray vs list、布尔/花式索引、视图与副本、<strong>广播机制</strong>、axis=0/1、argsort 联动排名</td>
+                <td>术语解释、简答、大题指标衍生</td>
+                <td><button class="btn-outline" type="button" data-jump-unit="4">进入第4章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 05 · Ch06 Pandas 数据分析与统计检验</strong></td>
+                <td><span class="star-badge s5">★★★★★ 最高</span></td>
+                <td>DataFrame与行列标签、Excel/CSV读写、数据清洗、concat/merge/join拼接、groupby/pivot_table、<strong>scipy/sklearn统计与建模</strong></td>
+                <td>全题型覆盖、<strong>大题清洗与分析中枢</strong></td>
+                <td><button class="btn-outline" type="button" data-jump-unit="5">🔥 必攻第5章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 06 · Ch07 Matplotlib 数据可视化编程</strong></td>
+                <td><span class="star-badge s4">★★★★☆</span></td>
+                <td>数据可视化概念、Figure/Axes四层架构、中文与负号配置、直方图/雷达图/箱型图等 13 类图表 API 与选型</td>
+                <td>术语解释、简答、大题可视化</td>
+                <td><button class="btn-outline" type="button" data-jump-unit="6">进入第6章</button></td>
+              </tr>
+              <tr>
+                <td><strong>Unit 07 · Ch08 PyEcharts、Excel 与 60 分大题</strong></td>
+                <td><span class="star-badge s5">★★★★★ 决胜</span></td>
+                <td>PyEcharts 链式调用与全局/系列配置项、漏斗/词云/仪表盘/K线、Excel透视表、<strong>60分案例五步模板</strong></td>
+                <td>简答、<strong>60分案例压轴总装</strong></td>
+                <td><button class="btn-outline" type="button" data-jump-unit="7">🏆 必攻第7章</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pitfalls -->
+    <section class="section" id="section-pitfalls">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>四、30 分精细伪代码红线与考场避坑清单</h2>
+          <span class="star-badge s5">★★★★★ 致命红线</span>
+        </div>
+        <div class="callout warn">
+          <div class="callout-title">⚠️ 老师录音明确警告：绝对不能把“功能说明”当“伪代码”！</div>
+          <p><strong>错误示范（0–5 分）</strong>：“第1步：编写爬虫程序从电商网页提取商品数据；第2步：清洗数据；第3步：分析画图。”——这叫功能说明，不叫伪代码！</p>
+          <p><strong>满分示范（25–30 分）</strong>：必须带顺序行号（1, 2, 3...），细化到<strong>建立连接/配置 headers → 获取网页源代码或 JSON → 编写正则/BS4/XPath 提取具体字段 → 循环翻页与清洗过滤 → Numpy/Pandas/scipy/sklearn 分析建模 → matplotlib/pyecharts 绘图配置输出</strong>（允许“关键 Python 语句 + 中文逻辑”混合表达，或规范流程图表达）。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>高危失分点</th>
+                <th>常见错误写法</th>
+                <th>正确拿满分做法（官方提纲 + 录音口径）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第(2)问：流程图缺核心环节</strong></td>
+                <td>只画“爬虫 → 分析 → 画图”3 步，漏掉清洗或存储</td>
+                <td>严格按官方提纲补齐 5 环节：<strong>数据获取 → 数据清洗 → 数据存储 → 数据分析处理 → 数据分析结果可视化</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>第(3)问：数据结构漏类型</strong></td>
+                <td>只写“商品表包含名称、价格、销量”</td>
+                <td>按简易规范写明<strong>实体名(具体数据项[数据类型], ...)</strong>（整数型/实数型/字符型/日期型）；相同阶段可写“同某阶段”避免重复抄写。</td>
+              </tr>
+              <tr>
+                <td><strong>第(4)问：无行号、太笼统</strong></td>
+                <td>写一段散文描述系统功能，不提具体库和方法</td>
+                <td>按 4 大子阶段分节，使用 <code>1. 2. 3. ...</code> 逐行编号，写出 <code>requests.get</code> / 正则 / <code>dropna</code> / <code>groupby</code> / <code>scipy/sklearn</code> / <code>matplotlib/pyecharts</code> 关键逻辑。</td>
+              </tr>
+              <tr>
+                <td><strong>第(5)问：空喊口号不扣假设</strong></td>
+                <td>“企业要加强数据分析，提升管理水平”</td>
+                <td>考试无真实运行结果，必须用<strong>“假设分析发现……，则可采取……措施，以解决第(1)问中的……管理问题”</strong>的设想闭环写法！</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Templates -->
+    <section class="section" id="section-templates">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>五、期末 60 分商业案例大题“五步满分答题模板”</h2>
+          <span class="star-badge s5">★★★★★ 直接套用</span>
+        </div>
+        <ol>
+          <li><strong>任务 1：描述要解决的管理问题（6 分）</strong>：紧扣题干痛点，按“现状/现象 + 影响因素/差异对比 + 预测/优化决策”提炼 <strong>3–5 条具体、可量化</strong>的管理问题（避免泛泛而谈）。</li>
+          <li><strong>任务 2：设计数据处理逻辑流程图（8 分）</strong>：先画标准方框流程图，<strong>必须完整包含官方提纲指定的 5 大核心环节</strong>：
+            <div class="flow-chain" style="margin:8px 0;">
+              <span class="flow-step">数据获取</span><span class="flow-arrow">→</span>
+              <span class="flow-step">数据清洗</span><span class="flow-arrow">→</span>
+              <span class="flow-step">数据存储</span><span class="flow-arrow">→</span>
+              <span class="flow-step">数据分析处理</span><span class="flow-arrow">→</span>
+              <span class="flow-step">数据分析结果可视化</span>
+            </div>
+            再逐环节用 2–3 句话说明各阶段的输入、核心处理动作与输出结果。
+          </li>
+          <li><strong>任务 3：设计各阶段基本数据结构（8 分）</strong>：按官方提纲推荐的简易方式 <code>某数据(具体数据项[数据类型], ...)</code> 分阶段列出；重点突出“获取阶段（原始字符串）→ 清洗阶段（去重/数值化/新增衍生指标）→ 存储阶段（同清洗阶段，可注明避免重复抄写）→ 分析结果阶段（分组汇总表/相关矩阵/模型系数表）”的演进变化。</li>
+          <li><strong>任务 4：主要环节编程逻辑（30 分，四大子阶段 + 四种合法写法）</strong>：
+            <ul>
+              <li><strong>① 数据获取阶段</strong>：编写本项目网络爬虫编程逻辑（配置 <code>headers</code>、<code>requests.get/post</code>、状态码校验、<code>re/BS4/XPath</code> 或 <code>response.json()</code> 解析、循环翻页与延时）；</li>
+              <li><strong>② 数据清洗与保存阶段</strong>：编写数据清洗逻辑（<code>drop_duplicates</code>、<code>dropna/fillna</code>、异常值过滤、类型转换与特征衍生）与保存方法（<code>to_csv/to_excel</code> 或 <code>sqlite3/pymysql</code> 事务入库）；</li>
+              <li><strong>③ 数据处理与分析阶段</strong>：综合利用 <strong><code>Numpy</code>、<code>Pandas</code>、<code>sklearn</code>、<code>scipy</code></strong> 等工具（如 <code>groupby/pivot_table</code> 聚合、<code>scipy.stats</code> 相关性/t检验/方差分析、<code>sklearn</code> 回归/聚类/分类建模）；</li>
+              <li><strong>④ 数据可视化阶段</strong>：综合利用 <strong><code>matplotlib</code> 与 <code>pyecharts</code></strong> 等工具（配置中文与负号、绘制柱形/折线/箱型/散点/雷达/词云/漏斗图，设置标题图例与 <code>plt.savefig()</code> / <code>.render()</code> 输出）。</li>
+            </ul>
+            <p style="margin-top:8px;"><strong>【官方明确允许的 4 种合法书写方式】</strong>：（1）直接写 <strong>Python 代码</strong>；（2）编写<strong>顺序行号的文字描述</strong>（伪代码思路）；（3）<strong>部分 Python 代码 + 部分文字说明</strong>混合表达（强烈推荐！）；（4）采用<strong>流程图</strong>方式表达编程逻辑。</p>
+          </li>
+          <li><strong>任务 5：基于设想结果的管理方案（8 分）</strong>：与任务 1 的 3–5 个管理问题<strong>一一对应</strong>，每条按“【设想分析发现】→【具体业务举措】→【预期管理效果】”闭环作答。</li>
+        </ol>
+        <div class="callout tip">
+          <div class="callout-title">💡 配套实战演练 &amp; 全面复习提醒</div>
+          <p>官方复习提纲是重点考察范围但非全部，请结合全书 7 章系统巩固；想要直接刷 5 套带完整标准答案、流程图与精细伪代码示范的闭卷模拟卷，请点击侧栏进入 <strong>📄 模拟卷、讲义与打印资料中心</strong>！</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Summary Doc -->
+    <section class="section" id="section-summary-doc">
+      <div class="card kp-card" data-stars="5">
+        <div class="card-header">
+          <h2>六、12-04 考前辅导核心纪要（结构化提炼）</h2>
+          <span class="star-badge s5">★★★★★ 权威口径</span>
+        </div>
+        <ul>
+          <li><strong>考试性质</strong>：闭卷笔试，不带电脑，不要求死背全部 Python 代码。</li>
+          <li><strong>分值结构</strong>：术语解释 20 分（约 5 题）+ 简答题 20 分 + 商业案例设计大题 60 分（其中编程逻辑/伪代码占 30 分，其余 4 问合计 30 分）。</li>
+          <li><strong>案例题出题方式</strong>：给定一个互联网商业或发展型企业的详细案例背景与详尽数据情况，由考生担任数据分析项目设计开发负责人，依次完成 5 项任务。</li>
+          <li><strong>数据结构写作技巧</strong>：像 <code>产品数据(产品编号[字符型], 产品名称[字符型], 产品价格[实数型])</code> 这样明确写出实体、数据项和类型；相同阶段直接注明“同某阶段”避免重复抄写，有转换变化的阶段（如分析阶段）必须详细写明新结构。</li>
+          <li><strong>编程逻辑四种合法形式（结合官方复习提纲）</strong>：① 直接写完整 Python 代码；② <strong>带顺序行号（1,2,3...）的精细伪代码</strong>（有代码的实质、无代码的外壳，必须细化到连接服务器、取源码、建正则表达式等代码级逻辑）；③ <strong>部分关键 Python 代码 + 部分中文逻辑说明</strong>混合表达（强烈推荐！）；④ <strong>流程图</strong>方式表达编程逻辑。</li>
+          <li><strong>最后一问本质</strong>：因为考试没有跑出真实数据结果，所以是<strong>基于设想分析结果</strong>提出解决已设定管理问题的可行方案。</li>
+          <li><strong>终极备考建议</strong>：认真独立完成综合大作业（短视频平台/全链路数据分析），把采集→清洗→存储→分析→可视化全过程真正跑通吃透。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 6: Raw Transcript -->
+    <section class="section" id="section-raw-doc">
+      <div class="card kp-card" data-stars="4">
+        <div class="card-header">
+          <h2>七、12-04 课堂录音原声实录（一字未删，随时核对原话）</h2>
+          <span class="star-badge s4">🎙️ 原始依据</span>
+        </div>
+        <div class="raw-transcript">
+          <h3>12-04 数据分析期末考题型与大作业安排</h3>
+        <p>就不给大家了，你们就记一下要点啊。啊首先我们的考试是闭卷的啊，是闭卷的。第一道题呢是是名词解释，啊，第一道题是名词解释，一共 20 分，啊，就从这里面选，就是。五个左右的词语来这个解释啊，那么这些内容都是我们这一批学过的内容啊，对。好，那么第二题呢是简答题，就是20分。</p>
+        <p>大力士目标这个样子。好吧。好，那么其这些内容也是我们课程里面全部都讲过的啊。关键是最后一道题啊。互联网的商业的背景，或者是一个这样发展公司的一个案例的背景，会详细的描述啊那个案例的。那个详细情况，尤其是这个案例的数据情况，在考试题里面会进行非常啊详尽的这个说明啊，说明。啊，所以这件事我会给你一个呃。</p>
+        <p>呃，一个给定某一个特定商业领域的数据分析的案例背景的表述。然后假设由你来负责这个数据分析项目设计开发工作啊，然后你要完成下面的这个任务。下面这个任务。 OK。好，那么第一个任务呢，就是描述该数据分析项目要解决的管理问题，就是你要把这个问题提炼出来。列出来，这样你才有目标，对不对？</p>
+        <p>第二，设计该数据分析项目的数据处理逻辑的流程。那么它其实就是这几个核心环节，明白？但是你们在考试的时候，要对每个环节做出做出说明。啊，你可以画个流程图，再加上每一步的说明，啊，说明。对吧，你要把这个逻辑说清楚啊，说清楚。然后第三，设计数据处理流程中各阶段的基本数据结构。</p>
+        <p>结构，你看，比如说某某数据，比如说是，啊，产品数据，这是一个数据吧。括号里面有产品编号、产品代码、产品名称、产品型号，对不对？产品价格。等等等等，它就叫数据项，数据项。然后每个数据项呢，要说明它是什么类型，整数型的、实数型的、字符型的。啊，那么这是一个数据，再比如说呃客户数据，那不是另外一个数据了吗？</p>
+        <p>你又要重新去，好，那么同样是这个数据，它在数据获取阶段，数据的构成。跟在最后数据分析阶段数据的详细过程是不是不一样的，中间会经过很多次转换的，所以我要求同学们是把每一步获取、清洗、存储。分析处理结果，就是到每个阶段对应的数据结构要进行详细而准确的描述。OK，好，如果说呃这个步骤一，步。</p>
+        <p>步骤一跟步骤二，它的数据结构比如完全是相同的，你就说本阶段的数据结构同数据获取阶段就可以了啊。就如果完全重复的，你不用再写一遍啊，不用再写一遍。啊，那么如果是部分重复的呢，比如数据存储，它其实跟这个也差不多，对吧？你只需要写同什么什么步骤就行。OK， 好，那如果说是数据分析阶段，它可能就不太一样了，数据结构就有区别了，那你要详细的说明白，对。</p>
+        <p>好，这就是数据结构的表达问题，表达问题。 OK。好，然后第四个问题，描述出具体处理流程中主要环节的编程逻辑。啊，这个阶段是重中之重，我们这60分里面，这一步就要占30分啊，占30分。好，一个一个念，我就不说了啊，这些都得都得说啊，都得说。好，但是我们可能有疑问，你说，你要说我们要不要带电脑考试呢？</p>
+        <p>当然不需要，对不对？不需要。那既然不需要，你说我考试的时候不可能把 Python 代码全写出来呀。那个天才也背不下来啊，对不对？背不下来。所以你可以考虑直接写Python代码，但是我觉得大家应该是写不下来，写不下来。那怎么办呢？用第二种方法。就是可以使用编写顺序行号的文字描述来说处理逻辑，也就是伪代码。就它等于是代码，但是又不是真正的代码。</p>
+        <p>就是用文字加上一些词语来描述的，然后你变成1234567，一行一行的，两行的，对不对？就是用简洁明了，呃，简明扼要的。文字叙述，你写代码的时候，每一步它是要做，这叫伪代码，有代码的实质，没有代码的样子。你看，这个方式足以让我们在考试的没有电脑的情况之下，把你的想法写出来。对吧？你比如说你的爬虫部分，你。</p>
+        <p>你自己都不会写爬虫，连爬虫的原理都不知道，连爬虫的原理都不知道，你的伪代码你也是写不出来的。对，你也是写不出来的。好，但是你一旦完全懂了，我们写一个爬虫的那些关键的处理逻辑。你即便记不住这个 Python 代码怎么写，但是你的伪代码是一定可以写出来的。好，那么写伪代码的时候，请一定记住哈，要足够的细致，因为它什么？它是等价于你的代码的，只是你写的方式不同。</p>
+        <p>啊，如果你写的很笼统，你说啊这个地方就是写一个从网页上提数据，那这是不行的，这是不行的，那就不是伪代码，那是功能说明啊，对不对？你这句话要说明什么呢？你说我要建立跟服务器的连接，对吧？然后呢我要获取我们的网页源代码，然后我要这句是什么？我我建立建建立这个正则表达式。</p>
+        <p>把这段表达式的逻辑要写出来，要到这个级别才算是伪代码啊，伪代码。我我这点要说清楚啊，清楚。好，再换个思路，可部分Python代码，部分文字说明，也可以表达。你说你写防守的时候，你就知道最关键其实就是这几句，对吧？这几句，就这几句是最关键的。那么那几句你可以写成 Python 代码。</p>
+        <p>然后那些不是很关键的步骤呢，就写中文代码。也可以啊。总而言之，大家知道，我我们在回答问题的时候，老师关注的是什么？关键是你懂什么呢？你懂了这个编程的逻辑，考试的时候并不需要你死记硬背把代码写出来。是吧？好了，这就是我们这道题的方式啊，方式。这是这这一道不就30个了哈，那前面全部加起来和最后一道加起来也就30个。</p>
+        <p>好，最后一道题。根据本项目的数据分析，你回答我们可以如何解决已设定的管理问题。因为你并没有得到数据分析的结果，所以你只能想象，就说你认为基于这样的分析，我可以这样来解决问题。就不是真实的啊，你已经得出数据分析结果了，而是你说可以怎么解决。所以是设想当中的方案，而不是真正已经有数据结果了。</p>
+        <p>这是我们案例的分析。所以咱们这个期末考试说简单呢，的确是简单。那么前两道题就40分，你只要认真一点，那就那就是满分了，对不对？你肯定就拿到手了。怎么样你都比较容易饥渴饥渴。但是你要说简单它也不简单，为什么？因为最后这道题它是考你的水平的。你怎么复习也不管用。你最好什么，你认认真真把我们这回作业认真做完，那比什么复习都管用啊，对不对？好吧，这就是我们的这个。</p>
+        <p>呃，复习提纲都下来了哈，好，就关了哈。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../unit.js"></script>
+  <script>
+    document.querySelectorAll('[data-jump-unit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.jumpUnit;
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'strategy-jump', unitId: id }, '*');
+        } else {
+          location.href = id + '.html';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

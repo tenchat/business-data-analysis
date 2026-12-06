@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第1章（下）函数、文件操作、异常与数据库</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="2">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 02 · Ch01 下</span>
+        <span class="hero-star-pill s5">★★★★★ 存储必考</span>
+      </div>
+      <h1>第1章（下）函数、文件操作、异常与数据库</h1>
+      <div class="hero-tags"><span class="hero-tag">⚙️ 函数封装与作用域</span>
+        <span class="hero-tag">📁 文件读写与JSON/CSV</span>
+        <span class="hero-tag">🛡️ 异常处理机制</span>
+        <span class="hero-tag">🗄️ DB-API五步入库</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">⚙️ 函数与作用域</button>
+<button class="nav-tab" type="button" data-target="tab3">📁 文件操作与序列化</button>
+<button class="nav-tab" type="button" data-target="tab4">🛡️ 异常与数据库入库</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card">
+  <div class="card-header">
+    <h2>全章知识框架导图</h2>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  R[&quot;第1章（下）函数、文件、异常与数据库&quot;]:::root
+  R --&gt; M1[&quot;⚙️ 函数与作用域 ★★★★&quot;]:::s4
+  R --&gt; M2[&quot;📁 文件操作与序列化 ★★★★★&quot;]:::s5
+  R --&gt; M3[&quot;🛡️ 异常处理机制 ★★★★&quot;]:::s4
+  R --&gt; M4[&quot;🗄️ 数据库与DB-API ★★★★★&quot;]:::s5
+
+  M1 --&gt; M1a[&quot;参数传递与可变/不可变&quot;]:::s4
+  M1 --&gt; M1b[&quot;*args / **kwargs 与 LEGB&quot;]:::s4
+  M1 --&gt; M1c[&quot;lambda 与 map/filter/reduce&quot;]:::s3
+
+  M2 --&gt; M2a[&quot;open()模式表与with上下文&quot;]:::s5
+  M2 --&gt; M2b[&quot;大文件逐行读写与seek指针&quot;]:::s5
+  M2 --&gt; M2c[&quot;CSV / JSON / Pickle 序列化&quot;]:::s5
+
+  M3 --&gt; M3a[&quot;try-except-else-finally&quot;]:::s4
+  M3 --&gt; M3b[&quot;raise / assert / 自定义异常&quot;]:::s3
+
+  M4 --&gt; M4a[&quot;SQL CRUD 核心语句&quot;]:::s4
+  M4 --&gt; M4b[&quot;DB-API五步标准流程&quot;]:::s5
+  M4 --&gt; M4c[&quot;事务commit/rollback与防注入&quot;]:::s5
+
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章是从“语法片段”迈向“完整商务数据分析系统”的关键桥梁，直接支撑期末 <strong>60 分商业案例分析与系统设计大题</strong>（其中编程逻辑/伪代码占 30 分）的三大核心得分环节：<strong>模块化函数封装</strong>、<strong>数据持久化存储（文件/数据库）</strong>与<strong>程序健壮性（异常处理与事务回滚）</strong>。点击右上角 <strong><code class="inline-code">🧠 默写模式</code></strong> 可隐去所有加粗关键词自测背诵。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>本章模块考情权重表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>核心模块</th><th>高频考点</th><th>常见考察题型</th><th>重要星级</th></tr></thead><tbody><tr><td><strong>1. Python 函数</strong></td><td>参数传递机制、<code class="inline-code">*args</code>/<code class="inline-code">**kwargs</code>、LEGB 作用域、<code class="inline-code">lambda</code> 与 <code class="inline-code">map</code>/<code class="inline-code">filter</code>/<code class="inline-code">sort</code></td><td>名词解释、简答题、案例大题模块封装</td><td>★★★★</td></tr><tr><td><strong>2. 文件与序列化</strong></td><td>文本与二进制区别、编解码、<code class="inline-code">open()</code> 模式表、<code class="inline-code">with</code> 机制、逐行读取、CSV/JSON/<code class="inline-code">pickle</code></td><td><strong>超高频</strong>：名词解释、简答题、案例大题读写</td><td>★★★★★</td></tr><tr><td><strong>3. 异常处理</strong></td><td><code class="inline-code">try-except-else-finally</code> 执行逻辑、<code class="inline-code">raise</code>/<code class="inline-code">assert</code>、自定义异常类与日志记录</td><td>简答题、案例大题容错与日志持久化</td><td>★★★★</td></tr><tr><td><strong>4. 数据库操作</strong></td><td>关系型/非关系型数据库、SQL CRUD、<strong>DB-API 五步流程</strong>、<code class="inline-code">commit</code>/<code class="inline-code">rollback</code>、占位符防注入</td><td><strong>超高频</strong>：名词解释、简答题、大题必考入库代码</td><td>★★★★★</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：函数定义、返回值与参数传递</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 函数的核心价值与返回值机制</h4>
+<ol>
+<li><strong>核心价值</strong>：<strong>任务分解</strong>（将复杂任务抽象为独立通用模块）与<strong>代码重用</strong>（一次编写、多处调用，减少冗余并提升可维护性）。</li>
+<li><strong>函数对象</strong>：运行 <code class="inline-code">def</code> 语句后创建 <code class="inline-code">&lt;class 'function'&gt;</code> 对象；执行到 <code class="inline-code">return</code> 立即结束并返回调用处。</li>
+<li><strong>默认与多返回值</strong>：函数体无 <code class="inline-code">return</code> 时默认隐式返回 <strong><code class="inline-code">None</code></strong>；<code class="inline-code">return a, b, c</code> 本质返回一个<strong>元组（tuple）</strong>，调用处可直接解包接收。</li>
+</ol>
+<h4>2. 可变类型 vs 不可变类型参数传递（高频简答）</h4>
+<ul>
+<li><strong>传递本质</strong>：调用函数时，实参自动<strong>赋值</strong>给形参变量。</li>
+<li><strong>不可变类型</strong>（<code class="inline-code">int</code>、<code class="inline-code">float</code>、<code class="inline-code">str</code>、<code class="inline-code">tuple</code>）：函数内部对形参重新赋值，<strong>不会影响</strong>外部实参原值。</li>
+<li><strong>可变类型</strong>（<code class="inline-code">list</code>、<code class="inline-code">dict</code>、<code class="inline-code">set</code>）：函数内部原地修改形参元素，<strong>会同步改变</strong>外部实参。</li>
+<li><strong>防护方法</strong>：调用时显式传入实参副本，如 <code class="inline-code">func(my_list.copy())</code> 或切片 <code class="inline-code">func(my_list[:])</code>。</li>
+</ul>
+<h4>3. 五大参数机制与解包汇总表</h4>
+<div class="table-wrap"><table><thead><tr><th>参数类型</th><th>语法形式</th><th>所属阶段</th><th>核心机制与内部类型</th></tr></thead><tbody><tr><td><strong>位置参数</strong></td><td><code class="inline-code">myMinus(10, 8)</code></td><td>调用时</td><td>默认方式，按从左到右顺序依次赋值</td></tr><tr><td><strong>关键字参数</strong></td><td><code class="inline-code">myMinus(num2=8, num1=10)</code></td><td>调用时</td><td><code class="inline-code">name=value</code> 形式，起<strong>数据标签</strong>作用，与定义顺序无关</td></tr><tr><td><strong>默认参数</strong></td><td><code class="inline-code">def myMod(x, y=2):</code></td><td>定义时</td><td>未传参时启用默认值，使该参数变为可选</td></tr><tr><td><strong>可变位置参数</strong></td><td><code class="inline-code">def priceAvg(*prices):</code></td><td>定义时</td><td>单星号 <code class="inline-code">*</code> 收集任意数量位置参数打包为<strong>元组（tuple）</strong></td></tr><tr><td><strong>可变关键字参数</strong></td><td><code class="inline-code">def empInfo(**info):</code></td><td>定义时</td><td>双星号 <code class="inline-code"><strong></code> 收集任意数量关键字参数打包为</strong>字典（dict）**</td></tr><tr><td><strong>解包参数</strong></td><td><code class="inline-code">func(*lst)</code> / <code class="inline-code">func(**dic)</code></td><td>调用时</td><td><code class="inline-code">*</code> 将列表/元组解包为位置参数；<code class="inline-code">**</code> 将字典解包为关键字参数</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：定义函数时，<strong>默认参数必须放在非默认参数之后</strong>；同时混用多种参数时，严格遵守顺序：**普通位置参数 → <code class="inline-code">*args</code> → 默认/关键字参数 → <code class="inline-code"><strong>kwargs</code></strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点二：变量作用域、LEGB 规则与 <code class="inline-code">global</code></h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ol>
+<li><strong>局部变量（Local）</strong>：在函数体内首次赋值创建，仅在函数体内可见，函数执行结束后销毁；外部访问触发 <code class="inline-code">NameError</code>。</li>
+<li><strong>全局变量（Global）</strong>：在所有函数之外创建，作用范围为<strong>单个文件</strong>。</li>
+<li><strong>同名隐藏规则</strong>：函数内定义与全局变量同名的局部变量时，局部作用域内全局变量被<strong>暂时隐藏</strong>，不会修改外部全局变量。</li>
+<li><strong><code class="inline-code">global</code> 与 <code class="inline-code">nonlocal</code></strong>：</li>
+<ul>
+<li><strong><code class="inline-code">global</code></strong>：在函数体开头声明引用全局作用域变量，允许在函数内修改全局变量。</li>
+<li><strong><code class="inline-code">nonlocal</code></strong>：用于嵌套函数内部，声明修改外层函数（Enclosing）中的非全局变量。</li>
+</ul>
+<li><strong>LEGB 变量查找顺序</strong>：Python 严格按 <strong>L（Local 局部）→ E（Enclosing 嵌套外层函数）→ G（Global 全局）→ B（Built-in 内置）</strong> 依次向上查找。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：函数内仅<strong>读取</strong>全局变量无需 <code class="inline-code">global</code>；一旦在函数内进行<strong>赋值</strong>，Python 会将其视为新局部变量，若先读后赋值则会抛出 <code class="inline-code">UnboundLocalError</code>。工程上应优先通过<strong>形参和返回值</strong>通信，避免滥用全局变量破坏函数独立性。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：匿名函数 <code class="inline-code">lambda</code> 与高阶函数</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>匿名函数定义</strong>：<code class="inline-code">lambda &lt;args&gt;: &lt;expression&gt;</code>。它是一个<strong>表达式</strong>（而非 <code class="inline-code">def</code> 语句），函数体只能包含<strong>单个表达式</strong>，类型为 <code class="inline-code">&lt;class 'function'&gt;</code>。</li>
+<li><strong>四大高频高阶应用场景</strong>：</li>
+<ol>
+<li><strong>自定义排序 <code class="inline-code">sort()</code></strong>：<code class="inline-code">stock_list.sort(key=lambda x: x[1])</code>，<em>如按二维股票列表第 2 列涨跌幅升序排序</em>。</li>
+<li><strong>映射函数 <code class="inline-code">map(func, iterable)</code></strong>：对序列每个元素做统一变换（如 <code class="inline-code">map(lambda x: [x[0], float(x[1])], stocks)</code>）。</li>
+<li><strong>过滤函数 <code class="inline-code">filter(func, iterable)</code></strong>：按条件筛选保留返回 <code class="inline-code">True</code> 的元素（如 <code class="inline-code">filter(lambda x: x[1] &gt; 0, stocks)</code>）。</li>
+<li><strong>累积聚合 <code class="inline-code">functools.reduce(func, iterable)</code></strong>：对序列元素依次做二元累积聚合计算（如连乘、连加）。</li>
+</ol>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：在 Python 3 中，<code class="inline-code">map()</code> 和 <code class="inline-code">filter()</code> 返回的是<strong>惰性迭代器对象</strong>（<code class="inline-code">&lt;class 'map'&gt;</code> / <code class="inline-code">&lt;class 'filter'&gt;</code>），而非列表；直接打印无法看到内容，必须用 <strong><code class="inline-code">list(...)</code></strong> 转换或通过 <code class="inline-code">for</code> 循环遍历。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：路径、<code class="inline-code">os.path</code> 与字符编码</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 路径概念与 <code class="inline-code">os</code> / <code class="inline-code">os.path</code> 常用方法</h4>
+<ul>
+<li><strong>绝对路径</strong>：从文件系统根目录开始的完整路径（如 <code class="inline-code">C:\data\sales.csv</code> 或 <code class="inline-code">/Users/data/sales.csv</code>）。</li>
+<li><strong>相对路径</strong>：从<strong>当前工作目录</strong>开始的相对位置描述（如 <code class="inline-code">data/sales/2020_01.csv</code>）。</li>
+<li><strong>核心目录与路径方法</strong>：</li>
+<ol>
+<li><strong><code class="inline-code">os.getcwd()</code></strong>：获取当前工作目录。</li>
+<li><strong><code class="inline-code">os.listdir(path=None)</code></strong>：返回指定目录下的所有文件与子目录名列表。</li>
+<li><strong><code class="inline-code">os.path.exists(path)</code></strong>：检验文件或目录是否存在，返回布尔值 <code class="inline-code">True</code>/<code class="inline-code">False</code>。</li>
+<li><strong><code class="inline-code">os.path.join(dir, filename)</code></strong>：<strong>跨平台智能拼接路径</strong>，彻底规避操作系统分隔符差异。</li>
+</ol>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：Windows 使用<strong>反斜杠 <code class="inline-code">\</code></strong>（字符串中写 <code class="inline-code">'\\'</code> 或原始字符串 <code class="inline-code">r'C:\data'</code>），Mac OS / Linux 使用<strong>正斜杠 <code class="inline-code">/</code></strong>。编写跨平台数据分析脚本时务必统一使用 <strong><code class="inline-code">os.path.join()</code></strong>。</p></div>
+<h4>2. 文本文件 vs 二进制文件与编解码</h4>
+<ul>
+<li><strong>本质区别</strong>：磁盘底层均以二进制存储；<strong>文本文件有统一字符编码</strong>（读取自动解码为 <code class="inline-code">str</code>，写入自动编码为字节），<strong>二进制文件没有统一字符编码</strong>（如 PDF、图像、Word、<code class="inline-code">.pkl</code>）。</li>
+<li><strong>字符集与编解码</strong>：</li>
+<ul>
+<li><strong>Unicode</strong>：为全球所有语言字符分配唯一码位（<code class="inline-code">ord('你') -&gt; 20320</code>，<code class="inline-code">chr(97) -&gt; 'a'</code>）；ASCII 仅占 0~127。</li>
+<li><strong>编码（Encode）</strong>：Unicode 字符 → 特定规则（UTF-8 / GBK）的原始字节序列。</li>
+<li><strong>解码（Decode）</strong>：原始字节序列 → Unicode 字符串。</li>
+<li><strong>乱码根因</strong>：Mac/Linux 默认 <code class="inline-code">utf-8</code>，中文 Windows 默认 <code class="inline-code">gbk</code>；<code class="inline-code">open()</code> 未显式指定与文件一致的 <code class="inline-code">encoding</code> 会触发 <strong><code class="inline-code">UnicodeDecodeError</code></strong> 或乱码。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：<code class="inline-code">open</code> 模式表、<code class="inline-code">with</code> 与文件读写指针</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 标准三步与 <code class="inline-code">open()</code> 模式全表</h4>
+<p>文件操作三步：<strong>① <code class="inline-code">open()</code> 获取文件对象 → ② <code class="inline-code">read()</code>/<code class="inline-code">write()</code> 读写 → ③ <code class="inline-code">close()</code> 释放资源</strong>。原型为 <code class="inline-code">open(file, mode='r', encoding=None)</code>（默认 <code class="inline-code">'rt'</code>）。</p>
+<div class="table-wrap"><table><thead><tr><th>模式字符</th><th>含义</th><th>文件不存在时</th><th>文件已存在时</th></tr></thead><tbody><tr><td><strong><code class="inline-code">r</code></strong></td><td>只读（默认）</td><td>抛出 <code class="inline-code">FileNotFoundError</code></td><td>从文件开头读取</td></tr><tr><td><strong><code class="inline-code">w</code></strong></td><td><strong>覆盖写入</strong></td><td>自动创建新文件</td><td><strong>立即清空原内容</strong>后从头写入</td></tr><tr><td><strong><code class="inline-code">x</code></strong></td><td>独占创建写入</td><td>创建新文件并写入</td><td>抛出 <code class="inline-code">FileExistsError</code>（防误覆盖）</td></tr><tr><td><strong><code class="inline-code">a</code></strong></td><td><strong>追加写入</strong></td><td>自动创建新文件</td><td>保留原内容，指针置于<strong>文件末尾</strong>追加</td></tr><tr><td><strong><code class="inline-code">t</code></strong></td><td>文本模式（默认）</td><td>配合 <code class="inline-code">r/w/a/x</code> 使用</td><td>自动编解码为 <code class="inline-code">str</code></td></tr><tr><td><strong><code class="inline-code">b</code></strong></td><td>二进制模式</td><td>配合 <code class="inline-code">r/w/a</code> 使用（如 <code class="inline-code">rb</code>/<code class="inline-code">wb</code>）</td><td>直接读写 <code class="inline-code">bytes</code>，<strong>禁止传 <code class="inline-code">encoding</code></strong></td></tr><tr><td><strong><code class="inline-code">+</code></strong></td><td>读写更新模式</td><td>组合使用（<code class="inline-code">r+</code>/<code class="inline-code">w+</code>/<code class="inline-code">a+</code>）</td><td>同时支持读和写</td></tr></tbody></table></div>
+<h4>2. <code class="inline-code">with</code> 上下文管理与大文件读写最佳实践</h4>
+<pre class="ascii-diagram">with open(&#x27;sales.txt&#x27;, &#x27;r&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+    for line in f:
+        record = line.rstrip().split(&#x27;,&#x27;)</pre>
+<ol>
+<li><strong><code class="inline-code">with</code> 上下文管理核心优势</strong>：确保无论代码块内<strong>是否发生异常</strong>，退出 <code class="inline-code">with</code> 块时都会<strong>自动调用 <code class="inline-code">close()</code> 释放文件句柄</strong>，防止数据丢失或句柄泄漏。</li>
+<li><strong>大文件读取推荐 <code class="inline-code">for line in f:</code></strong>：文件对象是可迭代对象，逐行读取不一次性加载全文件进内存，<strong>极大减轻内存压力</strong>；对比之下，<code class="inline-code">f.read()</code> 与 <code class="inline-code">f.readlines()</code> 会一次性读入全部内容，处理 GB 级商业日志极易<strong>内存溢出（OOM）</strong>。</li>
+<li><strong>写入方法</strong>：<code class="inline-code">f.write(text)</code> 返回写入字符数；<code class="inline-code">f.writelines(lines)</code> 写入字符串列表，<strong>两者均不会自动添加换行符 <code class="inline-code">\n</code></strong>。</li>
+<li><strong>文件指针控制</strong>：读取至文件尾部触发 <strong>EOF</strong>；<strong><code class="inline-code">f.seek(0)</code></strong> 将指针移回文件开头以便重新读取，<strong><code class="inline-code">f.tell()</code></strong> 返回当前指针偏移量。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：<code class="inline-code">'w'</code> 模式会立刻清空原文件，记录日志必须用 <strong><code class="inline-code">'a'</code></strong> 模式；二进制模式（<code class="inline-code">'rb'</code>/<code class="inline-code">'wb'</code>）<strong>绝对不能传入 <code class="inline-code">encoding</code> 参数</strong>，否则报 <code class="inline-code">ValueError</code>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：CSV、JSON 与 Pickle 序列化对比</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>存储格式</th><th>本质类型</th><th>核心读写语法</th><th>核心特点与适用场景</th></tr></thead><tbody><tr><td><strong>CSV</strong></td><td>纯文本二维表</td><td><code class="inline-code">line.rstrip().split(',')</code> / <code class="inline-code">csv</code> / <code class="inline-code">pandas.read_csv()</code></td><td>按行逗号分隔，首行常为标题；通用性强，适合<strong>表格型商业数据</strong>导入导出</td></tr><tr><td><strong>JSON</strong></td><td><strong>跨语言文本</strong></td><td><code class="inline-code">json.dumps(obj, ensure_ascii=False)</code> / <code class="inline-code">json.loads(s)</code> / <code class="inline-code">dump</code> / <code class="inline-code">load</code></td><td>轻量级、语言无关，<code class="inline-code">[]</code> 表数组、<code class="inline-code">{}</code> 表对象；适合<strong>爬虫 API 数据交换与半结构化存储</strong></td></tr><tr><td><strong>Pickle</strong></td><td><strong>Python 二进制</strong></td><td><code class="inline-code">pickle.dump(obj, f)</code> / <code class="inline-code">pickle.load(f)</code>（须用 <code class="inline-code">wb</code>/<code class="inline-code">rb</code>）</td><td>可原样保存任意 Python 复杂对象（字典、模型等）；<strong>不跨语言、不可人工直读</strong></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：JSON 规范要求<strong>所有键名与字符串必须使用双引号 <code class="inline-code">""</code></strong>；保存或输出含中文的 JSON 时，务必设置 <strong><code class="inline-code">ensure_ascii=False</code></strong>，否则中文会被转义为 <code class="inline-code">\uXXXX</code>。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：<code class="inline-code">try-except-else-finally</code> 与自定义异常</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 完整异常处理结构与执行逻辑</h4>
+<pre class="ascii-diagram">try:
+    statements1                 # 可能引发异常的监控代码
+except (ValueError, IndexError) as err:
+    statements2                 # 捕获指定多种异常并绑定详情对象 err
+except Exception as err:
+    statements3                 # 兜底捕获其他常规异常（须放最后）
+else:
+    statements4                 # 仅当 try 块【未发生任何异常】时执行
+finally:
+    statements5                 # 【无论是否发生异常】都必然执行（资源清理）</pre>
+<ul>
+<li><strong>硬性语法规则</strong>：<code class="inline-code">try</code> 后<strong>至少须包含一个 <code class="inline-code">except</code> 或一个 <code class="inline-code">finally</code></strong>；各子句严格遵循 <strong><code class="inline-code">try → except → else → finally</code></strong> 顺序。</li>
+<li><strong>高频内置异常速查</strong>：<code class="inline-code">IndexError</code>（索引越界）、<code class="inline-code">KeyError</code>（字典键不存在）、<code class="inline-code">ValueError</code>（类型对但值非法如 <code class="inline-code">float('abc')</code>）、<code class="inline-code">TypeError</code>（类型不匹配）、<code class="inline-code">ZeroDivisionError</code>（除数为零）、<code class="inline-code">FileNotFoundError</code>（文件不存在）、<code class="inline-code">UnicodeDecodeError</code>（编码不匹配）、<code class="inline-code">NameError</code>（变量未定义）。</li>
+</ul>
+<h4>2. <code class="inline-code">raise</code>、<code class="inline-code">assert</code> 与自定义异常类</h4>
+<ol>
+<li><strong><code class="inline-code">raise</code> 主动抛异常</strong>：如 <code class="inline-code">raise ValueError("单价不能为负")</code>，可被外层 <code class="inline-code">try...except</code> 捕获。</li>
+<li><strong><code class="inline-code">assert</code> 断言语句</strong>：<code class="inline-code">assert condition, info</code>，条件为 <code class="inline-code">False</code> 时抛出 <code class="inline-code">AssertionError(info)</code>，常用于数据边界校验（如 <code class="inline-code">assert price &gt; 0, '价格必须大于0'</code>）。</li>
+<li><strong>自定义异常类</strong>：继承内置 <strong><code class="inline-code">Exception</code></strong> 类，在 <code class="inline-code">__init__</code> 中保存业务上下文并封装日志持久化方法：</li>
+</ol>
+<pre class="ascii-diagram">class DuplicateRecordError(Exception):
+    def __init__(self, code, name):
+        self.code = code
+        self.name = name
+    def write_log(self, log_path=&#x27;duplicatedStock.txt&#x27;):
+        with open(log_path, &#x27;a&#x27;, encoding=&#x27;utf-8&#x27;) as f:
+            f.write(f&quot;重复输入：{self.code} {self.name}\n&quot;)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点二：数据库概念与 SQL CRUD 速查</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ul>
+<li><strong>数据库（Database）</strong>：按特定数据结构组织、存储和管理数据的“电子化文件柜”，是<strong>有组织、可共享、统一管理</strong>的数据集合。</li>
+<li><strong>两类数据库</strong>：</li>
+<ul>
+<li><strong>关系型数据库（RDBMS）</strong>：基于二维表存储，用 SQL 操作，支持 <strong>ACID 事务</strong>（如 <strong>SQLite</strong>、<strong>MySQL</strong>、Oracle）。</li>
+<li><strong>非关系型数据库（NoSQL）</strong>：适合非结构化与高并发场景（如 MongoDB 文档型、Redis 键值型）。</li>
+</ul>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>操作类型</th><th>SQL 关键字</th><th>标准语句示例（股票表 <code class="inline-code">stocks</code>）</th></tr></thead><tbody><tr><td><strong>建表（DDL）</strong></td><td><code class="inline-code">CREATE TABLE</code></td><td><code class="inline-code">CREATE TABLE IF NOT EXISTS stocks (code VARCHAR(10) PRIMARY KEY, name VARCHAR(50), price REAL)</code></td></tr><tr><td><strong>增（Create）</strong></td><td><code class="inline-code">INSERT INTO</code></td><td><code class="inline-code">INSERT INTO stocks (code, name, price) VALUES (%s, %s, %s)</code></td></tr><tr><td><strong>查（Read）</strong></td><td><code class="inline-code">SELECT ... FROM ... WHERE</code></td><td><code class="inline-code">SELECT * FROM stocks WHERE code = %s</code></td></tr><tr><td><strong>改（Update）</strong></td><td><code class="inline-code">UPDATE ... SET ... WHERE</code></td><td><code class="inline-code">UPDATE stocks SET price = %s WHERE code = %s</code></td></tr><tr><td><strong>删（Delete）</strong></td><td><code class="inline-code">DELETE FROM ... WHERE</code></td><td><code class="inline-code">DELETE FROM stocks WHERE code = %s</code></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：DB-API 五步标准流程与事务入库模板</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart LR
+  S1[&quot;1. 导入驱动&lt;br&gt;sqlite3 / pymysql&quot;]:::s4 --&gt; S2[&quot;2. 建立连接&lt;br&gt;conn = connect(...)&quot;]:::s5
+  S2 --&gt; S3[&quot;3. 创建游标&lt;br&gt;cursor = conn.cursor()&quot;]:::s5
+  S3 --&gt; S4[&quot;4. 参数化执行与事务&lt;br&gt;execute / commit / rollback&quot;]:::s5
+  S4 --&gt; S5[&quot;5. 逆序释放资源&lt;br&gt;cursor.close() → conn.close()&quot;]:::root
+  classDef root fill:#0f3d3e,stroke:#092627,color:#f8f6f1,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold</div></div>
+<h4>1. DB-API 五步铁律（简答与大题必背）</h4>
+<ol>
+<li><strong>导入数据库驱动模块</strong>：<code class="inline-code">import sqlite3</code> 或 <code class="inline-code">import pymysql</code>。</li>
+<li><strong>建立数据库连接</strong>：调用 <strong><code class="inline-code">connect()</code></strong> 获取 <code class="inline-code">Connection</code> 对象。</li>
+<li><strong>创建游标对象</strong>：调用 <strong><code class="inline-code">conn.cursor()</code></strong> 获取 <code class="inline-code">Cursor</code> 对象，用于发送 SQL 并接收查询结果。</li>
+<li><strong>执行 SQL 与事务控制</strong>：</li>
+<ul>
+<li>执行：<code class="inline-code">cursor.execute(sql, params)</code>（单条）或 <strong><code class="inline-code">cursor.executemany(sql, seq)</code></strong>（批量高效入库），<strong>必须使用参数化占位符防止 SQL 注入</strong>。</li>
+<li>查询取数：<code class="inline-code">fetchone()</code>（单行）、<code class="inline-code">fetchmany(n)</code>（多行）、<code class="inline-code">fetchall()</code>（全部行）。</li>
+<li>事务控制：增删改后必须 <strong><code class="inline-code">conn.commit()</code></strong> 永久提交；发生异常时 <strong><code class="inline-code">conn.rollback()</code></strong> 回滚至上次提交状态，保证数据一致性。</li>
+</ul>
+<li><strong>先游标后连接释放资源</strong>：在 <code class="inline-code">finally</code> 块中按 <strong><code class="inline-code">cursor.close()</code> → <code class="inline-code">conn.close()</code></strong> 顺序关闭。</li>
+</ol>
+<h4>2. 期末 60 分大题直用：事务安全批量入库伪代码模板</h4>
+<pre class="ascii-diagram">import pymysql
+
+def save_records_to_mysql(records, db_config):
+    &quot;&quot;&quot;records: list[tuple]，如 [(&#x27;601988&#x27;, &#x27;中国银行&#x27;, 3.19), ...]&quot;&quot;&quot;
+    conn, cursor = None, None
+    try:
+        # 1-2. 建立连接与游标
+        conn = pymysql.connect(
+            host=db_config[&#x27;host&#x27;], user=db_config[&#x27;user&#x27;],
+            password=db_config[&#x27;password&#x27;], db=db_config[&#x27;db&#x27;],
+            port=db_config.get(&#x27;port&#x27;, 3306), charset=&#x27;utf8mb4&#x27;
+        )
+        cursor = conn.cursor()
+
+        # 3. 幂等建表
+        cursor.execute(&quot;&quot;&quot;
+            CREATE TABLE IF NOT EXISTS stocks (
+                code VARCHAR(10) NOT NULL PRIMARY KEY,
+                name VARCHAR(50) NOT NULL,
+                price DECIMAL(10, 2)
+            )
+        &quot;&quot;&quot;)
+
+        # 4. 参数化批量写入（防 SQL 注入 + 主键冲突更新）
+        sql = &quot;&quot;&quot;
+            INSERT INTO stocks (code, name, price)
+            VALUES (%s, %s, %s)
+            ON DUPLICATE KEY UPDATE name=VALUES(name), price=VALUES(price)
+        &quot;&quot;&quot;
+        cursor.executemany(sql, records)
+        conn.commit()  # 提交事务，持久化落盘
+    except Exception as e:
+        if conn:
+            conn.rollback()  # 异常回滚，保障数据一致性
+        print(f&quot;[数据库异常] 已回滚事务: {e}&quot;)
+    finally:
+        # 5. 严格按“先游标后连接”判空关闭
+        if cursor:
+            cursor.close()
+        if conn:
+            conn.close()</pre>
+<div class="callout warn"><p><strong>易错避坑</strong>：数据库大题三大丢分点——① 增删改后<strong>忘记 <code class="inline-code">conn.commit()</code></strong> 导致数据不落盘；② <strong>占位符混用</strong>（<code class="inline-code">sqlite3</code> 用 <code class="inline-code">?</code>，<code class="inline-code">pymysql</code> 无论何种数据类型一律用 <code class="inline-code">%s</code>）；③ 未在 <code class="inline-code">try</code> 前初始化 <code class="inline-code">conn, cursor = None, None</code> 导致 <code class="inline-code">finally</code> 判空前报 <code class="inline-code">UnboundLocalError</code>，或关闭顺序颠倒。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释与概念辨析</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释 Python 中的上下文管理器（<code class="inline-code">with</code> 语句）及其核心作用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ul>
+<li><strong>定义（2分）</strong>：Python 中用于自动管理外部资源访问的语法结构（如 <code class="inline-code">with open(...) as f:</code>）。</li>
+<li><strong>核心作用（2分）</strong>：能够确保无论代码块执行过程中<strong>是否发生异常</strong>，退出 <code class="inline-code">with</code> 代码块时都会<strong>自动调用 <code class="inline-code">close()</code> 释放文件句柄或系统资源</strong>，防止数据丢失与资源泄漏。</li>
+</ul></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释数据库编程中的游标（Cursor）与事务（Commit / Rollback）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ul>
+<li><strong>游标（2分）</strong>：由数据库连接创建的、用于向数据库发送 SQL 语句并逐行获取查询结果的操作句柄（<code class="inline-code">conn.cursor()</code>）。</li>
+<li><strong>事务（2分）</strong>：一组不可分割的数据库操作单元；通过 <strong><code class="inline-code">commit()</code></strong> 提交使修改永久生效，发生异常时通过 <strong><code class="inline-code">rollback()</code></strong> 撤销未提交操作、恢复至上次提交状态，从而保障数据一致性。</li>
+</ul></div>
+</article>
+<div class="qa-section-title">二、高频简答题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 6分</span></div>
+  <div class="qa-question"><p><strong>Python 函数参数传递中，可变类型参数与不可变类型参数有何区别？如何防止函数意外修改外部列表？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>传递本质（1分）</strong>：参数传递本质上是实参向形参的赋值过程。</li>
+<li><strong>不可变类型（2分）</strong>：整型、浮点型、字符串、元组等作为参数时，函数内部对形参重新赋值<strong>不会改变</strong>外部实参原值。</li>
+<li><strong>可变类型（2分）</strong>：列表、字典、集合等作为参数时，函数内部原地修改其元素<strong>会同步影响</strong>外部实参。</li>
+<li><strong>防护方法（1分）</strong>：调用时传入副本，如 <code class="inline-code">func(my_list.copy())</code> 或切片 <code class="inline-code">func(my_list[:])</code>。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 6分</span></div>
+  <div class="qa-question"><p><strong>说明文本文件与二进制文件的本质区别，以及在 Python 中读写中文文本文件时为何常出现乱码或 <code class="inline-code">UnicodeDecodeError</code>？如何解决？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>本质区别（2分）</strong>：磁盘底层均以二进制存储；区别在于<strong>文本文件有统一字符编码</strong>（读取自动解码为 <code class="inline-code">str</code>，写入自动编码为字节），而<strong>二进制文件无统一字符编码</strong>。</li>
+<li><strong>乱码原因（2分）</strong>：不同操作系统默认编码不同（Mac/Linux 默认 <code class="inline-code">utf-8</code>，中文 Windows 默认 <code class="inline-code">gbk</code>），<code class="inline-code">open()</code> 未指定 <code class="inline-code">encoding</code> 或指定编码与文件实际编码不一致时解码失败。</li>
+<li><strong>解决方法（2分）</strong>：在 <code class="inline-code">open()</code> 中显式指定与文件编码一致的 <code class="inline-code">encoding='utf-8'</code>（或 <code class="inline-code">'gbk'</code>）。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 6分</span></div>
+  <div class="qa-question"><p><strong>读取超大型商业交易日志文件时，为何推荐 <code class="inline-code">with open(...)</code> 配合 <code class="inline-code">for line in f:</code>，而不推荐 <code class="inline-code">f.read()</code> 或 <code class="inline-code">f.readlines()</code>？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>资源安全（2分）</strong>：<code class="inline-code">with</code> 上下文管理器确保无论是否发生异常，退出代码块时自动关闭文件，避免句柄泄漏。</li>
+<li><strong>内存效率（2分）</strong>：文件对象本身可迭代，<code class="inline-code">for line in f:</code> 每次仅将一行读入内存，极大降低大文件内存占用。</li>
+<li><strong>对比缺陷（2分）</strong>：<code class="inline-code">read()</code> 和 <code class="inline-code">readlines()</code> 会一次性将整个文件全部加载进内存，处理 GB 级文件极易引发<strong>内存溢出（OOM）</strong>。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述完整 <code class="inline-code">try-except-else-finally</code> 语句的语法顺序及各子句的执行条件。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>语法顺序与必选要求（2分）</strong>：必须严格按 <strong><code class="inline-code">try → except → else → finally</code></strong> 顺序编写，且 <code class="inline-code">try</code> 后至少须有一个 <code class="inline-code">except</code> 或一个 <code class="inline-code">finally</code>。</li>
+<li><strong><code class="inline-code">except</code> 子句（1分）</strong>：仅当 <code class="inline-code">try</code> 块中发生匹配的异常时执行，用于捕获与容错处理。</li>
+<li><strong><code class="inline-code">else</code> 子句（1.5分）</strong>：仅当 <code class="inline-code">try</code> 块完全正常执行、<strong>未发生任何异常</strong>时执行。</li>
+<li><strong><code class="inline-code">finally</code> 子句（1.5分）</strong>：<strong>无论是否发生异常</strong>都必然执行，常用于关闭数据库连接、清理临时资源。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 5 · 6分</span></div>
+  <div class="qa-question"><p><strong>对比 CSV、JSON、Pickle 三种 Python 数据存储格式的特点与商务分析适用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>CSV（2分）</strong>：纯文本逗号分隔二维表格；通用性强，适合 Excel/Pandas 表格型商业数据（销售明细、股票日线）导入导出。</li>
+<li><strong>JSON（2分）</strong>：轻量级跨语言文本格式，支持嵌套对象/数组（中文需 <code class="inline-code">ensure_ascii=False</code>，字符串须用双引号）；适合 Web 爬虫 API 数据交换与半结构化配置存储。</li>
+<li><strong>Pickle（2分）</strong>：Python 专用二进制序列化格式（需 <code class="inline-code">wb</code>/<code class="inline-code">rb</code> 模式），可原样保存并还原任意 Python 复杂对象（如训练好的模型）；不跨语言且不可人工直接阅读。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 6 · 8分</span></div>
+  <div class="qa-question"><p><strong>简述 Python 操作关系型数据库（DB-API）的标准五步流程，并说明为何执行 SQL 时必须使用参数化占位符而非字符串拼接？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><ol>
+<li><strong>标准五步流程（5分，每步 1 分）</strong>：</li>
+<ul>
+<li>① 导入驱动模块（<code class="inline-code">sqlite3</code> / <code class="inline-code">pymysql</code>）；</li>
+<li>② 建立数据库连接（<code class="inline-code">connect()</code>）；</li>
+<li>③ 创建游标对象（<code class="inline-code">conn.cursor()</code>）；</li>
+<li>④ 执行 SQL 与事务控制（<code class="inline-code">execute()</code>/<code class="inline-code">executemany()</code>、查询用 <code class="inline-code">fetchone()</code>/<code class="inline-code">fetchall()</code>、增删改用 <code class="inline-code">conn.commit()</code> 提交、异常用 <code class="inline-code">conn.rollback()</code> 回滚）；</li>
+<li>⑤ 按<strong>先游标后连接</strong>顺序释放资源（<code class="inline-code">cursor.close()</code> → <code class="inline-code">conn.close()</code>）。</li>
+</ul>
+<li><strong>参数化占位符三大优势（3分）</strong>：</li>
+<ul>
+<li>有效<strong>防止 SQL 注入攻击</strong>；</li>
+<li>自动处理字符串引号与特殊字符转义（SQLite 用 <code class="inline-code">?</code>，pymysql 一律用 <code class="inline-code">%s</code>）；</li>
+<li>便于配合 <code class="inline-code">executemany()</code> 实现批量高效入库。</li>
+</ul>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 2 章：Python 函数、文件操作、异常处理与数据库（7 题）（共 7 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{2.1 解释上下文管理器（<code class="inline-code">with</code> 语句）与匿名函数（<code class="inline-code">lambda</code>）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>\textbf{上下文管理器（<code class="inline-code">with</code> 语句）}是 Python 提供的资源自动管理协议，用于在进入代码块前申请资源（如打开文件、建立数据库连接），并在代码块退出时（无论是否发生异常）自动释放资源（如调用 <code class="inline-code">close()</code>），防止资源泄漏。\textbf{匿名函数（<code class="inline-code">lambda</code>）}是用关键字 <code class="inline-code">lambda</code> 定义的单行无名表达式函数，语法为 <code class="inline-code">lambda 参数: 表达式</code>，常作为 <code class="inline-code">sort(key=...)</code>、<code class="inline-code">map()</code>、<code class="inline-code">filter()</code> 等高阶函数的临时回调逻辑。</p>
+<p><strong>采分点：</strong><code class="inline-code">with</code> 的自动资源释放与异常安全特性（2 分）；<code class="inline-code">lambda</code> 语法与高阶函数应用场景（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p><strong>2.2 解释数据库事务（Transaction）与游标对象（Cursor）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>数据库事务</strong>是由一条或多条 SQL 操作组成的不可分割逻辑工作单元，遵循原子性要求——要么全部成功提交（<code class="inline-code">commit()</code>）使变更永久生效，要么在出错时全部回滚（<code class="inline-code">rollback()</code>）恢复至操作前状态。<strong>游标对象（Cursor）</strong>是由数据库连接对象通过 <code class="inline-code">conn.cursor()</code> 创建的操作句柄，负责向数据库发送 SQL 语句执行（<code class="inline-code">execute()</code>）并逐条或批量提取查询结果集（<code class="inline-code">fetchone()</code> / <code class="inline-code">fetchall()</code>）。</p>
+<p><strong>采分点：</strong>事务原子性与提交/回滚语义（2 分）；游标的创建来源与执行/取数作用（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p>\textbf{2.3 判断正误并说明理由：`<code class="inline-code">在函数内部对外部传入的列表形参执行 </code>lst.append(10)` 不会影响函数外部的原列表，因为 Python 函数采用值传递。''}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ Python 函数参数传递采用<strong>对象引用传递</strong>。当传入列表等可变对象时，形参与实参指向同一块内存对象，函数内执行 <code class="inline-code">lst.append(10)</code> 属于原地修改，会直接改变外部原列表的内容。若需防止意外修改，应在传参时传入副本（如 <code class="inline-code">lst.copy()</code> 或 <code class="inline-code">copy.deepcopy(lst)</code>）。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；指出对象引用传递与原地修改机制（2 分）；给出防修改方案（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 三、简答题</span></div>
+  <div class="qa-question"><p>\textbf{2.4 对比 CSV、JSON、Pickle 三种数据持久化格式的特点与适用场景；并说明读取超大日志文本文件时为何推荐使用 <code class="inline-code">with open(...)</code> 配合 <code class="inline-code">for line in f:</code> 而非 <code class="inline-code">f.read()</code>。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>三种格式对比</strong>：<strong>CSV</strong> 是逗号分隔纯文本，适合二维表格数据，兼容 Excel 与 Pandas，但难以表达多层嵌套；<strong>JSON</strong> 是轻量级跨语言文本格式，天然支持字典与列表多层嵌套，适合 Web API 与配置文件；<strong>Pickle</strong> 是 Python 专属二进制序列化格式，可原样保存任意 Python 对象（含模型、自定义类），但不可跨语言且反序列化不可信文件存在安全风险。</li>
+<li><strong>大文件逐行读取理由</strong>：<code class="inline-code">f.read()</code> 或 <code class="inline-code">f.readlines()</code> 会一次性将整个文件加载进内存，超大文件极易引发内存溢出（OOM）；而 <code class="inline-code">for line in f:</code> 利用文件迭代器每次仅加载一行，内存占用恒定为 <span class="math-inline">O(1)</span>，配合 <code class="inline-code">with</code> 可确保异常时自动关闭句柄。</li>
+</ul>
+<p><strong>采分点：</strong>三种格式优缺点与场景（3 分）；内存占用对比与自动关闭机制（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
+  <div class="qa-question"><p>\textbf{2.5 简述 Python 完整异常处理语句 <code class="inline-code">try-except-else-finally</code> 各子句的执行条件，以及操作关系型数据库（MySQL/SQLite）时使用 SQL 参数占位符的必要性。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>四子句执行条件</strong>：<code class="inline-code">try</code> 放置可能抛出异常的监控代码；<code class="inline-code">except</code> 仅在 <code class="inline-code">try</code> 块发生匹配类型异常时执行；<code class="inline-code">else</code> 仅在 <code class="inline-code">try</code> 块<strong>完全未发生任何异常</strong>时执行；<code class="inline-code">finally</code> 无论是否发生异常、甚至是否触发 <code class="inline-code">return</code>，都<strong>必然执行</strong>，用于释放文件或数据库连接。</li>
+<li><strong>SQL 占位符必要性</strong>：通过参数化查询（如 <code class="inline-code">%s</code> 或 <code class="inline-code">?</code>）传入变量，由数据库驱动自动转义特殊字符，可从根本上防御 <strong>SQL 注入攻击</strong>，同时避免引号拼接错误并提升批量执行时的语句预编译复用效率。</li>
+</ul>
+<p><strong>采分点：</strong>四个子句触发条件全部准确（3 分）；防 SQL 注入与避免拼接错误（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
+  <div class="qa-question"><p>\textbf{2.6 【编程逻辑与伪代码】编写一个安全的多文件 CSV 销售流水合并与持久化函数：遍历指定目录列表中的 CSV 文件，使用 <code class="inline-code">utf-8-sig</code> 编码逐行读取，跳过金额无法转为浮点数的脏记录并将错误写入异常日志，最后按商品类别汇总销售额并保存为 JSON 文件。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import csv, json
+
+def merge_sales_csv(file_list, out_json, err_log):
+    category_sales = {}  # {商品类别: 累计销售额}
+    for fpath in file_list:
+        try:
+            with open(fpath, &quot;r&quot;, encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+                reader = csv.DictReader(f)
+                for row_no, row in enumerate(reader, start=2):
+                    try:
+                        cat = row[&quot;category&quot;].strip()
+                        amt = float(row[&quot;amount&quot;])
+                        if amt &lt; 0:
+                            raise ValueError(&quot;金额不能为负&quot;)
+                        category_sales[cat] = category_sales.get(cat, 0.0) + amt
+                    except (ValueError, KeyError) as e:
+                        with open(err_log, &quot;a&quot;, encoding=&quot;utf-8&quot;) as lf:
+                            lf.write(f&quot;{fpath} 第{row_no}行异常: {e}\n&quot;)
+        except FileNotFoundError:
+            with open(err_log, &quot;a&quot;, encoding=&quot;utf-8&quot;) as lf:
+                lf.write(f&quot;文件不存在: {fpath}\n&quot;)
+    with open(out_json, &quot;w&quot;, encoding=&quot;utf-8&quot;) as out_f:
+        json.dump(category_sales, out_f, ensure_ascii=False, indent=2)
+    return category_sales</pre>
+<p><strong>采分点：</strong><code class="inline-code">with open</code> 与 <code class="inline-code">utf-8-sig</code> 编码规范（2 分）；行级与文件级双层异常捕获及日志记录（3 分）；字典累加汇总与 <code class="inline-code">json.dump(..., ensure_ascii=False)</code> 输出（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
+  <div class="qa-question"><p>\textbf{2.7 【编程逻辑与伪代码】编写 Python 操作 MySQL 数据库的批量入库函数 <code class="inline-code">save_orders_to_db(records)</code>：接收字典列表 <code class="inline-code">records</code>，建立连接与游标，使用参数占位符批量插入订单表 <code class="inline-code">orders(order_id, user_id, amount)</code>，要求具备事务原子性（全部成功则提交，任一异常则回滚）并在 <code class="inline-code">finally</code> 中可靠关闭游标与连接。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import pymysql
+
+def save_orders_to_db(records):
+    conn, cursor = None, None
+    try:
+        conn = pymysql.connect(host=&quot;localhost&quot;, user=&quot;root&quot;,
+                               password=&quot;pwd&quot;, database=&quot;biz_db&quot;,
+                               charset=&quot;utf8mb4&quot;)
+        cursor = conn.cursor()
+        sql = &quot;INSERT INTO orders (order_id, user_id, amount) VALUES (%s, %s, %s)&quot;
+        params = [(r[&quot;order_id&quot;], r[&quot;user_id&quot;], r[&quot;amount&quot;]) for r in records]
+        cursor.executemany(sql, params)
+        conn.commit()  # 全部成功提交事务
+        return True
+    except Exception as e:
+        if conn:
+            conn.rollback()  # 异常时回滚保证原子性
+        print(f&quot;批量入库失败，已回滚: {e}&quot;)
+        return False
+    finally:
+        if cursor: cursor.close()
+        if conn:   conn.close()</pre>
+<p><strong>采分点：</strong>标准连接与游标创建步骤（2 分）；参数占位符与 <code class="inline-code">executemany</code> 批量插入（2 分）；<code class="inline-code">commit()</code> / <code class="inline-code">rollback()</code> 事务控制与 <code class="inline-code">finally</code> 关闭资源（3 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 01-3 Python 函数（原始课件）</div>
+    <div class="dl-only-note">原件文件（01-3-Python函数.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/01-3-Python%E5%87%BD%E6%95%B0.md" download="01-3-Python函数.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 01-4 Python 文件操作（原始课件）</div>
+    <div class="dl-only-note">原件文件（01-4-Python文件操作.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/01-4-Python%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C.md" download="01-4-Python文件操作.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 01-5 Python 异常处理及数据库操作（原始课件）</div>
+    <div class="dl-only-note">原件文件（01-5-Python异常处理及数据库操作.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/01-5-Python%E5%BC%82%E5%B8%B8%E5%A4%84%E7%90%86%E5%8F%8A%E6%95%B0%E6%8D%AE%E5%BA%93%E6%93%8D%E4%BD%9C.md" download="01-5-Python异常处理及数据库操作.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

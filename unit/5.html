@@ -1,0 +1,1287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第6章 Pandas 数据分析与统计检验</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="5">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 05 · Ch06</span>
+        <span class="hero-star-pill s5">★★★★★ 压轴核心</span>
+      </div>
+      <h1>第6章 Pandas 数据分析与统计检验</h1>
+      <div class="hero-tags"><span class="hero-tag">🧹 数据清洗与预处理</span>
+        <span class="hero-tag">🔄 合并分组与时间序列</span>
+        <span class="hero-tag">📈 统计检验与线性回归</span>
+        <span class="hero-tag">💻 30分大题核心阵地</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">🧹 数据结构与清洗预处理</button>
+<button class="nav-tab" type="button" data-target="tab3">🔄 合并分组透视与时间序列</button>
+<button class="nav-tab" type="button" data-target="tab4">📈 统计检验与回归分析</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>全章闭环知识框架导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph G1[&quot;前半程：数据接入、清洗与重塑&quot;]
+    direction LR
+    S1[&quot;1. 数据读取与结构&lt;br/&gt;Series / DataFrame&lt;br/&gt;read_excel / read_csv&quot;]:::s4 --&gt; S2[&quot;2. 数据清洗预处理&lt;br/&gt;缺失 / 重复 / 异常值&lt;br/&gt;类型与字符串转换&quot;]:::s5
+    S2 --&gt; S3[&quot;3. 重塑合并与透视&lt;br/&gt;merge / concat / join&lt;br/&gt;groupby / pivot_table&quot;]:::s5
+  end
+  subgraph G2[&quot;后半程：时序、统计检验与决策&quot;]
+    direction LR
+    S4[&quot;4. 时间序列分析&lt;br/&gt;to_datetime / set_index&lt;br/&gt;resample / rolling&quot;]:::s4 --&gt; S5[&quot;5. 统计检验与回归&lt;br/&gt;描述统计 / 相关性&lt;br/&gt;t检验 / ANOVA / OLS回归&quot;]:::root
+    S5 --&gt; S6[&quot;6. 商业决策与建议&lt;br/&gt;p值判定 / R²评估&lt;br/&gt;高ROI渠道优化&quot;]:::s3
+  end
+  G1 --&gt; G2
+  classDef root fill:#6d28d9,stroke:#4c1d95,color:#ffffff,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：本章是全书<strong>最高核心压轴章（★★★★★）</strong>，是连接“数据获取（爬虫/API）”与“可视化/商业决策”的中枢。在期末闭卷试卷中：<strong>名词解释（20分）</strong>高频考查 <code class="inline-code">Series</code>/<code class="inline-code">DataFrame</code>、数据透视表、缺失值、Pearson 相关系数、假设检验与 <span class="math-inline">p</span> 值、方差分析（ANOVA）、偏度/峰度；<strong>简答题（20分）</strong>高频考查 <code class="inline-code">loc</code> vs <code class="inline-code">iloc</code>、缺失与异常值清洗、<code class="inline-code">merge</code>/<code class="inline-code">concat</code>/<code class="inline-code">join</code> 区别、<code class="inline-code">groupby</code> 机制；<strong>商业案例设计大题（60分，含30分编程逻辑/伪代码）</strong>中，“清洗预处理 + 分组透视 + 统计检验/回归建模”三大环节几乎完全依赖本章技术栈！</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>知识模块考频权重表</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>知识模块</th><th>考频星级</th><th>主要考查题型</th><th>核心函数 / 方法</th></tr></thead><tbody><tr><td><strong>数据结构与索引切片</strong></td><td>★★★★★</td><td>名词解释、简答、大题结构定义</td><td><code class="inline-code">Series</code>、<code class="inline-code">DataFrame</code>、<code class="inline-code">loc</code>、<code class="inline-code">iloc</code>、<code class="inline-code">rename</code></td></tr><tr><td><strong>数据读写与基础查看</strong></td><td>★★★★☆</td><td>简答、大题流程起点与落盘</td><td><code class="inline-code">read_excel</code>、<code class="inline-code">read_csv</code>、<code class="inline-code">to_excel</code>、<code class="inline-code">info</code>、<code class="inline-code">head</code></td></tr><tr><td><strong>数据清洗与预处理</strong></td><td>★★★★★</td><td>名词解释、简答、大题清洗伪代码</td><td><code class="inline-code">isna</code>、<code class="inline-code">dropna</code>、<code class="inline-code">fillna</code>、<code class="inline-code">drop_duplicates</code>、IQR/<span class="math-inline">3\sigma</span></td></tr><tr><td><strong>重塑、合并、分组与透视</strong></td><td>★★★★★</td><td>名词解释、简答、大题分析伪代码</td><td><code class="inline-code">merge</code>、<code class="inline-code">concat</code>、<code class="inline-code">join</code>、<code class="inline-code">groupby</code>、<code class="inline-code">pivot_table</code>、<code class="inline-code">melt</code></td></tr><tr><td><strong>时间序列处理</strong></td><td>★★★★☆</td><td>名词解释、股票/销售趋势大题</td><td><code class="inline-code">to_datetime</code>、<code class="inline-code">set_index</code>、<code class="inline-code">resample</code>、<code class="inline-code">rolling</code></td></tr><tr><td><strong>商务统计与线性回归</strong></td><td>★★★★★</td><td>名词解释、简答、大题建模与建议</td><td><code class="inline-code">corr</code>、<code class="inline-code">pearsonr</code>、<code class="inline-code">ttest_ind</code>、<code class="inline-code">anova_lm</code>、<code class="inline-code">LinearRegression</code></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>闭卷高频避坑速查（考前必扫）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ol>
+<li><strong>修改默认不生效</strong>：<code class="inline-code">replace()</code>、<code class="inline-code">drop()</code>、<code class="inline-code">dropna()</code>、<code class="inline-code">fillna()</code>、<code class="inline-code">drop_duplicates()</code>、<code class="inline-code">rename()</code> 默认 <code class="inline-code">inplace=False</code>，必须传 <strong><code class="inline-code">inplace=True</code></strong> 或重新赋值 <code class="inline-code">df = ...</code>。</li>
+<li><strong><code class="inline-code">loc</code> 与 <code class="inline-code">iloc</code> 边界相反</strong>：<code class="inline-code">loc['a':'c']</code> 为<strong>闭区间（包含终点）</strong>；<code class="inline-code">iloc[0:3]</code> 为<strong>左闭右开（不含第3行）</strong>。</li>
+<li><strong>布尔多条件陷阱</strong>：必须用 <strong><code class="inline-code">&amp;</code>（与）、<code class="inline-code">|</code>（或）、<code class="inline-code">~</code>（非）</strong>，且<strong>每个子条件必须加圆括号</strong>，不能写 <code class="inline-code">and</code>/<code class="inline-code">or</code>/<code class="inline-code">not</code>。</li>
+<li><strong><code class="inline-code">LinearRegression</code> 二维输入</strong>：即使是一元回归，自变量 <code class="inline-code">X</code> 也必须是<strong>二维 DataFrame</strong>，必须写双括号 <code class="inline-code">df[['广告费']]</code>。</li>
+<li><strong><code class="inline-code">p</code> 值判定方向</strong>：<strong><span class="math-inline">p &lt; 0.05</span>（<span class="math-inline">α</span>）才是拒绝原假设、差异/相关显著</strong>；<span class="math-inline">p ≥ 0.05</span> 为不拒绝原假设、无显著差异。</li>
+<li><strong>相关不等于因果</strong>：<span class="math-inline">|r|</span> 很大且 <span class="math-inline">p &lt; 0.05</span> 仅证明<strong>线性关联显著</strong>，不可直接断言因果关系。</li>
+</ol>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点一：Pandas 核心数据结构（Series 与 DataFrame）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 定位与核心对象对比</h4>
+<ul>
+<li><strong>Pandas 定位</strong>：基于 <strong>NumPy</strong> 开发，可在计算机内存中构建<strong>虚拟数据库</strong>，兼具直观结构展现与强大数据分析能力。</li>
+<li><strong>Series（一维带标签数组）</strong>：类似 NumPy 一维数组，但除数据元素外还包含一组与之对应的<strong>行标签（<code class="inline-code">index</code>）</strong>；支持列表 + <code class="inline-code">index</code> 或字典初始化（字典键作为行标签，值作为数据元素）。</li>
+<li><strong>DataFrame（二维表格数据结构）</strong>：最核心对象，形式类似 Excel 工作表或关系数据库表，包含<strong>行标签（<code class="inline-code">index</code>）</strong>、<strong>列标签（<code class="inline-code">columns</code>）</strong>与二维数据矩阵；用字典初始化时，<strong>字典键形成列标签，字典值为列数据</strong>。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>比较维度</th><th><code class="inline-code">Series</code></th><th><code class="inline-code">DataFrame</code></th></tr></thead><tbody><tr><td><strong>维度与形态</strong></td><td><strong>一维</strong>带标签数组（仅有 <code class="inline-code">index</code>）</td><td><strong>二维</strong>表格结构（同时有 <code class="inline-code">index</code> 与 <code class="inline-code">columns</code>）</td></tr><tr><td><strong>内在联系</strong></td><td>组成 DataFrame 的基本单元</td><td>由多个<strong>共享同一行索引 <code class="inline-code">index</code> 的 <code class="inline-code">Series</code></strong> 按列拼接而成</td></tr><tr><td><strong>数据类型</strong></td><td>单个 Series 内部元素通常<strong>同构</strong></td><td><strong>允许不同列存储不同数据类型</strong>（数值、文本、日期并存）</td></tr><tr><td><strong>提取结果</strong></td><td>切片返回 Series，单值返回标量</td><td>提取单列 <code class="inline-code">df['列']</code> 返回 <strong>Series</strong>，提取多列 <code class="inline-code">df[['列1','列2']]</code> 返回 <strong>DataFrame</strong></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：数据选择（loc vs iloc）与标签修改</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. <code class="inline-code">loc</code> 与 <code class="inline-code">iloc</code> 核心辨析</h4>
+<div class="table-wrap"><table><thead><tr><th>对比维度</th><th><code class="inline-code">df.loc[行标签, 列标签]</code></th><th><code class="inline-code">df.iloc[行序号, 列序号]</code></th></tr></thead><tbody><tr><td><strong>索引依据</strong></td><td>基于<strong>行/列标签名称</strong>（Label-based）</td><td>基于<strong>整数位置序号</strong>（Integer-position-based，从 0 开始）</td></tr><tr><td><strong>切片边界</strong></td><td><strong>闭区间</strong>（包含终点，如 <code class="inline-code">df.loc['a':'c']</code> 含 <code class="inline-code">'c'</code>）</td><td><strong>左闭右开</strong>（不含终点，如 <code class="inline-code">df.iloc[0:3]</code> 取 0、1、2 行）</td></tr><tr><td><strong>布尔索引</strong></td><td>可直接接受带标签对齐的布尔 Series</td><td>仅接受纯位置布尔数组（如 <code class="inline-code">.values</code>）</td></tr></tbody></table></div>
+<h4>2. 标签与索引修改</h4>
+<ol>
+<li><strong>重命名</strong>：<code class="inline-code">df.rename(columns={'旧列': '新列'}, index={'旧行': '新行'}, inplace=True)</code>（股票合并 <code class="inline-code">6.1.2</code> 源码常用）。</li>
+<li><strong>整体替换</strong>：直接赋值 <code class="inline-code">df.columns = [...]</code>、<code class="inline-code">df.index = [...]</code>。</li>
+<li><strong>索引设置与重置</strong>：<code class="inline-code">df.set_index('date', inplace=True)</code> 将指定列设为行索引；<code class="inline-code">df.reset_index()</code> 将索引还原为普通列。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：在 <code class="inline-code">drop()</code>/<code class="inline-code">dropna()</code>/<code class="inline-code">concat()</code> 中，<strong><code class="inline-code">axis=0</code> 操作行、<code class="inline-code">axis=1</code> 操作列</strong>；而在 <code class="inline-code">sum()</code>/<code class="inline-code">mean()</code> 等聚合函数中，<strong><code class="inline-code">axis=0</code> 表示跨行纵向聚合（得到每列统计值）</strong>，<code class="inline-code">axis=1</code> 表示跨列横向聚合（得到每行统计值）。</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点三：数据读写（Excel / CSV）与基础查看</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. Excel 与 CSV 读写核心参数</h4>
+<ul>
+<li><strong>读取 Excel</strong>：<code class="inline-code">pd.read_excel('销量统计.xlsx', sheet_name=0, header=0, index_col='月份', usecols=[0, 1, 2])</code></li>
+<ul>
+<li><code class="inline-code">sheet_name</code> 指定工作表名或序号；<code class="inline-code">header</code> 指定列标签行号；<code class="inline-code">index_col</code> 指定行索引列；<code class="inline-code">usecols</code> 指定读取列。</li>
+</ul>
+<li><strong>读取 CSV</strong>：<code class="inline-code">pd.read_csv('data.csv', sep=',', nrows=100, index_col='date', encoding='utf-8')</code></li>
+<ul>
+<li><strong>CSV（逗号分隔值文件）</strong>：纯文本格式，以逗号分隔字段，<strong>不能存储单元格格式、公式与宏</strong>，体积小、跨平台强；<strong><code class="inline-code">nrows</code></strong> 用于仅读取前 <span class="math-inline">n</span> 行。</li>
+</ul>
+<li><strong>数据导出</strong>：<code class="inline-code">df.to_excel('result.xlsx', index=False)</code> / <code class="inline-code">df.to_csv('result.csv', index=False, encoding='utf-8-sig')</code>（<code class="inline-code">index=False</code> 避免写入无意义的默认数字索引）。</li>
+</ul>
+<h4>2. 数据概览查看四件套</h4>
+<ul>
+<li><code class="inline-code">df.head(n)</code> / <code class="inline-code">df.tail(n)</code>：查看前/后 <span class="math-inline">n</span> 行（默认 5 行）。</li>
+<li><code class="inline-code">df.shape</code>：返回元组 <code class="inline-code">(行数, 列数)</code>。</li>
+<li><code class="inline-code">df.dtypes</code> / <code class="inline-code">df.info()</code>：查看各列数据类型、非空值数量及内存占用。</li>
+<li><code class="inline-code">df.describe()</code>：快速输出数值列的计数、均值、标准差、极值与四分位数。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：数据清洗与预处理全流程</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 查找替换与行列增删</h4>
+<ol>
+<li><strong>查找与替换</strong>：<code class="inline-code">isin(values)</code> 判断元素是否在指定集合中并返回布尔值；<code class="inline-code">replace()</code> 支持<strong>一对一</strong>、<strong>多对一</strong>（<code class="inline-code">replace([旧1, 旧2], 新值)</code>）与<strong>多对多</strong>（字典映射）替换。</li>
+<li><strong>插入与删除</strong>：</li>
+<ul>
+<li>插入列：直接赋值 <code class="inline-code">df['新列'] = 值</code>（最右侧）或 <code class="inline-code">df.insert(loc, column, value)</code>（指定位置）。</li>
+<li>插入行：课件中为 <code class="inline-code">append()</code>，Pandas 2.x 统一改用 <code class="inline-code">pd.concat([df, new_row], ignore_index=True)</code>。</li>
+<li>删除行列：<code class="inline-code">df.drop(labels, axis=0/1, inplace=True)</code>。</li>
+</ul>
+</ol>
+<h4>2. 缺失值、重复值与异常值处理（大题必考）</h4>
+<div class="table-wrap"><table><thead><tr><th>脏数据类型</th><th>识别方法</th><th>核心处理策略与代码</th></tr></thead><tbody><tr><td><strong>缺失值</strong>（<code class="inline-code">NaN</code>/<code class="inline-code">None</code>/<code class="inline-code">NaT</code>）</td><td><code class="inline-code">df.isna().sum()</code>、<code class="inline-code">df.isnull()</code>、<code class="inline-code">df.info()</code></td><td>① 比例极低或主键缺失 → <strong><code class="inline-code">dropna(axis=0, how='any', subset=['关键列'])</code></strong>；<br>② 数值列 → <strong><code class="inline-code">fillna()</code></strong> 填均值/中位数（<strong>偏态优先中位数</strong>）；<br>③ 分类列 → 填众数 <code class="inline-code">mode()[0]</code> 或 <code class="inline-code">'未知'</code>；<br>④ 时间序列 → 前/后向填充 <strong><code class="inline-code">ffill()</code> / <code class="inline-code">bfill()</code></strong>。</td></tr><tr><td><strong>重复值</strong></td><td><code class="inline-code">df.duplicated(subset=['订单号'])</code></td><td><strong><code class="inline-code">df.drop_duplicates(subset=['订单号'], keep='first', inplace=True)</code></strong>；提取唯一值用 <code class="inline-code">df['列'].unique()</code>（按出现顺序排列）。</td></tr><tr><td><strong>异常值</strong>（离群点）</td><td>① <code class="inline-code">describe()</code> 极值与业务规则（如负销量）；<br>② <strong>箱线图 IQR 法</strong>：超出 <span class="math-inline">[Q<sub>1</sub> - 1.5IQR,\ Q<sub>3</sub> + 1.5IQR]</span>（<span class="math-inline">IQR=Q<sub>3</sub>-Q<sub>1</sub></span>）；<br>③ <strong><span class="math-inline">3\sigma</span> 原则</strong>（正态假设）：超出 <span class="math-inline">[\mu - 3\sigma,\ \mu + 3\sigma]</span>。</td><td>① 录入错误 → 直接剔除或转缺失值重填；<br>② 极端合法值 → <strong>截断/缩尾（Winsorize）</strong>拉回上下界或对数变换；<br>③ 重要商业信号（如 VIP 大单、刷单）→ <strong>不可盲目删除</strong>，应单独标记分组分析。</td></tr></tbody></table></div>
+<h4>3. 数据类型转换与字符串清洗</h4>
+<ul>
+<li><strong>类型转换</strong>：<code class="inline-code">df['列'].astype(float)</code>；含脏字符的数值列用 <strong><code class="inline-code">pd.to_numeric(df['列'], errors='coerce')</code></strong>，将无法解析的文本强制转为 <code class="inline-code">NaN</code> 后统一清洗。</li>
+<li><strong>文本清洗（<code class="inline-code">.str</code> 访问器）</strong>：<code class="inline-code">str.strip()</code> 去首尾空格、<code class="inline-code">str.replace()</code> 替换字符、<code class="inline-code">str.contains()</code> 模糊匹配、<code class="inline-code">str.split()</code> 拆分字段。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：商业交易数据（销售额、粉丝数、播放量）通常呈<strong>显著右偏分布</strong>，均值易被极少数头部大值拉高，填充缺失值时应优先选用<strong>中位数（<code class="inline-code">median()</code>）</strong>而非均值。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：排序排名、条件筛选与数据表重塑</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 排序、排名与布尔筛选</h4>
+<ol>
+<li><strong>排序</strong>：<code class="inline-code">df.sort_values(by='销售额', ascending=False)</code> 按值降序；<code class="inline-code">df.sort_index()</code> 按索引排序。</li>
+<li><strong>排名（<code class="inline-code">rank</code>）</strong>：</li>
+<ul>
+<li><strong><code class="inline-code">method='average'</code></strong>（默认）：重复值取<strong>平均排名</strong>（如两个并列第 2 均记为 2.5）。</li>
+<li><strong><code class="inline-code">method='first'</code></strong>：重复值按<strong>在表中出现的先后顺序</strong>排名（记为 2 和 3）。</li>
+</ul>
+<li><strong>布尔条件筛选</strong>：<code class="inline-code">df[(df['城市'] == '重庆') &amp; (df['销量'] &gt;= 50)]</code>（多条件必须用 <code class="inline-code">&amp;</code>、<code class="inline-code">|</code>、<code class="inline-code">~</code> 且各自加括号）。</li>
+</ol>
+<h4>2. 数据表重塑三剑客</h4>
+<ul>
+<li><strong>行列转置</strong>：<code class="inline-code">df.T</code>（行列互换，如将“按城市分析”转为“按月份分析”）。</li>
+<li><strong>层次化索引</strong>：<strong><code class="inline-code">df.stack()</code></strong> 将列标签压入行标签形成树形 <code class="inline-code">MultiIndex</code>；逆操作为 <strong><code class="inline-code">df.unstack()</code></strong>。</li>
+<li><strong>宽表转长表</strong>：<strong><code class="inline-code">df.melt(var_name='城市', value_name='销量')</code></strong>（将二维交叉表整理为 <code class="inline-code">statsmodels</code> 方差分析所需的长表格式）。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：多表拼接合并（merge / concat / join）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>方法</th><th>核心拼接依据</th><th>关键参数与连接方式</th><th>典型商业场景</th></tr></thead><tbody><tr><td><strong><code class="inline-code">pd.merge()</code></strong></td><td>按一个或多个<strong>公共列（主键）</strong>横向关联（类似 SQL <code class="inline-code">JOIN</code>）</td><td><code class="inline-code">on='date'</code>，<code class="inline-code">how='inner'</code>（默认）/ <code class="inline-code">'left'</code> / <code class="inline-code">'right'</code> / <code class="inline-code">'outer'</code></td><td><strong>多源异构业务表关联</strong>（如个股与沪深 300 按 <code class="inline-code">date</code> 合并）</td></tr><tr><td><strong><code class="inline-code">pd.concat()</code></strong></td><td>沿指定轴直接堆叠多个 DataFrame</td><td><code class="inline-code">axis=0</code>（纵向拼行）、<code class="inline-code">axis=1</code>（横向拼列）、<code class="inline-code">ignore_index=True</code></td><td><strong>同结构分期表合并</strong>（如 1–12 月销售表纵向汇总）</td></tr><tr><td><strong><code class="inline-code">df1.join(df2)</code></strong></td><td>默认按<strong>行索引（<code class="inline-code">index</code>）</strong>横向连接</td><td>默认 <code class="inline-code">how='left'</code></td><td>行索引已对齐的宽表横向拼接</td></tr><tr><td><strong><code class="inline-code">append()</code></strong></td><td>仅支持行方向追加（<code class="inline-code">concat(axis=0)</code> 子集）</td><td>Pandas 2.x 已废弃</td><td>新版统一改用 <code class="inline-code">pd.concat()</code></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>易错避坑</strong>：<code class="inline-code">pd.merge()</code> 默认 <strong><code class="inline-code">how='inner'</code></strong>，若两表日期或客户 ID 不完全重合会导致未匹配记录<strong>静默丢失</strong>；需保留主表全部记录时必须显式指定 <strong><code class="inline-code">how='left'</code></strong>。</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：分组聚合（groupby）、数据透视表与映射</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. <code class="inline-code">groupby</code> 的 Split-Apply-Combine 机制</h4>
+<ol>
+<li><strong>Split（拆分）</strong>：按一个或多个分类键将 DataFrame 拆分为若干独立子集。</li>
+<li><strong>Apply（应用）</strong>：对每个子集独立执行聚合（<code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">count</code>/<code class="inline-code">agg</code>）、转换或过滤运算。</li>
+<li><strong>Combine（合并）</strong>：将各子集计算结果重新整合为新的 Series 或 DataFrame。</li>
+</ol>
+<pre class="ascii-diagram">  # 多维聚合 + 命名聚合（大题高频写法）
+city_summary = df.groupby(&#x27;城市&#x27;).agg(
+    总销售额=(&#x27;销售额&#x27;, &#x27;sum&#x27;),
+    客单价=(&#x27;销售额&#x27;, &#x27;mean&#x27;),
+    订单数=(&#x27;订单编号&#x27;, &#x27;count&#x27;)
+).sort_values(by=&#x27;总销售额&#x27;, ascending=False)</pre>
+<h4>2. 数据透视表（<code class="inline-code">pivot_table</code>）与 <code class="inline-code">groupby</code> 对比</h4>
+<ul>
+<li><strong>核心语法</strong>：<code class="inline-code">pd.pivot_table(df, values='销售额', index='城市', columns='月份', aggfunc='sum', fill_value=0, margins=True)</code></li>
+<li><strong>异同辨析</strong>：两者本质均为分组聚合；<code class="inline-code">groupby</code> 输出一维或层次索引长表，支持灵活自定义 <code class="inline-code">agg</code>/<code class="inline-code">apply</code>；<strong><code class="inline-code">pivot_table</code></strong> 直接生成<strong>行×列二维交叉矩阵</strong>，内置 <code class="inline-code">fill_value</code>（空值补0）与 <code class="inline-code">margins=True</code>（行列总计），更适合管理报表展示。</li>
+</ul>
+<h4>3. 自定义函数映射（<code class="inline-code">map</code> vs <code class="inline-code">apply</code>）</h4>
+<ul>
+<li><strong><code class="inline-code">Series.map(dict_or_func)</code></strong>：仅作用于 Series，实现元素级映射或字典值替换。</li>
+<li><strong><code class="inline-code">DataFrame.apply(func, axis=0/1)</code></strong>：沿列（<code class="inline-code">axis=0</code>）或沿行（<code class="inline-code">axis=1</code>）执行自定义函数，常用于派生复杂业务指标。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点四：时间序列处理（股票与销售趋势核心）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <ol>
+<li><strong>日期转换与时间索引</strong>：</li>
+<ul>
+<li><code class="inline-code">df['date'] = pd.to_datetime(df['date'])</code> 将字符串转为标准 <code class="inline-code">datetime64</code>。</li>
+<li><code class="inline-code">df.set_index('date', inplace=True)</code> 建立 <code class="inline-code">DatetimeIndex</code> 后，可直接按年月切片：<code class="inline-code">df.loc['2018-01':'2018-12']</code>。</li>
+</ul>
+<li><strong>重采样（<code class="inline-code">resample</code>）</strong>：改变时间频率（如日频降频为月频 <code class="inline-code">'M'</code> / 周频 <code class="inline-code">'W'</code> / 季频 <code class="inline-code">'Q'</code>）。</li>
+<ul>
+<li><em>经典股票案例（Slide 98）</em>：每月首个交易日开盘买入、末日收盘卖出计算定投总收益：</li>
+</ul>
+</ol>
+<pre class="ascii-diagram">   m_open = df[&#x27;open&#x27;].resample(&#x27;M&#x27;).first()    # 每月首个交易日开盘价
+   m_close = df[&#x27;close&#x27;].resample(&#x27;M&#x27;).last()   # 每月最后交易日收盘价
+   profit = ((m_close - m_open) * 1000).sum()</pre>
+<ol>
+<li><strong>滑动窗口（<code class="inline-code">rolling</code>）</strong>：沿有序时间序列计算移动统计量，用于平滑短期噪声与提取趋势：</li>
+</ol>
+<pre class="ascii-diagram">   df[&#x27;MA5&#x27;] = df[&#x27;close&#x27;].rolling(window=5).mean()   # 5日移动平均线
+   df[&#x27;VOL20&#x27;] = df[&#x27;close&#x27;].rolling(window=20).std() # 20日滚动波动率</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：描述性统计分析（四大维度与偏度峰度）</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>统计维度</th><th>核心指标与代码</th><th>业务与分布解读</th></tr></thead><tbody><tr><td><strong>集中趋势</strong></td><td>均值 <code class="inline-code">np.mean()</code>、中位数 <code class="inline-code">np.median()</code>、众数 <code class="inline-code">scipy.stats.mode()[0][0]</code></td><td>衡量数据中心位置；偏态数据看中位数更稳健</td></tr><tr><td><strong>离散程度</strong></td><td>极差 <code class="inline-code">np.ptp()</code>、方差 <code class="inline-code">np.var()</code>、标准差 <code class="inline-code">np.std()</code></td><td>衡量数据波动与风险大小</td></tr><tr><td><strong>分布形态</strong></td><td><strong>偏度 <code class="inline-code">s.skew()</code></strong>、<strong>峰度 <code class="inline-code">s.kurt()</code></strong></td><td>正态分布偏度 <span class="math-inline">≈ 0</span>：<strong><span class="math-inline">&gt;0</span> 为右偏（右侧长尾）</strong>，<strong><span class="math-inline">&lt;0</span> 为左偏</strong>；超额峰度 <strong><span class="math-inline">&gt;0</span> 为尖峰厚尾</strong>（极端值多），<strong><span class="math-inline">&lt;0</span> 为平峰扁平</strong></td></tr><tr><td><strong>频数频率</strong></td><td><code class="inline-code">freq = s.value_counts()</code>、<code class="inline-code">pct = freq / len(s)</code></td><td>配合核密度图 <code class="inline-code">sns.kdeplot()</code> 与直方图 <code class="inline-code">plt.hist()</code> 洞察分布</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点二：相关性分析与假设检验（t 检验）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. Pearson vs Spearman 相关性分析</h4>
+<ul>
+<li><strong>Pearson 相关系数 <span class="math-inline">r</span></strong>：衡量两连续变量间<strong>线性相关</strong>强度与方向，<span class="math-inline">r \in [-1, 1]</span>，要求线性关系与近似正态分布；Pandas 用 <code class="inline-code">df.corr(method='pearson')</code>，带显著性检验用 <strong><code class="inline-code">r, p = scipy.stats.pearsonr(x, y)</code></strong>。</li>
+<li><strong>Spearman 等级相关系数</strong>：基于秩次（排名）的非参数方法，适用于<strong>非正态分布、有序分类或非线性单调关系</strong>（<code class="inline-code">df.corr(method='spearman')</code>）。</li>
+<li><strong>显著性判定</strong>：若 <strong><span class="math-inline">p &lt; 0.05</span></strong>（或 <span class="math-inline">0.01</span>），拒绝“无相关”原假设，认为两变量存在统计显著的相关性。</li>
+</ul>
+<h4>2. 假设检验与独立样本 <span class="math-inline">t</span> 检验</h4>
+<ul>
+<li><strong>适用场景</strong>：检验<strong>两组独立样本</strong>的总体均值是否存在显著差异（如品种 A 与品种 B 的产量差异）。</li>
+<li><strong>代码实现</strong>：<code class="inline-code">stat, p_val = scipy.stats.ttest_ind(x, y)</code>。</li>
+<li><strong>判定逻辑</strong>：设原假设 <span class="math-inline">H<sub>0</sub>: \mu<sub>1</sub> = \mu<sub>2</sub></span>，显著性水平 <span class="math-inline">α = 0.05</span>。<span class="math-inline">p</span> 值是在 <span class="math-inline">H<sub>0</sub></span> 成立条件下观测到当前样本及更极端结果的概率；<strong>若 <span class="math-inline">p &lt; α</span> 则拒绝 <span class="math-inline">H<sub>0</sub></span>（两组均值差异显著）</strong>，若 <span class="math-inline">p ≥ α</span> 则不拒绝 <span class="math-inline">H<sub>0</sub></span>。</li>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：方差分析（ANOVA）核心公式与实现</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout term"><p><strong>术语对照</strong>：ANOVA 用于检验<strong>一个或多个分类自变量（通常 <span class="math-inline">≥ 3</span> 组水平）</strong>对<strong>连续因变量均值</strong>的影响是否显著，可避免两两多次 <span class="math-inline">t</span> 检验导致<strong>第一类错误（假阳性率）膨胀</strong>。</p></div>
+<h4>1. 单因素方差分析（One-Way ANOVA）</h4>
+<p>设因素有 <span class="math-inline">m</span> 个水平，每水平做 <span class="math-inline">n</span> 次试验，总样本量 <span class="math-inline">N = nm</span>：</p>
+<ul>
+<li><strong>总变异分解恒等式</strong>：<strong><span class="math-inline">SST = SSA + SSE</span></strong>（总误差平方和 = 组间因素平方和 + 组内随机误差平方和）</li>
+<li><strong>均方与 <span class="math-inline">F</span> 统计量</strong>：<br><span class="math-inline">MSA = (SSA) ÷ (m - 1), \quad MSE = (SSE) ÷ (nm - m), \quad F = (MSA) ÷ (MSE)</span></li>
+<li><strong>判定</strong>：<span class="math-inline">F</span> 值显著大于 1（对应 <span class="math-inline">p &lt; 0.05</span>），说明组间系统性差异远大于组内随机波动，该因素影响显著。</li>
+</ul>
+<h4>2. 无交互作用双因素方差分析（Two-Way ANOVA）</h4>
+<p>行因素（如月份）有 <span class="math-inline">n</span> 个水平，列因素（如城市）有 <span class="math-inline">m</span> 个水平：</p>
+<ul>
+<li><strong>分解恒等式</strong>：<strong><span class="math-inline">SST = SSR + SSC + SSE</span></strong>（行因素 + 列因素 + 随机误差）</li>
+<li><strong>均方与 <span class="math-inline">F</span> 统计量</strong>：<br><span class="math-inline">MSR = (SSR) ÷ (n-1), \quad MSC = (SSC) ÷ (m-1), \quad MSE = (SSE) ÷ ((n-1)(m-1)), \quad F<sub>R</sub> = (MSR) ÷ (MSE), \quad F<sub>C</sub> = (MSC) ÷ (MSE)</span></li>
+</ul>
+<h4>3. <code class="inline-code">statsmodels</code> 快速实现（先宽转长！）</h4>
+<pre class="ascii-diagram">from statsmodels.formula.api import ols
+from statsmodels.stats.anova import anova_lm
+
+  # 宽表必须先转长表：stack().reset_index() 或 melt()
+df_long = data_matrix.stack().reset_index()
+df_long.columns = [&#x27;月份&#x27;, &#x27;城市&#x27;, &#x27;销量&#x27;]
+model = ols(&#x27;销量 ~ C(月份) + C(城市)&#x27;, data=df_long).fit()
+print(anova_lm(model))  # 重点查看 F 值与 PR(&gt;F) 即 p 值</pre>
+<div class="callout warn"><p><strong>易错避坑</strong>：<code class="inline-code">ols('销量 ~ C(城市)', df)</code> 要求输入<strong>长表（一列因素、一列观测值）</strong>，直接传入二维交叉宽表会报错；务必先用 <code class="inline-code">melt()</code> 或 <code class="inline-code">stack().reset_index()</code> 重塑！</p></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点四：线性回归建模与 30 分大题伪代码模板</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 一元与多元线性回归全流程（Scikit-learn）</h4>
+<ul>
+<li><strong>模型形式</strong>：一元 <span class="math-inline">Y = aX + b</span>；多元 <span class="math-inline">Y = a<sub>1X</sub><sub>1</sub> + a<sub>2X</sub><sub>2</sub> + … + a<sub>kX</sub><sub>k</sub> + b</span>。</li>
+<li><strong>五步闭环</strong>：① <code class="inline-code">corr()</code> + 散点图/<code class="inline-code">sns.pairplot(kind='reg')</code> 预检线性趋势 → ② 构造二维特征 <code class="inline-code">X = df[['电视', '电梯', 'App']]</code> 与一维目标 <code class="inline-code">Y = df['销量']</code> → ③ <code class="inline-code">reg = LinearRegression(); reg.fit(X, Y)</code> → ④ 用 <strong><code class="inline-code">reg.score(X, Y)</code> 计算决定系数 <span class="math-inline">R<sup>2</sup></span></strong>（越接近 1 拟合优度越高） → ⑤ 解读 <strong><code class="inline-code">reg.coef_</code></strong>（边际贡献识别高 ROI 渠道）、<code class="inline-code">reg.intercept_</code> 并用 <strong><code class="inline-code">reg.predict([[50, 20, 60]])</code></strong> 预测。</li>
+</ul>
+<h4>2. 期末 30 分商业案例通用伪代码模板（清洗 → 透视 → 统计建模）</h4>
+<pre class="ascii-diagram">import pandas as pd
+from scipy.stats import pearsonr, ttest_ind
+from sklearn.linear_model import LinearRegression
+
+  # 1. 数据读取与清洗（去重 -&gt; 类型 -&gt; 缺失 -&gt; IQR异常值）
+df = pd.read_excel(&#x27;原始业务数据.xlsx&#x27;)
+df.drop_duplicates(subset=[&#x27;订单编号&#x27;], keep=&#x27;first&#x27;, inplace=True)
+df[&#x27;交易日期&#x27;] = pd.to_datetime(df[&#x27;交易日期&#x27;])
+df[&#x27;销售额&#x27;] = pd.to_numeric(df[&#x27;销售额&#x27;], errors=&#x27;coerce&#x27;)
+df[&#x27;销售额&#x27;].fillna(df[&#x27;销售额&#x27;].median(), inplace=True)   # 偏态用中位数
+Q1, Q3 = df[&#x27;销售额&#x27;].quantile(0.25), df[&#x27;销售额&#x27;].quantile(0.75)
+df_clean = df[(df[&#x27;销售额&#x27;] &gt; 0) &amp; (df[&#x27;销售额&#x27;] &lt;= Q3 + 1.5 * (Q3 - Q1))].copy()
+
+  # 2. 分组透视与时间序列衍生
+df_clean[&#x27;月份&#x27;] = df_clean[&#x27;交易日期&#x27;].dt.month
+pivot = pd.pivot_table(df_clean, values=&#x27;销售额&#x27;, index=&#x27;城市&#x27;, columns=&#x27;月份&#x27;,
+                       aggfunc=&#x27;sum&#x27;, fill_value=0, margins=True)
+
+  # 3. 统计检验与回归建模
+r, p_corr = pearsonr(df_clean[&#x27;广告费&#x27;], df_clean[&#x27;销售额&#x27;]) # p&lt;0.05 显著相关
+t_stat, p_t = ttest_ind(group_a, group_b)                   # p&lt;0.05 均值差异显著
+X, Y = ad_df[[&#x27;电视广告费&#x27;, &#x27;电梯广告费&#x27;, &#x27;App广告费&#x27;]], ad_df[&#x27;销量&#x27;]
+reg = LinearRegression().fit(X, Y)
+r2, coefs = reg.score(X, Y), dict(zip(X.columns, reg.coef_))
+pred = reg.predict([[50, 20, 60]])                          # 预算优化预测</pre>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释与辨析自测</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释：假设检验中的 <span class="math-inline">p</span> 值与方差分析（ANOVA）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong><span class="math-inline">p</span> 值（2.5分）</strong>：在原假设 <span class="math-inline">H<sub>0</sub></span> 成立的条件下，观测到当前样本统计量及更极端结果的概率。给定显著性水平 <span class="math-inline">α</span>（常取 0.05），若 <strong><span class="math-inline">p &lt; α</span> 则拒绝 <span class="math-inline">H<sub>0</sub></span></strong>（差异/相关具有统计显著性），若 <span class="math-inline">p ≥ α</span> 则不拒绝 <span class="math-inline">H<sub>0</sub></span>。</li>
+<li><strong>方差分析 ANOVA（2.5分）</strong>：通过将总变异平方和（<span class="math-inline">SST</span>）分解为<strong>组间因素变异（<span class="math-inline">SSA</span>）</strong>与<strong>组内随机误差变异（<span class="math-inline">SSE</span>）</strong>，构造 <strong><span class="math-inline">F</span> 统计量（<span class="math-inline">MSA/MSE</span>）</strong>，用于检验一个或多个分类自变量（通常 <span class="math-inline">≥ 3</span> 组）对连续因变量均值是否具有显著影响的统计方法。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 5分</span></div>
+  <div class="qa-question"><p><strong>请解释：数据透视表（Pivot Table）与时间序列重采样（Resampling）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>数据透视表（2.5分）</strong>：一种多维交叉汇总表，能按指定的行维度、列维度对明细数据进行快速分组与聚合运算（求和、均值、计数等），在 Pandas 中通过 <code class="inline-code">pd.pivot_table(values, index, columns, aggfunc)</code> 实现。</li>
+<li><strong>时间序列重采样（2.5分）</strong>：将时间序列从一种时间频率转换为另一种时间频率的过程（如日交易数据降频聚合为月度数据，或低频升频插值），在 Pandas 中需先建立 <code class="inline-code">DatetimeIndex</code> 后通过 <code class="inline-code">resample('M'/'W'/'Q')</code> 实现。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">二、高频简答题自测</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 Pandas 中 <code class="inline-code">loc</code> 与 <code class="inline-code">iloc</code> 选择数据的核心区别，并说明多条件布尔筛选的语法注意事项。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>索引依据不同（2分）</strong>：<code class="inline-code">loc</code> 按<strong>行/列标签名称</strong>定位；<code class="inline-code">iloc</code> 按<strong>整数位置序号</strong>（从 0 开始）定位。</li>
+<li><strong>切片边界不同（2分）</strong>：<code class="inline-code">loc</code> 切片为<strong>闭区间</strong>（包含终点，如 <code class="inline-code">df.loc['a':'c']</code> 包含 <code class="inline-code">'c'</code>）；<code class="inline-code">iloc</code> 切片为<strong>左闭右开</strong>（不含终点，如 <code class="inline-code">df.iloc[0:3]</code> 不含第 3 行）。</li>
+<li><strong>布尔筛选注意事项（2分）</strong>：多条件组合必须使用位运算符 <strong><code class="inline-code">&amp;</code>（与）、<code class="inline-code">|</code>（或）、<code class="inline-code">~</code>（非）</strong>（不可用 <code class="inline-code">and</code>/<code class="inline-code">or</code>/<code class="inline-code">not</code>），且<strong>每个子条件必须加圆括号</strong>；此外 <code class="inline-code">loc</code> 支持带标签对齐的布尔 Series，<code class="inline-code">iloc</code> 仅支持纯位置布尔数组。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 8分</span></div>
+  <div class="qa-question"><p><strong>在商业数据分析中，如何识别并处理数据表中的缺失值与异常值？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>缺失值识别与处理（4分）</strong>：</li>
+<ul>
+<li>识别：<code class="inline-code">df.isna()</code> / <code class="inline-code">df.isnull()</code> 配合 <code class="inline-code">.sum()</code> 或 <code class="inline-code">df.info()</code> 统计缺失情况。</li>
+<li>处理：① 缺失比例极低或关键主键缺失 → <code class="inline-code">dropna()</code> 删除；② 数值型字段 → <code class="inline-code">fillna()</code> 填充均值或中位数（<strong>右偏分布优先中位数</strong>）；③ 分类字段 → 填充众数或 <code class="inline-code">'未知'</code>；④ 时间序列 → <code class="inline-code">ffill()</code> / <code class="inline-code">bfill()</code> 前后向填充。</li>
+</ul>
+<li><strong>异常值识别与处理（4分）</strong>：</li>
+<ul>
+<li>识别：<code class="inline-code">describe()</code> 极值检查、业务常识校验（如负销量/负价格）、<strong>箱线图 IQR 法</strong>（超出 <span class="math-inline">[Q<sub>1</sub>-1.5IQR, Q<sub>3</sub>+1.5IQR]</span>）及正态假设下的 <strong><span class="math-inline">3\sigma</span> 原则</strong>。</li>
+<li>处理：① 确认录入/采集错误 → 剔除或转缺失值重填；② 极端但合法值 → 缩尾/截断（拉回上下界）或对数变换；③ 重要商业信号（如 VIP 大额订单、刷单欺诈）→ <strong>不可盲目删除</strong>，应单独标记分组分析。</li>
+</ul>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 6分</span></div>
+  <div class="qa-question"><p><strong>比较 <code class="inline-code">merge</code>、<code class="inline-code">concat</code>、<code class="inline-code">join</code> 在数据表拼接中的核心区别与适用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong><code class="inline-code">pd.merge()</code>（2分）</strong>：按一个或多个<strong>公共列（主键）</strong>横向关联合并，类似 SQL <code class="inline-code">JOIN</code>，支持 <code class="inline-code">inner</code>/<code class="inline-code">left</code>/<code class="inline-code">right</code>/<code class="inline-code">outer</code>（默认 <code class="inline-code">inner</code>），适用于<strong>多源异构业务表关联</strong>（如个股表与沪深 300 按 <code class="inline-code">date</code> 合并）。</li>
+<li><strong><code class="inline-code">pd.concat()</code>（2分）</strong>：沿指定轴直接堆叠多个 DataFrame（<code class="inline-code">axis=0</code> 纵向拼行，<code class="inline-code">axis=1</code> 横向拼列），适用于<strong>同结构分期数据合并</strong>（如 1–12 月销售表纵向拼接），并取代了旧版 <code class="inline-code">append()</code>。</li>
+<li><strong><code class="inline-code">df.join()</code>（2分）</strong>：默认基于<strong>行索引（<code class="inline-code">index</code>）</strong>进行横向左连接，语法简洁，适用于行索引已对齐的宽表拼接。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 <code class="inline-code">groupby</code> 的 Split-Apply-Combine 机制，并比较其与 <code class="inline-code">pivot_table</code> 的异同。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>三阶段机制（3分）</strong>：① <strong>Split（拆分）</strong>按分类键将表拆为若干子组；② <strong>Apply（应用）</strong>对各子组独立执行聚合（<code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">count</code>）、转换或过滤；③ <strong>Combine（合并）</strong>将各组结果整合为新 Series 或 DataFrame。</li>
+<li><strong>相同点（1分）</strong>：本质均实现分组聚合统计。</li>
+<li><strong>不同点（2分）</strong>：<code class="inline-code">groupby</code> 输出一维或层次索引长表，支持灵活自定义 <code class="inline-code">agg</code>/<code class="inline-code">apply</code>；<code class="inline-code">pivot_table</code> 直接生成行×列二维交叉矩阵，内置 <code class="inline-code">fill_value</code> 和 <code class="inline-code">margins</code>（行列总计），更适合多维交叉报表展示。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 5 · 8分</span></div>
+  <div class="qa-question"><p><strong>比较相关性分析（Pearson vs Spearman）、独立样本 <span class="math-inline">t</span> 检验与方差分析（ANOVA）的适用场景，并说明方差分析的核心思想。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>采分点</strong>：</p>
+<ol>
+<li><strong>相关性分析（2分）</strong>：衡量<strong>两连续变量间的关联方向与紧密程度</strong>（不证因果）；Pearson 要求线性与正态，Spearman 基于秩次适用于非正态、有序或非线性单调关系。</li>
+<li><strong>独立样本 <span class="math-inline">t</span> 检验（2分）</strong>：检验<strong>一个二分类自变量（2组）</strong>对<strong>连续因变量均值</strong>的影响（<code class="inline-code">ttest_ind</code>）。</li>
+<li><strong>方差分析 ANOVA（2分）</strong>：检验<strong>一个或多个分类自变量（<span class="math-inline">≥ 3</span> 组水平）</strong>对<strong>连续因变量均值</strong>的影响，避免多次 <span class="math-inline">t</span> 检验造成第一类错误膨胀。</li>
+<li><strong>ANOVA 核心思想（2分）</strong>：将总误差平方和 <span class="math-inline">SST</span> 分解为组间因素平方和 <span class="math-inline">SSA</span> 与组内随机误差平方和 <span class="math-inline">SSE</span>，计算均方比 <span class="math-inline">F = MSA/MSE</span>；若 <span class="math-inline">F</span> 显著大于 1（<span class="math-inline">p &lt; 0.05</span>），说明因素水平间存在显著均值差异。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、商业案例与伪代码大题自测</div>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">案例设计题 · 15分</span></div>
+  <div class="qa-question"><p><strong>某消费品公司收集了过去一年全国 5 个城市的每日销售明细表 <code class="inline-code">sales.xlsx</code>（含 <code class="inline-code">order_id, date, city, sales, ad_tv, ad_app</code>），其中存在重复订单、缺失销售额及异常负值。请写出完整的 Pandas 清洗、多维透视、时间序列趋势及多元线性回归建模的 Python 核心逻辑/伪代码，并说明关键判定指标。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考伪代码与采分点</strong>：</p>
+<pre class="ascii-diagram">import pandas as pd
+from sklearn.linear_model import LinearRegression
+
+  # 1. 读取与清洗（5分：去重、日期与数值类型、中位数填补、业务规则+IQR过滤）
+df = pd.read_excel(&#x27;sales.xlsx&#x27;)
+df.drop_duplicates(subset=[&#x27;order_id&#x27;], keep=&#x27;first&#x27;, inplace=True)
+df[&#x27;date&#x27;] = pd.to_datetime(df[&#x27;date&#x27;])
+df[&#x27;sales&#x27;] = pd.to_numeric(df[&#x27;sales&#x27;], errors=&#x27;coerce&#x27;)
+df[&#x27;sales&#x27;].fillna(df[&#x27;sales&#x27;].median(), inplace=True)
+Q1, Q3 = df[&#x27;sales&#x27;].quantile(0.25), df[&#x27;sales&#x27;].quantile(0.75)
+df = df[(df[&#x27;sales&#x27;] &gt; 0) &amp; (df[&#x27;sales&#x27;] &lt;= Q3 + 1.5 * (Q3 - Q1))].copy()
+
+  # 2. 透视表与时间序列重采样/滑动平均（5分）
+df[&#x27;month&#x27;] = df[&#x27;date&#x27;].dt.month
+pivot = pd.pivot_table(df, values=&#x27;sales&#x27;, index=&#x27;city&#x27;, columns=&#x27;month&#x27;,
+                       aggfunc=&#x27;sum&#x27;, fill_value=0, margins=True)
+ts_df = df.set_index(&#x27;date&#x27;).sort_index()
+monthly_sales = ts_df[&#x27;sales&#x27;].resample(&#x27;M&#x27;).sum()
+ma7 = ts_df[&#x27;sales&#x27;].rolling(window=7).mean()
+
+  # 3. 多元线性回归与评估决策（5分：二维X、fit、R²、coef_、predict）
+X = df[[&#x27;ad_tv&#x27;, &#x27;ad_app&#x27;]]   # 注意必须二维
+Y = df[&#x27;sales&#x27;]
+reg = LinearRegression().fit(X, Y)
+r2 = reg.score(X, Y)          # 决定系数R²越接近1拟合越好
+print(&#x27;各渠道边际贡献:&#x27;, dict(zip(X.columns, reg.coef_)), &#x27;截距:&#x27;, reg.intercept_)
+pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
+<p><strong>关键采分点</strong>：① 清洗流程完整且显式 <code class="inline-code">inplace=True</code> 或重新赋值；② <code class="inline-code">pivot_table</code> 四大核心参数正确；③ <code class="inline-code">resample</code>/<code class="inline-code">rolling</code> 前先 <code class="inline-code">to_datetime</code> 与 <code class="inline-code">set_index</code>；④ <code class="inline-code">LinearRegression</code> 自变量 <code class="inline-code">X</code> 为二维 DataFrame，输出 <span class="math-inline">R<sup>2</sup></span> 与 <code class="inline-code">coef_</code> 指导广告预算向边际贡献更高的渠道倾斜。</p></div>
+</article>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 5 章：Pandas 数据分析编程与统计分析（8 题）（共 8 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 8 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{5.1 解释 Pandas 中的 <code class="inline-code">Series</code> 与 <code class="inline-code">DataFrame</code> 数据结构及其相互联系。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>\textbf{<code class="inline-code">Series</code>} 是带自定义标签索引（<code class="inline-code">index</code>）的一维同质数组对象，由索引数组与值数组（<code class="inline-code">values</code>）配对组成；\textbf{<code class="inline-code">DataFrame</code>} 是兼具行索引（<code class="inline-code">index</code>）与列索引（<code class="inline-code">columns</code>）的二维异质表格型数据结构，允许不同列拥有不同数据类型（数值、字符串、日期等）。<strong>联系</strong>：<code class="inline-code">DataFrame</code> 本质上是由多个共享同一行索引的 <code class="inline-code">Series</code> 按列拼接构成的有序字典。</p>
+<p><strong>采分点：</strong><code class="inline-code">Series</code> 一维带索引特征（1.5 分）；<code class="inline-code">DataFrame</code> 二维异质表格特征（1.5 分）；共享行索引的组合关系（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p><strong>5.2 解释单因素方差分析（One-way ANOVA）与皮尔逊相关系数（Pearson Correlation Coefficient）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>单因素方差分析（ANOVA）</strong>是通过比较<strong>组间方差</strong>与<strong>组内方差</strong>的比值（<span class="math-inline">F</span> 统计量），检验单个分类自变量的多个水平（3 组及以上）对连续因变量的均值是否存在统计显著差异的假设检验方法。<strong>皮尔逊相关系数（<span class="math-inline">r</span>）</strong>是衡量两个连续变量之间<strong>线性相关方向与强度</strong>的无量纲指标，取值范围 <span class="math-inline">[-1, 1]</span>，<span class="math-inline">|r|</span> 越接近 1 线性相关性越强，配合 <span class="math-inline">p</span> 值（通常 <span class="math-inline">p&lt;0.05</span>）判断显著性。</p>
+<p><strong>采分点：</strong>ANOVA 组间/组内方差分解与 <span class="math-inline">F</span> 统计量多组均值比较（2 分）；Pearson 线性相关定义、取值区间与显著性（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p>\textbf{5.3 判断正误并说明理由：`<code class="inline-code">在 Pandas 中，</code>df.loc[0:5, 'price']<code class="inline-code"> 与 </code>df.iloc[0:5, 2]` 都会严格选取前 5 行数据。''}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 二者切片边界规则截然不同。<code class="inline-code">loc</code> 基于<strong>标签索引</strong>，其切片为<strong>左闭右闭（包含终点标签）</strong>，当行索引为默认 <code class="inline-code">0,1,2,...</code> 时，<code class="inline-code">df.loc[0:5, 'price']</code> 会选取标签 <code class="inline-code">0</code> 到 <code class="inline-code">5</code> 共 <strong>6 行</strong>；而 <code class="inline-code">iloc</code> 基于<strong>整数位置索引</strong>，遵循 Python 惯例为<strong>左闭右开（不含终点位置）</strong>，<code class="inline-code">df.iloc[0:5, 2]</code> 仅选取位置 <code class="inline-code">0</code> 到 <code class="inline-code">4</code> 共 <strong>5 行</strong>。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；指出 <code class="inline-code">loc</code> 标签闭区间（1.5 分）；指出 <code class="inline-code">iloc</code> 位置半开区间及行数差异（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 章节练习 4</span></div>
+  <div class="qa-question"><p><strong>5.4 判断正误并说明理由：``在股票相关性分析中，只要计算得到两只股票收益率的相关系数 <span class="math-inline">r = 0.72</span>，就足以证明二者存在因果关系。''</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 存在两处关键错误：（1） <strong>相关不等于因果</strong>，高相关系数仅反映两变量同步线性变动趋势，可能源于共同受大盘或行业周期等第三方混杂因素影响，不能直接推断因果；（2） 还需检验统计显著性 <strong><span class="math-inline">p</span> 值</strong>（如 <span class="math-inline">p &lt; 0.05</span>），若样本量极小导致 <span class="math-inline">p ≥ 0.05</span>，该相关性可能仅由随机抽样误差造成。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；指出相关不等于因果及混杂因素（2 分）；强调需检验 <span class="math-inline">p</span> 值显著性（1 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 三、简答题</span></div>
+  <div class="qa-question"><p>\textbf{5.5 比较 Pandas 中 <code class="inline-code">merge</code>、<code class="inline-code">concat</code> 与 <code class="inline-code">join</code> 在多表合并中的核心区别，并简述 <code class="inline-code">groupby</code> 的 Split-Apply-Combine（拆分--应用--合并）机制。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>三类合并对比</strong>：<code class="inline-code">pd.merge()</code> 类似 SQL <code class="inline-code">JOIN</code>，根据一个或多个<strong>公共键列</strong>（<code class="inline-code">on</code>）执行水平关联，支持 <code class="inline-code">inner</code>、<code class="inline-code">left</code>、<code class="inline-code">right</code>、<code class="inline-code">outer</code> 四种连接方式；<code class="inline-code">pd.concat()</code> 沿指定轴（<code class="inline-code">axis=0</code> 纵向堆叠行，<code class="inline-code">axis=1</code> 横向拼接列）直接拼接多个对象；<code class="inline-code">df.join()</code> 是基于<strong>行索引</strong>的便捷横向连接方法。</li>
+<li>\textbf{<code class="inline-code">groupby</code> 三阶段机制}：（1） <strong>Split（拆分）</strong>按一个或多个分组键将原表切分为若干子表；（2） <strong>Apply（应用）</strong>对每个分组独立执行聚合（<code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">agg</code>）、转换（<code class="inline-code">transform</code>）或过滤（<code class="inline-code">filter</code>）；（3） <strong>Combine（合并）</strong>将各组计算结果重新整合为新的 <code class="inline-code">Series</code> 或 <code class="inline-code">DataFrame</code>。</li>
+</ul>
+<p><strong>采分点：</strong>三种合并方法的依据与方向准确（2.5 分）；Split-Apply-Combine 三步流程完整（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 章节练习 6</span></div>
+  <div class="qa-question"><p><strong>5.6 简述商业数据分析中缺失值与异常值的识别及常用处理策略，以及线性回归模型评估的核心指标。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>缺失值</strong>：用 <code class="inline-code">isna().sum()</code> 识别；处理方式包括删除法（<code class="inline-code">dropna()</code>，适用于缺失极少或关键主键缺失）、填充法（<code class="inline-code">fillna()</code>，数值列用均值/中位数，分类列用众数，时间序列用前后向填充 <code class="inline-code">ffill</code>/<code class="inline-code">bfill</code>）及插值法（<code class="inline-code">interpolate()</code>）。</li>
+<li><strong>异常值</strong>：用业务规则（如价格 <span class="math-inline">&lt;0</span>）、描述统计、箱线图 <strong>IQR 法</strong>（超出 <span class="math-inline">[Q<sub>1</sub> - 1.5\mathrm{IQR}, Q<sub>3</sub> + 1.5\mathrm{IQR}]</span>）或 <span class="math-inline">3\sigma</span> 准则识别；处理方式包括剔除、缩尾/盖帽替换或单独标注分析。</li>
+<li><strong>线性回归评估指标</strong>：决定系数 <span class="math-inline">R<sup>2</sup></span>（及调整 <span class="math-inline">R<sup>2</sup></span>，衡量模型解释方差比例）、回归系数显著性 <span class="math-inline">t</span> 检验（<span class="math-inline">p&lt;0.05</span>）、方程整体 <span class="math-inline">F</span> 检验以及预测误差指标（MSE、RMSE、MAE）。</li>
+</ul>
+<p><strong>采分点：</strong>缺失值识别与分场景处理（2 分）；异常值 IQR/规则法与处理（1.5 分）；回归评估核心指标完整（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
+  <div class="qa-question"><p>\textbf{5.7 【编程逻辑与伪代码】参照综合练习 04《股票交易数据分析处理》：给定两张 Excel 表 <code class="inline-code">stock_a.xlsx</code> 与 <code class="inline-code">index_sh.xlsx</code>（均含 <code class="inline-code">trade_date</code> 与 <code class="inline-code">close</code> 列）。请编写完整 Pandas 流程：（1） 读取两表并转换日期列为 <code class="inline-code">datetime</code> 类型、按日期内连接合并；（2） 清洗重复日期与缺失值，按日期升序排序并计算个股日收益率（<code class="inline-code">pct_change()</code>）及 5 日移动平均价（<code class="inline-code">rolling(5).mean()</code>）；（3） 将日期设为索引并按月重采样（<code class="inline-code">resample('ME')</code>）计算月度收盘均值。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">import pandas as pd
+
+  # 1. 读取数据与日期类型标准化
+df_a  = pd.read_excel(&quot;stock_a.xlsx&quot;)[[&quot;trade_date&quot;, &quot;close&quot;]]
+df_sh = pd.read_excel(&quot;index_sh.xlsx&quot;)[[&quot;trade_date&quot;, &quot;close&quot;]]
+df_a[&quot;trade_date&quot;]  = pd.to_datetime(df_a[&quot;trade_date&quot;])
+df_sh[&quot;trade_date&quot;] = pd.to_datetime(df_sh[&quot;trade_date&quot;])
+
+  # 2. 内连接合并与清洗
+df = pd.merge(df_a, df_sh, on=&quot;trade_date&quot;, how=&quot;inner&quot;,
+              suffixes=(&quot;_stock&quot;, &quot;_index&quot;))
+df = df.drop_duplicates(subset=[&quot;trade_date&quot;]).sort_values(&quot;trade_date&quot;)
+df[[&quot;close_stock&quot;, &quot;close_index&quot;]] = df[[&quot;close_stock&quot;, &quot;close_index&quot;]].ffill()
+df = df.dropna()
+
+  # 3. 衍生日收益率与 5 日移动平均线
+df[&quot;ret_stock&quot;] = df[&quot;close_stock&quot;].pct_change()
+df[&quot;ret_index&quot;] = df[&quot;close_index&quot;].pct_change()
+df[&quot;ma5&quot;] = df[&quot;close_stock&quot;].rolling(window=5).mean()
+
+  # 4. 时间序列按月重采样汇总
+df_ts = df.set_index(&quot;trade_date&quot;)
+monthly_close = df_ts[&quot;close_stock&quot;].resample(&quot;ME&quot;).mean()</pre>
+<p><strong>采分点：</strong>读取与 <code class="inline-code">to_datetime</code> 转换（1.5 分）；<code class="inline-code">merge</code> 内连接与去重、排序、前向填充清洗（2.5 分）；<code class="inline-code">pct_change</code>、<code class="inline-code">rolling(5)</code> 与 <code class="inline-code">resample</code> 时间序列处理（3 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 8 · 章节练习 8</span></div>
+  <div class="qa-question"><p>\textbf{5.8 【编程逻辑与伪代码】参照第 6 章统计分析源码：已知零售促销数据集 <code class="inline-code">df_sales</code> 包含列 <code class="inline-code">ad_cost</code>（广告费）、<code class="inline-code">price</code>（单价）、<code class="inline-code">channel</code>（渠道：线上/线下）和 <code class="inline-code">sales</code>（销量）。请编写代码依次完成：（1） 检验线上与线下渠道的平均销量是否存在显著差异（独立样本 <span class="math-inline">t</span> 检验）；（2） 建立以 <code class="inline-code">ad_cost</code> 和 <code class="inline-code">price</code> 为自变量、<code class="inline-code">sales</code> 为因变量的多元线性回归模型并输出拟合摘要（回归系数、<span class="math-inline">R<sup>2</sup></span> 与 <span class="math-inline">p</span> 值）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">from scipy import stats
+import statsmodels.api as sm
+
+  # 1. 独立样本 t 检验：比较线上 vs 线下销量均值差异
+online_sales  = df_sales.loc[df_sales[&quot;channel&quot;] == &quot;线上&quot;, &quot;sales&quot;].dropna()
+offline_sales = df_sales.loc[df_sales[&quot;channel&quot;] == &quot;线下&quot;, &quot;sales&quot;].dropna()
+t_stat, p_val = stats.ttest_ind(online_sales, offline_sales, equal_var=False)
+print(f&quot;t统计量={t_stat:.3f}, p值={p_val:.4f}&quot;)
+if p_val &lt; 0.05:
+    print(&quot;结论：拒绝原假设，线上与线下平均销量存在显著差异&quot;)
+else:
+    print(&quot;结论：未拒绝原假设，两渠道平均销量无显著差异&quot;)
+
+  # 2. 多元线性回归（OLS）建模与评估
+X = sm.add_constant(df_sales[[&quot;ad_cost&quot;, &quot;price&quot;]])  # 必须添加常数截距项
+y = df_sales[&quot;sales&quot;]
+model = sm.OLS(y, X).fit()
+print(model.summary())  # 输出回归系数、t/p值、R^2、Adj.R^2 及 F 检验</pre>
+<p><strong>采分点：</strong>按渠道分组调用 <code class="inline-code">stats.ttest_ind</code> 并依据 <span class="math-inline">p&lt;0.05</span> 给出统计结论（3.5 分）；<code class="inline-code">sm.add_constant</code> 添加截距项与 <code class="inline-code">sm.OLS(y, X).fit()</code> 输出摘要（3.5 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第6章 Pandas 数据分析编程讲义</div>
+    <div class="dl-only-note">原件文件（06-Pandas数据分析编程.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/06-Pandas%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E7%BC%96%E7%A8%8B.md" download="06-Pandas数据分析编程.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 练习04 股票交易数据分析处理综合练习</div>
+    <div class="dl-only-note">原件文件（练习04-股票交易数据分析处理-Pandas综合练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A004-%E8%82%A1%E7%A5%A8%E4%BA%A4%E6%98%93%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E5%A4%84%E7%90%86-Pandas%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0.md" download="练习04-股票交易数据分析处理-Pandas综合练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>

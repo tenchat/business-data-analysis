@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>第8章 PyEcharts、Excel 与 60 分大题模板</title>
+  <link rel="stylesheet" href="../unit.css">
+  <style>
+/* === 果味通透磨砂风 (Apple Frost)：冷珠光灰底 + 分段控制导航 + 克制苹果蓝 === */
+:root {
+  --theme: #0066cc;
+  --theme-dark: #004999;
+  --theme-mid: #2986e5;
+  --theme-light: #edf5ff;
+  --theme-soft: #f5f9ff;
+
+  --gold: #a85500;
+  --gold-bright: #d97706;
+  --gold-light: #fff7eb;
+  --gold-border: #fcd9a8;
+
+  --red: #c9182b;
+  --red-light: #fff1f2;
+  --red-border: #fcc8ce;
+
+  --green: #16794c;
+  --green-light: #edfbf4;
+  --green-border: #b4e8ce;
+
+  --blue: #0066cc;
+  --blue-light: #edf5ff;
+  --blue-border: #c2ddff;
+
+  --paper: #f5f5f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-alt: #f5f5f7;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+  --radius: 18px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background:
+    radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.06), transparent 65%),
+    radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.07), transparent 65%),
+    var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.74;
+  letter-spacing: -0.01em;
+}
+
+.icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--theme);
+  outline-offset: 2px;
+}
+
+/* Crisp Apple-style Hero */
+.chapter-hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 42px 24px 20px;
+  border-bottom: none;
+}
+
+.chapter-hero-inner {
+  max-width: 960px;
+}
+
+.chapter-kicker {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
+}
+
+.hero-star-pill,
+.hero-star-pill.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 12px;
+}
+
+.chapter-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 2.1rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #1d1d1f;
+  line-height: 1.2;
+  margin: 10px 0 12px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.77rem;
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+}
+
+.hero-tag .icon {
+  color: var(--theme);
+  width: 14px;
+  height: 14px;
+}
+
+/* macOS Segmented Control Navigation */
+.nav-bar-wrap {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin-top: 4px;
+}
+
+.nav-bar-inner {
+  max-width: 960px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-tabs {
+  background: rgba(118, 118, 128, 0.1);
+  padding: 3px;
+  border-radius: 11px;
+  gap: 2px;
+}
+
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nav-tab:hover {
+  color: var(--ink);
+  border-color: transparent;
+}
+
+.nav-tab.active {
+  background: #ffffff;
+  color: #1d1d1f;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.filter-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--theme);
+  border-color: rgba(0, 102, 204, 0.35);
+}
+
+.filter-btn.active {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #ffffff;
+}
+
+.recite-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.recite-btn:hover {
+  background: rgba(0, 102, 204, 0.16);
+}
+
+.recite-btn.active {
+  background: var(--theme);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Frosted Bento Cards */
+.page-wrap,
+.chapter-footer {
+  max-width: 960px;
+}
+
+.page-wrap {
+  margin-top: 20px;
+}
+
+.card,
+.qa-item,
+.quiz-toolbar,
+.pdf-block,
+.review-bar,
+.empty-filter-msg {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--shadow-sm);
+}
+
+.card {
+  padding: 26px 28px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-strong);
+}
+
+.card.kp-card,
+.card.kp-card[data-stars="5"],
+.card.kp-card[data-stars="4"],
+.card.kp-card[data-stars="3"] {
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+}
+
+.card-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+.card-header h2,
+.card-header h3 {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1d1d1f;
+}
+
+.star-badge {
+  border-radius: 999px;
+  border: none !important;
+  padding: 4px 11px;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.star-badge.s5 {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.star-badge.s4 {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--gold);
+}
+
+.star-badge.s3 {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+}
+
+.card h4 {
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: #1d1d1f;
+  background: rgba(0, 0, 0, 0.03);
+  border-left: 3px solid var(--theme);
+  border-radius: 0 10px 10px 0;
+  padding: 6px 13px;
+}
+
+.card p strong,
+.card li strong,
+.card td strong {
+  color: #004999;
+  background: rgba(0, 102, 204, 0.09);
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.card.kp-card[data-stars="5"] p strong,
+.card.kp-card[data-stars="5"] li strong {
+  color: #b01325;
+  background: rgba(201, 24, 43, 0.09);
+}
+
+.card em,
+.qa-item em {
+  color: var(--ink-subtle);
+  background: transparent;
+  font-family: inherit;
+}
+
+.card ol > li::before {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border: none;
+  font-weight: 650;
+}
+
+.card.kp-card[data-stars="5"] ol > li::before {
+  background: rgba(201, 24, 43, 0.1);
+  color: var(--red);
+}
+
+.card ul > li::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--theme);
+  top: 0.68em;
+  left: 4px;
+}
+
+.card.kp-card[data-stars="5"] ul > li::before {
+  background: var(--red);
+}
+
+.card ul ul > li::before {
+  width: 4px;
+  height: 4px;
+  background: transparent !important;
+  border: 1.5px solid #86868b;
+  top: 0.72em;
+}
+
+/* Subtle Tinted Callouts */
+.callout {
+  border-radius: 13px;
+  padding: 14px 16px;
+  border: 1px solid transparent;
+}
+
+.callout.exam {
+  background: rgba(201, 24, 43, 0.06);
+  border-color: rgba(201, 24, 43, 0.16);
+  color: #8f1120;
+}
+
+.callout.term {
+  background: rgba(0, 102, 204, 0.06);
+  border-color: rgba(0, 102, 204, 0.16);
+  color: #004080;
+}
+
+.callout.warn {
+  background: rgba(217, 119, 6, 0.08);
+  border-color: rgba(217, 119, 6, 0.18);
+  color: #854400;
+}
+
+/* Tables & Mermaid */
+.table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+th {
+  background: rgba(0, 0, 0, 0.03);
+  color: #1d1d1f;
+  font-weight: 600;
+}
+
+tr:nth-child(even) td {
+  background: rgba(0, 0, 0, 0.015);
+}
+
+.mermaid-wrap {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(0, 0, 0, 0.045) 1px, transparent 0),
+    linear-gradient(180deg, rgba(245, 245, 247, 0.78), rgba(255, 255, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid rgba(0, 0, 0, 0.065);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.mermaid svg {
+  font-family: var(--font-sans) !important;
+  overflow: visible;
+}
+
+.mermaid .node rect,
+.mermaid .node polygon,
+.mermaid .node circle {
+  rx: 12px;
+  ry: 12px;
+  stroke-width: 1px !important;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.045));
+  transition: filter 0.18s ease;
+}
+
+.mermaid .node:hover rect,
+.mermaid .node:hover polygon {
+  filter: drop-shadow(0 4px 12px rgba(0, 102, 204, 0.1));
+}
+
+/* Harmonize standard Mermaid classDef nodes (root / s5 / s4 / s3) with Apple Frost */
+.mermaid .node.root rect,
+.mermaid .node.root polygon {
+  fill: #0071e3 !important;
+  stroke: #0066cc !important;
+}
+.mermaid .node.root .nodeLabel,
+.mermaid .node.root span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.mermaid .node.s5 rect,
+.mermaid .node.s5 polygon {
+  fill: #fff5f6 !important;
+  stroke: #f5b8c0 !important;
+}
+.mermaid .node.s5 .nodeLabel,
+.mermaid .node.s5 span {
+  color: #b01325 !important;
+  fill: #b01325 !important;
+}
+
+.mermaid .node.s4 rect,
+.mermaid .node.s4 polygon {
+  fill: #fffaf0 !important;
+  stroke: #f3d299 !important;
+}
+.mermaid .node.s4 .nodeLabel,
+.mermaid .node.s4 span {
+  color: #9a4d00 !important;
+  fill: #9a4d00 !important;
+}
+
+.mermaid .node.s3 rect,
+.mermaid .node.s3 polygon {
+  fill: #f2f8ff !important;
+  stroke: #bddaff !important;
+}
+.mermaid .node.s3 .nodeLabel,
+.mermaid .node.s3 span {
+  color: #0052a3 !important;
+  fill: #0052a3 !important;
+}
+
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.mermaid .flowchart-link,
+.mermaid .edgePath .path {
+  stroke: #b5b5bd !important;
+  stroke-width: 1.45px !important;
+}
+
+.mermaid marker path,
+.mermaid .arrowheadPath {
+  fill: #a1a1aa !important;
+  stroke: #a1a1aa !important;
+}
+
+.mermaid .edgeLabel {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--ink-muted) !important;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px !important;
+}
+
+.inline-code {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1d1d1f;
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Q&A */
+.qa-section-title {
+  color: #1d1d1f;
+  border-left: 3px solid var(--theme);
+  font-weight: 700;
+}
+
+.qa-item,
+.qa-item.mcq,
+.qa-item.short {
+  border-left: 1px solid var(--border);
+  padding: 22px 26px;
+}
+
+.qa-type {
+  background: rgba(0, 102, 204, 0.1);
+  color: var(--theme);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.qa-question ul > li {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+
+.qa-question ul > li:hover {
+  border-color: rgba(0, 102, 204, 0.4);
+  background: rgba(0, 102, 204, 0.04);
+}
+
+.qa-toggle,
+.btn-outline,
+.pdf-btn,
+.review-btn {
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--theme);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.qa-toggle:hover,
+.btn-outline:hover,
+.pdf-btn:hover,
+.review-btn:hover {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.pdf-btn.primary {
+  background: var(--theme);
+  border-color: var(--theme);
+  color: #ffffff;
+}
+
+.qa-answer {
+  background: rgba(22, 121, 76, 0.07);
+  border: 1px solid rgba(22, 121, 76, 0.18);
+  border-radius: 12px;
+}
+
+.review-btn.done {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+body.recite-mode .page-wrap .card strong,
+body.recite-mode .page-wrap .qa-answer strong {
+  background: rgba(0, 0, 0, 0.08);
+  filter: blur(5px);
+}
+
+body.recite-mode .page-wrap .card strong.revealed,
+body.recite-mode .page-wrap .qa-answer strong.revealed {
+  filter: none;
+  background: rgba(22, 121, 76, 0.12);
+  color: var(--green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .chapter-hero { padding: 26px 16px 16px; }
+  .chapter-hero h1 { font-size: 1.55rem; }
+  .nav-bar-inner { margin: 0 12px; }
+  .page-wrap, .chapter-footer { padding: 0 12px; }
+  .card { padding: 20px 18px; }
+}
+  
+/* High-contrast Apple Frost Mermaid Subgraph / Cluster & NodeLabel Fix */
+.mermaid .cluster rect {
+  fill: #f5f9ff !important;
+  stroke: #b8d4f5 !important;
+  stroke-width: 1.4px !important;
+  rx: 12px !important;
+  ry: 12px !important;
+}
+.mermaid .cluster-label .nodeLabel,
+.mermaid .cluster-label span,
+.mermaid .cluster-label p,
+.mermaid .cluster-label div {
+  color: #004999 !important;
+  fill: #004999 !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+}
+.mermaid .nodeLabel,
+.mermaid .label {
+  font-size: 14px !important;
+}
+
+</style>
+</head>
+<body data-unit-id="7">
+  <header class="chapter-hero">
+    <div class="chapter-hero-inner">
+      <div class="hero-top-row">
+        <span class="chapter-kicker">UNIT 07 · Ch08+案例</span>
+        <span class="hero-star-pill s5">★★★★★ 决胜大题</span>
+      </div>
+      <h1>第8章 PyEcharts、Excel 与 60 分大题模板</h1>
+      <div class="hero-tags"><span class="hero-tag">🏆 60分商业案例五步模板</span>
+        <span class="hero-tag">✨ PyEcharts交互可视化</span>
+        <span class="hero-tag">📑 Excel数据透视四区</span>
+        <span class="hero-tag">🧠 30分带行号精细伪代码</span></div>
+    </div>
+  </header>
+
+  <div class="nav-bar-wrap">
+    <div class="nav-bar-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" type="button" data-target="tab1">📋 核心考点总览</button>
+<button class="nav-tab" type="button" data-target="tab2">✨ PyEcharts 交互可视化</button>
+<button class="nav-tab" type="button" data-target="tab3">📑 Excel 数据透视分析</button>
+<button class="nav-tab" type="button" data-target="tab4">🏆 60分案例五步满分模板</button>
+<button class="nav-tab" type="button" data-target="tab5">✏️ 模拟自测题</button>
+<button class="nav-tab" type="button" data-target="tab6">📝 章节巩固练习</button>
+<button class="nav-tab" type="button" data-target="raw-materials">📄 原始课件</button>
+      </div>
+      <div class="star-filter" aria-label="按重要程度筛选考点">
+        <span class="star-filter-label">星级筛选：</span>
+        <button class="filter-btn active" type="button" data-min="0">全部考点</button>
+        <button class="filter-btn" type="button" data-min="4">★★★★+</button>
+        <button class="filter-btn" type="button" data-min="5">★★★★★</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="section active" id="section-tab1">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>60 分商业案例全链路与本章知识导图</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="mermaid-wrap"><div class="mermaid">flowchart TD
+  subgraph C1[&quot;前半程：问题定义、采集与清洗&quot;]
+    direction LR
+    S1[&quot;1. 管理问题定义&lt;br/&gt;4~5个可量化问题 (6~8分)&quot;]:::s5 --&gt; S2[&quot;2. 数据获取&lt;br/&gt;爬虫 / API / CSV·Excel&quot;]:::s4
+    S2 --&gt; S3[&quot;3. 清洗与预处理&lt;br/&gt;去重 / 缺失 / 异常 / 衍生&quot;]:::s4
+  end
+  subgraph C2[&quot;后半程：存储、分析与决策呈现&quot;]
+    direction LR
+    S4[&quot;4. 结构化存储&lt;br/&gt;CSV / Excel / MySQL分表&quot;]:::s3 --&gt; S5[&quot;5. 多维分析建模&lt;br/&gt;描述 / 分组 / 相关 / 趋势&quot;]:::s5
+    S5 --&gt; S6[&quot;6. 交互可视化与决策&lt;br/&gt;PyEcharts + 假设推演建议&quot;]:::root
+  end
+  subgraph C3[&quot;支撑工具与核心采分点&quot;]
+    direction LR
+    T1[&quot;PyEcharts配置与图表 ★★★★&quot;]:::s4
+    T2[&quot;Excel透视表多维思维 ★★★&quot;]:::s3
+    T3[&quot;数据结构演进(8分) + 精细伪代码(30分)&quot;]:::s5
+  end
+  C1 --&gt; C2
+  C2 -.-&gt; C3
+  classDef root fill:#0066cc,stroke:#004999,color:#ffffff,font-weight:bold
+  classDef s5 fill:#fef2f2,stroke:#b91c1c,stroke-width:2px,color:#7f1d1d,font-weight:bold
+  classDef s4 fill:#fef3c7,stroke:#d97706,stroke-width:1.5px,color:#78350f,font-weight:bold
+  classDef s3 fill:#e6f0ef,stroke:#0f3d3e,stroke-width:1.2px,color:#092627</div></div>
+<div class="callout exam"><p><strong>考情提示</strong>：闭卷期末试卷总分 100 分 = <strong>名词解释（20分）+ 简答题（20分）+ 商业案例设计大题（60分）</strong>。压轴 60 分大题要求以项目负责人身份完成 <strong>5 大任务</strong>，其中<strong>第 4 步编程逻辑/精细伪代码独占 30 分</strong>，严禁用笼统功能说明替代，必须采用<strong>带顺序行号的代码级逻辑</strong>！</p></div>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>本章模块考情权重表</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>知识模块</th><th>考情星级</th><th>主要考查题型</th><th>核心命题方向与拿分关键</th></tr></thead><tbody><tr><td><strong>商业数据分析综合案例五步设计</strong></td><td>★★★★★</td><td>商业案例大题（60 分）</td><td>全课程压轴核心，串联爬虫、清洗、存储、分析、可视化全链路，<strong>精细伪代码（30 分）</strong>与<strong>各阶段数据结构演进</strong>决定高分上限</td></tr><tr><td><strong>PyEcharts 核心概念与配置项体系</strong></td><td>★★★★</td><td>名词解释、简答题、大题可视化环节</td><td>PyEcharts 特点、与 Matplotlib 对比、<code class="inline-code">set_global_opts</code> 全局配置项、<code class="inline-code">set_series_opts</code> 系列配置项、<code class="inline-code">render()</code> 流程</td></tr><tr><td><strong>PyEcharts 商务高级图表选型</strong></td><td>★★★</td><td>名词解释、简答题、大题可视化环节</td><td>漏斗图、涟漪散点图、水球图、仪表盘、词云图、K 线图、地图与组合图表的业务场景及核心数据格式</td></tr><tr><td><strong>Excel 商务数据分析</strong></td><td>★★★</td><td>名词解释、简答题、商业思维</td><td>自动/自定义筛选、条件格式高亮、数据透视表四区结构、透视图与多维交叉归因思维</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab2">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：PyEcharts 概述、特点与链式调用</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 定义与标准导入</h4>
+<ol>
+<li><strong>核心定位</strong>：<code class="inline-code">pyecharts</code> 是基于纯 JavaScript 商业级图表库 <strong>ECharts</strong> 开发的 Python 第三方模块，在 <strong>Python 与 ECharts 之间搭建桥梁</strong>，无需编写 JS 即可生成兼容主流浏览器、<strong>可交互</strong>的商业级 HTML 图表。</li>
+<li><strong>安装与导入</strong>：</li>
+<ul>
+<li>安装命令：<code class="inline-code">pip install pyecharts</code></li>
+<li>图表类导入：<code class="inline-code">from pyecharts.charts import Bar, Funnel, EffectScatter, Liquid, Gauge, WordCloud, Kline</code></li>
+<li>配置项导入：<code class="inline-code">from pyecharts import options as opts</code></li>
+<li>内置主题导入：<code class="inline-code">from pyecharts.globals import ThemeType</code></li>
+</ul>
+</ol>
+<h4>2. 链式调用（Method Chaining）</h4>
+<ul>
+<li>对象调用每个配置方法（如 <code class="inline-code">add_xaxis()</code>、<code class="inline-code">add_yaxis()</code>、<code class="inline-code">set_global_opts()</code>）后仍返回<strong>图表对象自身</strong>，支持用点号 <code class="inline-code">.</code> 连续串接配置，代码紧凑直观：</li>
+</ul>
+<pre class="ascii-diagram">chart = (
+    Bar(init_opts=opts.InitOpts(theme=ThemeType.DARK))
+    .add_xaxis(x)
+    .add_yaxis(&quot;分店A&quot;, y1)
+    .set_global_opts(title_opts=opts.TitleOpts(title=&quot;产品销售额对比图&quot;))
+)
+chart.render(&quot;图表配置项.html&quot;)</pre>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点二：PyEcharts 与 Matplotlib 核心对比</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>对比维度</th><th>Matplotlib</th><th>PyEcharts</th></tr></thead><tbody><tr><td><strong>底层技术引擎</strong></td><td>Python 原生绘图库（底层 C/Agg 渲染）</td><td>基于 <strong>ECharts</strong>（纯 JavaScript 商业级图表库）</td></tr><tr><td><strong>输出格式</strong></td><td>静态位图/矢量图（<code class="inline-code">.png</code> / <code class="inline-code">.jpg</code> / <code class="inline-code">.pdf</code> / <code class="inline-code">.svg</code>）</td><td><strong>交互式网页文件（<code class="inline-code">.html</code>）</strong>或 Notebook 内嵌交互图</td></tr><tr><td><strong>交互能力</strong></td><td>基本为静态图，交互性较弱</td><td><strong>强交互性</strong>：支持鼠标悬停提示、区域缩放、图例开关、工具箱下载/切换视图、视觉映射筛选</td></tr><tr><td><strong>美观度与中文支持</strong></td><td>默认偏学术风格，中文需手动配置字体（<code class="inline-code">SimHei</code>）与负号</td><td>默认商业级质感，内置多种主题（<code class="inline-code">ThemeType</code>）；<strong>天然支持中文</strong>；内置漏斗、水球、仪表盘、词云、地图等</td></tr><tr><td><strong>语法风格</strong></td><td>面向对象（<code class="inline-code">fig, ax</code>）或状态机（<code class="inline-code">plt.xxx</code>）</td><td>面向对象 + <strong>链式调用</strong> + 结构化配置项（<code class="inline-code">set_global_opts</code> / <code class="inline-code">set_series_opts</code>）</td></tr><tr><td><strong>典型适用场景</strong></td><td>学术论文配图、统计探索分析、科研静态报告</td><td><strong>商业 BI 仪表板、管理层交互式汇报大屏、Web 集成展示</strong></td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>考点三：三大配置项体系（高频核心）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <h4>1. 初始化配置项 <code class="inline-code">InitOpts</code></h4>
+<ul>
+<li>在实例化图表对象时通过 <code class="inline-code">init_opts=opts.InitOpts(...)</code> 传入；常用参数：<code class="inline-code">theme=ThemeType.DARK</code>（内置主题如 <code class="inline-code">LIGHT</code>、<code class="inline-code">DARK</code>、<code class="inline-code">CHALK</code>、<code class="inline-code">ROMANTIC</code>、<code class="inline-code">MACARONS</code>）、<code class="inline-code">width='900px'</code>、<code class="inline-code">height='500px'</code>。</li>
+</ul>
+<h4>2. 全局配置项 <code class="inline-code">set_global_opts()</code>（控制整图公共元素）</h4>
+<div class="table-wrap"><table><thead><tr><th>配置项函数</th><th>参数名</th><th>核心作用与常用参数</th></tr></thead><tbody><tr><td><strong><code class="inline-code">TitleOpts()</code></strong></td><td><code class="inline-code">title_opts</code></td><td>主/副标题：<code class="inline-code">title</code>、<code class="inline-code">pos_left='left'/'center'</code>、<code class="inline-code">title_textstyle_opts=opts.TextStyleOpts(font_size=30)</code></td></tr><tr><td><strong><code class="inline-code">AxisOpts()</code></strong></td><td><code class="inline-code">xaxis_opts</code> / <code class="inline-code">yaxis_opts</code></td><td>坐标轴特性：<code class="inline-code">name</code>、<code class="inline-code">name_location='end'/'middle'</code>、<code class="inline-code">name_gap</code>、<code class="inline-code">type_='value'/'category'</code>、<code class="inline-code">is_scale=True</code>（脱离 0 值，K 线图常用）</td></tr><tr><td><strong><code class="inline-code">LegendOpts()</code></strong></td><td><code class="inline-code">legend_opts</code></td><td>图例显示与布局：<code class="inline-code">is_show=True/False</code>、<code class="inline-code">pos_left</code>/<code class="inline-code">pos_top</code>、<code class="inline-code">orient='horizontal'/'vertical'</code></td></tr><tr><td><strong><code class="inline-code">TooltipOpts()</code></strong></td><td><code class="inline-code">tooltip_opts</code></td><td>鼠标悬停提示框：<code class="inline-code">is_show=True</code>、<code class="inline-code">trigger='item'/'axis'</code>、<code class="inline-code">formatter='{a}<br>{b}:{c}'</code>、<code class="inline-code">background_color</code></td></tr><tr><td><strong><code class="inline-code">ToolboxOpts()</code></strong></td><td><code class="inline-code">toolbox_opts</code></td><td>交互工具箱（保存图片、数据视图、还原、切换柱状/折线图）：<code class="inline-code">is_show=True</code>、<code class="inline-code">orient='horizontal'</code></td></tr><tr><td><strong><code class="inline-code">VisualMapOpts()</code></strong></td><td><code class="inline-code">visualmap_opts</code></td><td>视觉映射（数值映射为颜色深浅或图形大小）：<code class="inline-code">is_show=True</code>、<code class="inline-code">type_='color'/'size'</code>、<code class="inline-code">min_</code>、<code class="inline-code">max_</code></td></tr><tr><td><strong><code class="inline-code">DataZoomOpts()</code></strong></td><td><code class="inline-code">datazoom_opts</code></td><td>区域缩放（长序列浏览）：<code class="inline-code">is_show=True</code>、<code class="inline-code">type_='slider'</code>（滑块）或 <code class="inline-code">type_='inside'</code>（滚轮内置缩放）</td></tr></tbody></table></div>
+<div class="callout term"><p><strong>术语速记</strong>：<code class="inline-code">TooltipOpts</code> 的 <code class="inline-code">formatter</code> 模板变量中，<strong><code class="inline-code">{a}</code></strong> = 系列名（<code class="inline-code">series_name</code>），<strong><code class="inline-code">{b}</code></strong> = 数据项/类目名，<strong><code class="inline-code">{c}</code></strong> = 数值，<strong><code class="inline-code">{d}</code></strong> = 百分比（饼图/漏斗图专用）。</p></div>
+<h4>3. 系列配置项 <code class="inline-code">set_series_opts()</code>（控制具体数据系列样式与标注）</h4>
+<ul>
+<li>可通过 <code class="inline-code">chart.set_series_opts(...)</code> 统一设置，或在 <code class="inline-code">add()</code> / <code class="inline-code">add_yaxis()</code> 内部按单个系列传参：</li>
+<ul>
+<li><strong><code class="inline-code">LabelOpts()</code></strong>：数据标签显示（<code class="inline-code">is_show</code>、<code class="inline-code">position='inside'/'top'</code>、<code class="inline-code">font_size</code>、<code class="inline-code">color</code>）。</li>
+<li><strong><code class="inline-code">MarkPointOpts()</code></strong>：标记特殊极值点（如最大值 <code class="inline-code">type_='max'</code>、最小值 <code class="inline-code">type_='min'</code>）。</li>
+<li><strong><code class="inline-code">MarkLineOpts()</code></strong>：标记参考线（如平均值线 <code class="inline-code">type_='average'</code>、目标警戒线）。</li>
+<li><strong><code class="inline-code">LineStyleOpts()</code></strong>：线条样式（线宽 <code class="inline-code">width</code>、线型 <code class="inline-code">type_='solid'/'dashed'</code>、颜色 <code class="inline-code">color</code>）。</li>
+<li><strong><code class="inline-code">SplitAreaOpts()</code> / <code class="inline-code">AreaStyleOpts()</code></strong>：坐标轴分隔区域与填充透明度（K 线图常用）。</li>
+</ul>
+</ul>
+</article>
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点四：商务高级图表选型与 <code class="inline-code">render</code> 流程</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 八大商务高级图表数据格式与业务场景</h4>
+<div class="table-wrap"><table><thead><tr><th>图表类型</th><th>PyEcharts 类</th><th>核心数据格式要求</th><th>关键参数</th><th>典型商务业务场景</th></tr></thead><tbody><tr><td><strong>漏斗图</strong></td><td><code class="inline-code">Funnel()</code></td><td>二元组列表 <code class="inline-code">[i for i in zip(x, y)]</code></td><td><code class="inline-code">sort_='descending'</code>、<code class="inline-code">gap=15</code>、<code class="inline-code">LabelOpts(position='inside')</code></td><td><strong>电商流量转化</strong>（浏览→加购→下单→支付→成交）、销售线索转化</td></tr><tr><td><strong>涟漪散点图</strong></td><td><code class="inline-code">EffectScatter()</code></td><td><code class="inline-code">add_xaxis(x)</code> + <code class="inline-code">add_yaxis(name, y)</code>（<code class="inline-code">Series</code> 需 <code class="inline-code">.tolist()</code>）</td><td><code class="inline-code">symbol_size=15</code>、<code class="inline-code">AxisOpts(type_='value')</code></td><td><strong>客户购买力/RFM 分布</strong>（年龄 vs 消费额）、突出高价值或异常客户</td></tr><tr><td><strong>水球图</strong></td><td><code class="inline-code">Liquid()</code></td><td><strong>0~1 小数列表</strong> <code class="inline-code">data=[a / t]</code></td><td><code class="inline-code">shape='circle'/'rect'/'diamond'</code>；多水球用 <code class="inline-code">center</code> 定位</td><td><strong>展示单个百分数</strong>：业绩达成率、KPI 完成进度、好评率</td></tr><tr><td><strong>仪表盘</strong></td><td><code class="inline-code">Gauge()</code></td><td>二元组列表 <code class="inline-code">[('完成率', '62.25')]</code></td><td><code class="inline-code">split_number=10</code>、<code class="inline-code">radius='80%'</code></td><td><strong>展示单个百分数/预警区间</strong>：目标完成率、风险预警等级</td></tr><tr><td><strong>词云图</strong></td><td><code class="inline-code">WordCloud()</code></td><td>二元组列表 <code class="inline-code">[z for z in zip(name, value)]</code></td><td><code class="inline-code">word_size_range=[6, 66]</code>、<code class="inline-code">shape='circle'/'star'</code></td><td><strong>高频关键词权重</strong>：票房热度、<strong>短视频评论/弹幕舆情热词</strong></td></tr><tr><td><strong>K 线图</strong></td><td><code class="inline-code">Kline()</code></td><td>X 为日期；Y 为二维列表 <code class="inline-code">[[open, close, lowest, highest], ...]</code></td><td>严格按<strong>开盘、收盘、最低、最高</strong>排序；配 <code class="inline-code">is_scale=True</code> 与 <code class="inline-code">DataZoomOpts</code></td><td><strong>金融证券股价走势</strong>（如 <code class="inline-code">tushare</code> 获取股票绘制日 K 线）</td></tr><tr><td><strong>地理地图</strong></td><td><code class="inline-code">Map()</code> / <code class="inline-code">Geo()</code></td><td><code class="inline-code">[(省份/城市, 数值), ...]</code></td><td><code class="inline-code">maptype='china'</code>，常配 <code class="inline-code">VisualMapOpts(is_piecewise=True)</code></td><td>区域销售额热力分布、各省 GDP 对比、物流/客源地流向</td></tr><tr><td><strong>组合图表</strong></td><td><code class="inline-code">Page</code> / <code class="inline-code">Grid</code> / <code class="inline-code">Tab</code></td><td>传入多个已生成的图表对象 <code class="inline-code">chart1, chart2</code></td><td><code class="inline-code">Page</code>（顺序平铺）、<code class="inline-code">Grid</code>（同画布并行）、<code class="inline-code">Tab</code>（选项卡切换）</td><td><strong>商业综合分析网页集成</strong>（如短视频平台综合汇报多页签大屏）</td></tr></tbody></table></div>
+<h4>2. <code class="inline-code">render()</code> 输出 HTML 标准四步流程</h4>
+<ol>
+<li><strong>导入模块</strong>：导入图表类（<code class="inline-code">pyecharts.charts</code>）、配置项（<code class="inline-code">options as opts</code>）与可选主题（<code class="inline-code">ThemeType</code>）。</li>
+<li><strong>准备数据</strong>：读取并清洗数据，将 Pandas <code class="inline-code">Series</code> 转为 Python 原生 <code class="inline-code">list</code>（<code class="inline-code">.tolist()</code>）或二元组列表（<code class="inline-code">zip(x, y)</code>）。</li>
+<li><strong>实例化与配置</strong>：创建图表对象（传 <code class="inline-code">InitOpts</code>）→ 绑定数据（<code class="inline-code">add_xaxis</code>/<code class="inline-code">add_yaxis</code> 或 <code class="inline-code">add</code>）→ 设置 <code class="inline-code">set_global_opts()</code> 与 <code class="inline-code">set_series_opts()</code>。</li>
+<li><strong>渲染输出</strong>：调用 <strong><code class="inline-code">chart.render('文件名.html')</code></strong> 生成独立交互式 HTML（Notebook 中可用 <code class="inline-code">chart.render_notebook()</code> 内嵌渲染）。</li>
+</ol>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li>直接将 Pandas <code class="inline-code">Series</code> 传入 <code class="inline-code">add_xaxis</code>/<code class="inline-code">add_yaxis</code> 易导致渲染空白，务必先 <strong><code class="inline-code">.tolist()</code></strong> 转为原生列表；</li>
+<li><strong>K 线图四价顺序</strong>必须是 <strong><code class="inline-code">[open, close, lowest, highest]</code></strong>（开、收、低、高），切勿写成开高低收；</li>
+<li><strong>水球图 <code class="inline-code">Liquid</code></strong> 传 <code class="inline-code">0~1</code> 小数（如 <code class="inline-code">68%</code> 传 <code class="inline-code">[0.68]</code>），直接传 <code class="inline-code">[68]</code> 会溢出；</li>
+<li><code class="inline-code">Funnel</code>/<code class="inline-code">WordCloud</code>/<code class="inline-code">Gauge</code> 为非直角坐标系图表，使用 <strong><code class="inline-code">add(series_name, data_pair=...)</code></strong> 而非 <code class="inline-code">add_xaxis</code>/<code class="inline-code">add_yaxis</code>。</li>
+</ol></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab3">
+<article class="card kp-card" data-stars="4">
+  <div class="card-header">
+    <h2>考点一：Excel 四大核心分析工具</h2>
+    <span class="star-badge s4">★★★★ 高频重点</span>
+  </div>
+  <h4>1. 数据筛选（Filtering）</h4>
+<ul>
+<li><strong>基本自动筛选</strong>：按精确值或类别过滤记录（<em>如雇员分析中筛选“保密级别 = 机密”的员工</em>）。</li>
+<li><strong>自定义筛选</strong>：按数值区间、文本包含或“与/或”逻辑组合过滤（<em>如筛选“年薪 &gt;= 30000 且 &lt;= 50000”的员工</em>）。</li>
+</ul>
+<h4>2. 条件格式（Conditional Formatting）</h4>
+<ul>
+<li>根据设定规则自动改变单元格背景色、字体或添加数据条、色阶、图标集，实现<strong>视觉化异常预警与重点群体高亮</strong>（<em>如高亮“工程部”员工、用红绿色阶标识高次品率批次或亏损分支机构</em>）。</li>
+</ul>
+<h4>3. 数据透视表（PivotTable）——四区结构（高频简答）</h4>
+<p>无需编写复杂公式即可实现多维交叉汇总，其四大核心布局区域为：</p>
+<ol>
+<li><strong>筛选器（Report Filter）</strong>：对整张透视表执行顶层全局筛选（如按年份/地区切换）。</li>
+<li><strong>行标签（Rows）</strong>：纵向分类分组维度（如部门、产品类别、日期）。</li>
+<li><strong>列标签（Columns）</strong>：横向交叉对比维度（如性别、保密级别、机器编号）。</li>
+<li><strong>值（Values）</strong>：设置度量指标的聚合方式（求和、平均值、计数、最值）及<strong>值显示方式</strong>（如“列汇总百分比”“行汇总百分比”，专门用于计算<strong>各产品在各地区的市场占有率</strong>）。</li>
+</ol>
+<ul>
+<li><strong>日期组合（Grouping）</strong>：将明细交易日期按“日/月/季度/年”自动分组，一键生成<strong>日报表、月报表</strong>。</li>
+</ul>
+<h4>4. 数据透视图（PivotChart）</h4>
+<ul>
+<li>与数据透视表<strong>动态双向联动</strong>，在透视表切换筛选条件或拖拽维度时图表同步刷新，常用于直观呈现<strong>月销售趋势</strong>（折线图）与<strong>机构/人员绩效对比</strong>（柱形图）。</li>
+</ul>
+<div class="callout warn"><p><strong>易错避坑</strong>：</p>
+<ol>
+<li>源数据表若存在<strong>合并单元格、空列标题、表内小计行</strong>，会导致创建透视表失败或汇总数值翻倍；</li>
+<li>数值列若混入空格或文本，透视表会默认将汇总方式设为<strong>“计数”而非“求和”</strong>，需先清洗或手动切换值字段设置。</li>
+</ol></div>
+</article>
+<article class="card kp-card" data-stars="3">
+  <div class="card-header">
+    <h2>考点二：四大经典案例的商务分析思维</h2>
+    <span class="star-badge s3">★★★ 基础掌握</span>
+  </div>
+  <div class="table-wrap"><table><thead><tr><th>案例名称</th><th>核心管理问题</th><th>Excel 组合分析思路</th><th>决策输出方向</th></tr></thead><tbody><tr><td><strong>产品及生产分析</strong></td><td>找出生产质量/效率问题根源</td><td>以“次品率/产量”为值，分别与<strong>产品型号、员工、机器编号、生产批量</strong>交叉透视，条件格式标红高次品率组合</td><td>定位故障机器检修、培训薄弱员工、优化单次生产批量上限</td></tr><tr><td><strong>顾客分析</strong></td><td>洞察顾客特征与购买行为</td><td>按年龄/性别/地区/收入分群，透视客单价、购买频次、偏好品类与支付方式</td><td>锁定核心高价值客群，实施精准差异化促销与会员分级运营</td></tr><tr><td><strong>雇员分析</strong></td><td>掌握薪酬公平性与编制结构</td><td>① 行=部门、列=性别、值=工资均值；② 行=职务、列=保密级别、值=员工计数；结合条件格式核查异常</td><td>优化部门薪酬结构、完善涉密岗位权限管理</td></tr><tr><td><strong>旅行社分析</strong></td><td>决定是否关停分支、精简咨询员</td><td>交叉透视各分支机构销售额、利润率、订单量及趋势，下钻透视各咨询员人均产值/成单率并用透视图对比</td><td>关停持续亏损且无潜力分支；淘汰或转岗末位低效咨询员</td></tr></tbody></table></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab4">
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第一步：提炼商业管理问题（6~8 分）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>答题原则</strong>：紧扣题干商业背景，提炼 <strong>4~5 个具体、可量化、有业务决策指向</strong>的管理问题；按“<strong>现状摸底 → 结构对比 → 因果归因 → 时间趋势 → 文本/深度洞察</strong>”递进展开。</li>
+<li><strong>实战示范（以《练习06-短视频平台综合分析》为例）</strong>：</li>
+<ol>
+<li><strong>【生态现状】</strong> 该品类头部、腰部、尾部账号的粉丝规模、认证等级分布及播放/互动表现的整体水平与离散程度如何？</li>
+<li><strong>【爆款归因】</strong> 视频客观属性（时长、发布时段、账号粉丝基数）与互动指标（播放、点赞、评论、收藏、转发）是否存在显著相关性？哪些是关键驱动变量？</li>
+<li><strong>【分层对比】</strong> 不同认证等级或细分标签的账号，在内容产出效率（视频数）与单条平均互动率上有何差异？</li>
+<li><strong>【时间趋势】</strong> 按时间线观察，该品类建号增长趋势与视频发布量、热度随季节/星期/时段的变化规律是什么？</li>
+<li><strong>【舆情偏好】</strong> 观众在评论区与弹幕中最常提及的高频关键词、痛点需求与情感倾向是什么？</li>
+</ol>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第二步：设计数据处理逻辑流程（8~10 分）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>答题铁律</strong>：必须 <strong>“画流程图 + 每一步详细文字说明”</strong> 双保险，标准 6 阶段缺一不可：</li>
+<ol>
+<li><strong>需求定义与指标设计</strong>：将管理问题拆解为可量化指标（如 <code class="inline-code">互动率 = (点赞+评论+收藏+转发)/播放量</code>），明确采集实体与字段清单。</li>
+<li><strong>多源数据获取</strong>：用 Python 爬虫（<code class="inline-code">requests</code> + <code class="inline-code">re</code>/<code class="inline-code">BeautifulSoup</code>/JSON）或导入企业 CSV/Excel/数据库，采集原始账号（≥500 条）与视频及评论数据（≥10000 条）。</li>
+<li><strong>数据清洗与预处理</strong>：用 <code class="inline-code">Pandas</code> 去重、处理缺失值与异常值、统一格式（将 <code class="inline-code">"1.2万"</code> 转为 <code class="inline-code">12000</code>、发布时间转 <code class="inline-code">datetime</code>）并构造衍生指标。</li>
+<li><strong>结构化数据存储</strong>：按实体分表持久化至 CSV/Excel 或 MySQL（账号表、视频表），通过外键 <code class="inline-code">account_id</code> 关联复用。</li>
+<li><strong>多维数据分析与建模</strong>：基于 <code class="inline-code">NumPy</code>、<code class="inline-code">Pandas</code>、<code class="inline-code">SciPy</code>、<code class="inline-code">jieba</code> 开展描述统计、分组对比、皮尔逊相关性分析、时间序列聚合与词频统计。</li>
+<li><strong>交互式可视化与决策支持</strong>：用 <code class="inline-code">Matplotlib</code> / <code class="inline-code">PyEcharts</code> 生成柱状图、折线图、散点图、词云图，通过 <code class="inline-code">Tab</code>/<code class="inline-code">Page</code> 集成网页汇报支撑决策。</li>
+</ol>
+</ul>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第三步：设计各阶段基本数据结构（8~10 分）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>答题三要素</strong>：写清 <strong>数据实体名 + 具体字段名 + 数据类型</strong>（<code class="inline-code">int</code>/<code class="inline-code">float</code>/<code class="inline-code">str</code>/<code class="inline-code">datetime</code>/<code class="inline-code">bool</code>），并<strong>体现阶段演进</strong>；若某阶段与上一阶段完全一致，直接注明“<strong>同【XX阶段】</strong>”省时防重复。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>处理阶段</th><th>数据实体</th><th>核心数据项（字段名）与数据类型</th><th>阶段演进说明</th></tr></thead><tbody><tr><td><strong>1. 数据获取（原始）</strong></td><td><code class="inline-code">Raw_Account</code>（原始账号）</td><td><code class="inline-code">account_id</code>(<code class="inline-code">str</code>), <code class="inline-code">account_name</code>(<code class="inline-code">str</code>), <code class="inline-code">auth_info</code>(<code class="inline-code">str</code>), <code class="inline-code">create_time</code>(<code class="inline-code">str</code>), <code class="inline-code">fans_raw</code>(<code class="inline-code">str</code>, 如<code class="inline-code">"12.5万"</code>), <code class="inline-code">video_count</code>(<code class="inline-code">int</code>)</td><td>网页原始文本，日期与带“万”数值暂为字符型</td></tr><tr><td><strong>1. 数据获取（原始）</strong></td><td><code class="inline-code">Raw_Video</code>（原始视频）</td><td><code class="inline-code">video_id</code>(<code class="inline-code">str</code>), <code class="inline-code">account_id</code>(<code class="inline-code">str</code> 外键), <code class="inline-code">title</code>(<code class="inline-code">str</code>), <code class="inline-code">publish_time</code>(<code class="inline-code">str</code>), <code class="inline-code">duration</code>(<code class="inline-code">str</code>), <code class="inline-code">play_raw</code>/<code class="inline-code">like_raw</code>/<code class="inline-code">comment_raw</code>(<code class="inline-code">str</code>), <code class="inline-code">comment_text</code>(<code class="inline-code">str</code>)</td><td>原始互动量含单位字符，评论为非结构化长文本</td></tr><tr><td><strong>2. 清洗与预处理</strong></td><td><code class="inline-code">Clean_Account</code>（规范账号）</td><td><code class="inline-code">create_time</code>→<code class="inline-code">datetime</code>；<code class="inline-code">fans_num</code>→<code class="inline-code">int</code>；<strong>新增</strong> <code class="inline-code">account_tier</code>(<code class="inline-code">str</code>, 头部/腰部/尾部)</td><td>完成类型转换、单位清洗与分层标签构造</td></tr><tr><td><strong>2. 清洗与预处理</strong></td><td><code class="inline-code">Clean_Video</code>（规范视频）</td><td><code class="inline-code">publish_time</code>→<code class="inline-code">datetime</code>；<code class="inline-code">duration_sec</code>→<code class="inline-code">int</code>；播放/点赞/评论→<code class="inline-code">int</code>；<strong>新增</strong> <code class="inline-code">interact_rate</code>(<code class="inline-code">float</code>), <code class="inline-code">publish_hour</code>(<code class="inline-code">int</code>)</td><td>剔除负播放等异常值，构造核心业务衍生指标</td></tr><tr><td><strong>3. 数据存储</strong></td><td><code class="inline-code">t_account</code> / <code class="inline-code">t_video</code></td><td><strong>同【清洗与预处理阶段】</strong></td><td>存为 CSV 或 MySQL 分表，以 <code class="inline-code">account_id</code> 建立一对多关联</td></tr><tr><td><strong>4. 分析与可视化输出</strong></td><td><code class="inline-code">Summary_Stats</code> / <code class="inline-code">Corr_Matrix</code> / <code class="inline-code">Time_Trend</code> / <code class="inline-code">Word_Freq</code></td><td>汇总表(<code class="inline-code">str</code>+<code class="inline-code">float</code>)；相关矩阵(皮尔逊 <span class="math-inline">r</span> 为 <code class="inline-code">float</code>)；趋势表(<code class="inline-code">year_month</code>, <code class="inline-code">video_total</code>:<code class="inline-code">int</code>, <code class="inline-code">avg_play</code>:<code class="inline-code">float</code>)；词频表 <code class="inline-code">[(word:str, freq:int)]</code></td><td>聚合为统计结果表与二元组列表，直接对接绘图</td></tr></tbody></table></div>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第四步：带顺序行号的精细伪代码（独占 30 分！）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>必考铁律</strong>：绝不能写“爬取数据、清洗缺失值、画柱状图”这类笼统功能说明！必须采用<strong>带顺序行号（1, 2, 3...）的精细伪代码</strong>（等价于真实代码颗粒度），覆盖<strong>获取 → 清洗 → 分析 → 可视化</strong>四大模块。</p></div>
+<h4>模块一：数据获取（网络爬虫，第 1~15 行）</h4>
+<pre class="ascii-diagram">1. 导入 requests、re（或 BeautifulSoup、json）、time、pandas 模块
+2. 定义目标平台列表页 URL 模板与请求头 headers（包含 User-Agent 与 Cookie 防反爬）
+3. 初始化空列表 account_list = []、video_list = []
+4. 循环遍历页码 page 从 1 到最大页数（直至账号数 &gt;= 500）：
+5.     拼接当前页 URL，调用 requests.get(url, headers=headers, timeout=10) 发送 GET 请求
+6.     判断 response.status_code 是否等于 200；若不等于 200，记录异常日志并 continue 跳过
+7.     获取网页源码 response.text（或调用 response.json() 解析 JSON 响应）
+8.     用正则表达式（或 JSON 节点 / BeautifulSoup 标签）提取 account_id、名称、认证、粉丝数、视频数
+9.     将单个账号封装为字典并 append 追加至 account_list
+10.    调用 time.sleep(2) 设置延时，避免触发平台反爬限流
+11. 遍历 account_list 中的每个 account_id：
+12.    构造该账号视频列表接口 URL，发送 GET 请求并校验状态码 200
+13.    解析返回数据，循环提取 video_id、标题、发布时间、时长、播放/点赞/收藏/转发/评论/弹幕及评论文本
+14.    将每条视频记录（绑定外键 account_id）追加至 video_list
+15. 将 account_list 与 video_list 转为 DataFrame，调用 to_csv(..., encoding=&#x27;utf-8-sig&#x27;, index=False) 保存</pre>
+<h4>模块二：数据清洗与预处理（第 16~27 行）</h4>
+<pre class="ascii-diagram">16. 调用 pd.read_csv() 分别读取原始账号表 df_acc 和原始视频表 df_vid
+17. 按主键去重：df_acc 按 account_id 调用 drop_duplicates(keep=&#x27;first&#x27;)；df_vid 按 video_id 去重
+18. 缺失值处理：核心数值列（播放量、点赞数）为空用 dropna() 删除；认证信息、评论文本用 fillna(&#x27;无&#x27;) 填充
+19. 定义数值清洗函数 parse_num(text)：
+20.    含 &#x27;万&#x27; 则去掉 &#x27;万&#x27; 转浮点乘以 10000；含 &#x27;亿&#x27; 乘以 1e8；否则直接转为整数 int
+21. 对 df_acc[&#x27;fans_raw&#x27;] 及 df_vid 播放、点赞、评论等列调用 apply(parse_num) 转为标准整数型
+22. 时间转换：调用 pd.to_datetime() 将发布时间转为日期时间型，提取年份、月份和小时 publish_hour
+23. 异常值过滤：筛选保留 播放量 &gt; 0、时长 &gt; 0 且 点赞数 &lt;= 播放量 的合理记录
+24. 衍生指标构造：
+25.    按粉丝数分位数利用 pd.cut() 为账号打上 &#x27;头部/腰部/尾部&#x27; 层级标签 account_tier
+26.    在 df_vid 中计算综合互动率 interact_rate = (点赞 + 评论 + 收藏 + 转发) / 播放量
+27. 将清洗后的 df_acc 与 df_vid 写入规范 CSV（或通过 SQLAlchemy/pymysql 写入 MySQL）</pre>
+<h4>模块三：多维数据分析（第 28~36 行）</h4>
+<pre class="ascii-diagram">28. 数据关联：调用 pd.merge(df_vid, df_acc, on=&#x27;account_id&#x27;, how=&#x27;left&#x27;) 构建分析宽表 df_all
+29. 描述统计：对核心数值列调用 describe()，输出均值、标准差、中位数、四分位数与最值
+30. 分组对比：对 df_all 按 account_tier 分组（groupby），聚合计算各层级平均播放量、平均互动率与单均点赞
+31. 相关性分析：提取 [粉丝数, 视频时长, 播放, 点赞, 评论, 收藏] 调用 .corr(method=&#x27;pearson&#x27;) 计算相关矩阵，并用 scipy.stats.pearsonr() 检验显著性 p 值
+32. 时间趋势：将 publish_time 设为索引，按月 resample(&#x27;M&#x27;) 或按 publish_hour 分组统计发布量与平均播放趋势
+33. 文本词频分析：
+34.    导入 jieba 分词库，读取中文停用词表 stopwords
+35.    拼接全部评论/弹幕文本，调用 jieba.lcut() 分词，过滤单字及停用词
+36.    使用 collections.Counter 统计词频，调用 most_common(100) 提取 Top100 高频词二元组 word_freq</pre>
+<h4>模块四：PyEcharts 交互可视化与集成（第 37~45 行）</h4>
+<pre class="ascii-diagram">37. 从 pyecharts.charts 导入 Bar、Line、EffectScatter、WordCloud、Tab，导入 options as opts
+38. 绘制分组对比柱状图（Bar）：
+39.    账号层级 list 设为 X 轴（add_xaxis），平均播放量/互动率转 list 设为 Y 轴（add_yaxis）
+40.    调用 set_global_opts() 配置 TitleOpts、AxisOpts、TooltipOpts、ToolboxOpts
+41. 绘制时间趋势折线图（Line）：X 轴为月份/时段，Y 轴为平均播放量，配置 DataZoomOpts(type_=&#x27;slider&#x27;) 滑块缩放
+42. 绘制相关性涟漪散点图（EffectScatter）：X 轴视频时长 list，Y 轴评论数 list，坐标轴设为 type_=&#x27;value&#x27;
+43. 绘制评论词云图（WordCloud）：传入 word_freq 二元组列表，设置 word_size_range=[12, 66] 与 shape=&#x27;star&#x27;
+44. 多图网页集成：实例化 Tab()，依次调用 tab.add() 集成柱状图、折线图、散点图与词云图
+45. 调用 tab.render(&#x27;短视频平台综合分析报告.html&#x27;) 生成交互式综合分析网页</pre>
+</article>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第五步：假设推演式管理对策（6~8 分）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <ul>
+<li><strong>答题公式</strong>：闭卷无真实运行结果，必须用 <strong>“假设分析发现（若结果显示……）→ 业务归因 → 具体可执行措施 → 预期效果”</strong> 句式，且<strong>与第一步 4~5 个管理问题逐一闭环呼应</strong>：</li>
+<ol>
+<li><strong>生态分层对策（呼应问题 1 &amp; 3）</strong>：<em>假设分析显示</em>头部账号占超 70% 流量但互动率低于腰部垂直账号 → 品牌方采用“<strong>头部做曝光 + 腰部做转化</strong>”组合投放，平台对高互动腰部账号给予流量加权。</li>
+<li><strong>爆款创作对策（呼应问题 2）</strong>：<em>假设相关性分析表明</em> 60~120 秒区间完播率与评论数最高 → 制定内容 SOP，<strong>核心干货前置前 5 秒</strong>，严控时长并设结尾互动提问撬动评论转发。</li>
+<li><strong>发布时段对策（呼应问题 4）</strong>：<em>假设时间分析发现</em>工作日 19:00~22:00 及周末午后为流量高峰 → 建立<strong>定频定时发布机制</strong>，在高峰前 30 分钟卡点发布，提前 2 周布局季节热点选题。</li>
+<li><strong>舆情转化对策（呼应问题 5）</strong>：<em>假设词云高频出现</em>“求链接”“没看懂”“避坑” → 针对痛点推出“<strong>保姆级教程/避坑合集</strong>”反哺选题，并及时挂载橱窗或置顶答疑，打通种草—转化闭环。</li>
+</ol>
+</ul>
+<div class="callout tip"><p><strong>致命失分坑警告</strong>：① 把 30 分伪代码写成 3 行笼统功能说明（丢分重灾区）；② 数据结构漏写字段数据类型或无阶段演进；③ 流程只画图不写说明或只写文字不画图；④ 管理建议编造“已算出真实结果”或与第一步问题脱节。</p></div>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-tab5">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<div class="qa-section-title">一、名词解释与概念辨析</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 1 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释什么是 PyEcharts 的“全局配置项（<code class="inline-code">set_global_opts</code>）”与“系列配置项（<code class="inline-code">set_series_opts</code>）”？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>全局配置项（<code class="inline-code">set_global_opts</code>）</strong>：用于控制整个图表公共组件样式与交互行为的配置体系（需导入 <code class="inline-code">options as opts</code>），包括标题（<code class="inline-code">TitleOpts</code>）、图例（<code class="inline-code">LegendOpts</code>）、坐标轴（<code class="inline-code">AxisOpts</code>）、提示框（<code class="inline-code">TooltipOpts</code>）、工具箱（<code class="inline-code">ToolboxOpts</code>）、视觉映射（<code class="inline-code">VisualMapOpts</code>）和区域缩放（<code class="inline-code">DataZoomOpts</code>）。（2分）</li>
+<li><strong>系列配置项（<code class="inline-code">set_series_opts</code>）</strong>：用于针对具体某一组数据系列本身进行图形样式与标注定制的配置体系（也可在 <code class="inline-code">add</code>/<code class="inline-code">add_yaxis</code> 内部传参），常见包括数据标签（<code class="inline-code">LabelOpts</code>）、极值标记（<code class="inline-code">MarkPointOpts</code>）、参考线（<code class="inline-code">MarkLineOpts</code>）、线条样式（<code class="inline-code">LineStyleOpts</code>）和区域填充样式（<code class="inline-code">AreaStyleOpts</code>）。（2分）</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">名词解释 2 · 4分</span></div>
+  <div class="qa-question"><p><strong>请解释什么是“伪代码（Pseudocode）”，以及在闭卷商业数据分析案例大题中的编写要求？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>核心定义</strong>：伪代码是介于自然语言与具体编程语言之间的算法与程序逻辑描述方式，“有代码的实质，没有严格语法的外壳”。（2分）</li>
+<li><strong>闭卷编写要求</strong>：必须采用<strong>带顺序行号（1, 2, 3...）</strong>的逐行逻辑描述（允许核心 Python 语句 + 中文逻辑混合），颗粒度等价于可执行代码（写清请求、状态码校验、解析、清洗、统计与绘图步骤），严禁用笼统功能说明替代。（2分）</li>
+</ol></div>
+</article>
+<div class="qa-section-title">二、高频简答题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 1 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 PyEcharts 与 Matplotlib 的主要区别及各自的适用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>底层引擎与输出格式</strong>：Matplotlib 是 Python 原生绘图库，输出静态图（PNG/PDF/SVG）；PyEcharts 基于 JS 的 ECharts 库，输出交互式 HTML 网页。（1.5分）</li>
+<li><strong>交互能力</strong>：Matplotlib 交互弱；PyEcharts 支持悬停提示、滑块/滚轮缩放、图例开关、工具箱导出等强交互。（1.5分）</li>
+<li><strong>美观度与图表丰富度</strong>：Matplotlib 偏学术且中文需手动配字体；PyEcharts 内置商业主题，天然支持中文，内置漏斗、水球、仪表盘、词云、地图等商业图表。（1.5分）</li>
+<li><strong>适用场景</strong>：Matplotlib 适合科研论文配图与静态统计探索；PyEcharts 适合商业 BI 看板、管理层交互式汇报与 Web 集成。（1.5分）</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 2 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述漏斗图、水球图/仪表盘、词云图、K 线图在商务分析中的典型场景及核心数据格式要求。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>漏斗图（<code class="inline-code">Funnel</code>）</strong>：用于多阶段递减转化流程分析（如电商浏览→加购→下单→支付→成交）；数据格式为 <code class="inline-code">(阶段名, 数值)</code> 二元组列表。（1.5分）</li>
+<li><strong>水球图（<code class="inline-code">Liquid</code>）与仪表盘（<code class="inline-code">Gauge</code>）</strong>：均用于展示<strong>单个百分数</strong>指标（业绩达成率、KPI 完成度）；水球图传 <code class="inline-code">0~1</code> 小数列表（如 <code class="inline-code">[0.68]</code>），仪表盘传 <code class="inline-code">[('指标名', '数值')]</code> 二元组列表。（1.5分）</li>
+<li><strong>词云图（<code class="inline-code">WordCloud</code>）</strong>：用于高频关键词与舆情权重展示（电影热度、短视频评论热词）；数据格式为 <code class="inline-code">(关键词, 频次)</code> 二元组列表。（1.5分）</li>
+<li><strong>K 线图（<code class="inline-code">Kline</code>）</strong>：用于金融股价走势分析；X 轴为日期列表，Y 轴必须按 <strong><code class="inline-code">[开盘价, 收盘价, 最低价, 最高价]</code></strong> 严格排序的二维列表。（1.5分）</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 3 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述 Excel 数据透视表的四个核心区域及其在企业商务分析中的主要作用。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>四个核心布局区域</strong>（4分）：</li>
+<ul>
+<li><strong>筛选器</strong>：对整张透视表进行顶层全局维度过滤；</li>
+<li><strong>行标签</strong>：纵向分类分组维度（如部门、产品类别、日期）；</li>
+<li><strong>列标签</strong>：横向交叉对比维度（如性别、机器编号、地区）；</li>
+<li><strong>值</strong>：设置度量指标的聚合方式（求和/均值/计数）及值显示方式（如占比）。</li>
+</ul>
+<li><strong>主要商务作用</strong>（2分）：无需复杂公式即可快速实现多维交叉汇总、计算市场占有率等结构占比、按日期自动分组生成日报表/月报表，并联动数据透视图动态洞察趋势与异常归因。</li>
+</ol></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">简答题 4 · 6分</span></div>
+  <div class="qa-question"><p><strong>简述商业数据分析项目的标准 6 阶段数据处理逻辑流程。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong>（每步 1 分，需说明核心动作）</p>
+<ol>
+<li><strong>需求定义与指标设计</strong>：明确商业管理问题，拆解可量化核心指标与数据清单；</li>
+<li><strong>多源数据获取</strong>：通过网络爬虫、API 或内部 CSV/Excel/数据库采集原始数据；</li>
+<li><strong>数据清洗与预处理</strong>：去重、缺失值与异常值处理、格式标准化与衍生指标构造；</li>
+<li><strong>结构化数据存储</strong>：按实体分表持久化存入 CSV/Excel 或 MySQL 关系型数据库；</li>
+<li><strong>多维数据分析与建模</strong>：运用描述统计、分组对比、相关性、时间序列或词频分析挖掘规律；</li>
+<li><strong>交互式可视化与决策支持</strong>：用图表呈现结果，通过假设推演提出可落地管理建议。</li>
+</ol></div>
+</article>
+<div class="qa-section-title">三、排错与实战避坑题</div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">代码排错题 · 5分</span></div>
+  <div class="qa-question"><p><strong>某同学用 PyEcharts 绘制股票 K 线图与业绩达成率水球图时，写出了如下代码，请指出其中的 3 处错误并改正：</strong></p>
+<pre class="ascii-diagram">kline = Kline().add_xaxis(df[&#x27;date&#x27;]).add_yaxis(&quot;日K&quot;, [[open, high, low, close]])
+liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>错误 1（Pandas Series 直接传入）</strong>：<code class="inline-code">df['date']</code> 为 <code class="inline-code">Series</code>，易导致 JSON 序列化异常或空白，应改为 <strong><code class="inline-code">df['date'].tolist()</code></strong>。（1.5分）</li>
+<li><strong>错误 2（K 线四价顺序错误）</strong>：<code class="inline-code">Kline</code> 的 Y 轴必须按 <strong><code class="inline-code">[open, close, lowest, highest]</code>（开、收、低、高）</strong> 顺序打包，而非 <code class="inline-code">[open, high, low, close]</code>。（2分）</li>
+<li><strong>错误 3（水球图未传 0~1 小数）</strong>：<code class="inline-code">Liquid</code> 接收 <code class="inline-code">0~1</code> 之间的小数列表，68% 应改为 <strong><code class="inline-code">[0.68]</code></strong>（或 <code class="inline-code">[68 / 100]</code>），传 <code class="inline-code">[68]</code> 会导致满屏溢出。（1.5分）</li>
+</ol></div>
+</article>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">案例设计自检题 · 5分</span></div>
+  <div class="qa-question"><p><strong>在期末 60 分商业案例大题中，如何规范书写“各阶段数据结构”与“商业管理建议”才能拿满这两部分分数？</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>【参考答案与采分点】</strong></p>
+<ol>
+<li><strong>各阶段数据结构满分规范（2.5分）</strong>：</li>
+<ul>
+<li>写清三要素：<strong>数据实体名 + 具体字段名 + 每个字段的数据类型</strong>（<code class="inline-code">int</code>/<code class="inline-code">float</code>/<code class="inline-code">str</code>/<code class="inline-code">datetime</code>）；</li>
+<li>体现<strong>阶段演进</strong>（如获取阶段含“万”为字符型→清洗后转整型并新增衍生指标→分析阶段变为聚合汇总表）；</li>
+<li>若某阶段与前一阶段结构一致，直接注明“同【XX阶段】”避免冗长抄写。</li>
+</ul>
+<li><strong>商业管理建议满分规范（2.5分）</strong>：</li>
+<ul>
+<li>闭卷无真实运行结果，严禁编造“已算出的真实结论”，必须用 <strong>“假设分析结果显示…… → 归因 → 具体措施 → 预期效果”</strong> 的推演句式；</li>
+<li>每一条建议必须与第一步提炼的 4~5 个管理问题<strong>逐一闭环呼应</strong>。</li>
+</ul>
+</ol></div>
+</article>
+</section>
+<section class="section" id="section-tab6">
+<div class="quiz-toolbar">
+  <span>点击每题下方按钮显示或收起答案</span>
+  <button class="btn-outline" id="toggleAllAnswers" type="button">全部展开答案</button>
+</div>
+<article class="card kp-card" data-stars="5">
+  <div class="card-header">
+    <h2>第 7 章：PyEcharts 交互式可视化、Excel 数据透视与综合商业案例（7 题）（共 7 题）</h2>
+    <span class="star-badge s5">★★★★★ 必考核心</span>
+  </div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
+  <div class="qa-question"><p>% ============================================================</p>
+<p>\textbf{7.1 解释 PyEcharts 的全局配置项（<code class="inline-code">set_global_opts</code>）与系列配置项（<code class="inline-code">set_series_opts</code>）。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>PyEcharts 是基于百度 ECharts 的 Python 交互式可视化库，通过链式调用配置项定制图表。\textbf{全局配置项（<code class="inline-code">set_global_opts</code>）}用于控制整张画布的公共组件，如标题（<code class="inline-code">TitleOpts</code>）、提示框（<code class="inline-code">TooltipOpts</code>）、图例（<code class="inline-code">LegendOpts</code>）、视觉映射（<code class="inline-code">VisualMapOpts</code>）、区域缩放（<code class="inline-code">DataZoomOpts</code>）和工具箱（<code class="inline-code">ToolboxOpts</code>）。\textbf{系列配置项（<code class="inline-code">set_series_opts</code>）}用于控制具体数据系列的图形与标注细节，如数据标签（<code class="inline-code">LabelOpts</code>）、标记点/线（<code class="inline-code">MarkPointOpts</code>/<code class="inline-code">MarkLineOpts</code>）和线条样式（<code class="inline-code">LineStyleOpts</code>）。</p>
+<p><strong>采分点：</strong>全局配置项作用及至少 3 个典型组件（2 分）；系列配置项作用及至少 2 个典型组件（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
+  <div class="qa-question"><p><strong>7.2 解释 Excel 数据透视表（PivotTable）及其四个核心布局区域。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>Excel 数据透视表</strong>是一种无需编写公式即可通过拖拽字段对海量明细数据进行快速多维分组汇总、交叉统计与动态下钻的交互式商业分析工具。其四个核心布局区域为：<strong>筛选器（Filters）</strong>控制全局过滤维度；<strong>行（Rows）</strong>定义纵轴分类分组；<strong>列（Columns）</strong>定义横轴交叉维度；<strong>值（Values）</strong>放置待汇总指标并指定聚合方式（求和、计数、平均值、占比等）。</p>
+<p><strong>采分点：</strong>数据透视表免公式多维交叉汇总定义（2 分）；筛选器、行、列、值四个区域及作用完整（2 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
+  <div class="qa-question"><p><strong>7.3 判断正误并说明理由：`<code class="inline-code">在期末 60 分商业数据分析案例大题的编程逻辑环节，只要用自然语言笼统写清</code>对数据进行清洗、统计分析并画图展示'即可拿到大部分分数。''</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 期末 60 分商业案例大题中，<strong>主要环节的编程逻辑/伪代码独占约 30 分</strong>，是全卷最高权重得分点。仅写笼统功能描述属于严重失分雷区；高分标准要求结合前面定义的数据结构，采用<strong>Python 语法 + 中文注释混合的带步骤精细伪代码</strong>，明确写出文件/接口读取、去重/缺失/异常清洗的具体条件、分组聚合或统计检验的关键逻辑以及核心图表渲染流程。</p>
+<p><strong>采分点：</strong>判断正确（1 分）；指出 30 分权重及笼统描述的失分风险（1.5 分）；说明精细伪代码需含具体操作步骤与数据结构呼应（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 4 · 三、简答题</span></div>
+  <div class="qa-question"><p><strong>7.4 对比 PyEcharts 与 Matplotlib 的核心差异及各自适用场景，并列举漏斗图、水球图、词云图、K 线图的典型商务应用场景。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>PyEcharts vs Matplotlib</strong>：<strong>Matplotlib</strong> 输出静态高清位图/矢量图（PNG/PDF），细粒度学术定制能力强，适合科研论文、静态报告与印刷出版；<strong>PyEcharts</strong> 基于 Web 前端引擎输出独立交互式 HTML 文件（<code class="inline-code">render()</code>），支持鼠标悬停提示、缩放、动态筛选与主题切换，美观度高，适合企业管理驾驶舱、BI 大屏与网页交互汇报。</li>
+<li><strong>四类高级图表商务场景</strong>：<strong>漏斗图（Funnel）</strong>用于电商浏览--加购--下单--支付转化率流失分析；<strong>水球图（Liquid）</strong>用于直观展示年度 KPI 达成率或项目完成进度；<strong>词云图（WordCloud）</strong>用于商品评论、舆情高频关键词提取展示；<strong>K 线图（Kline）</strong>用于金融证券开盘/收盘/最高/最低价走势分析。</li>
+</ul>
+<p><strong>采分点：</strong>输出形式、交互性与适用场景对比（2.5 分）；四种高级图表商务场景全部准确（2.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
+  <div class="qa-question"><p><strong>7.5 简述一个完整商业数据分析项目的五步标准答题与实施框架（对应期末 60 分案例大题的五项核心任务）。</strong></p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong>完整商业数据分析项目应遵循闭环五步框架：</p>
+<ul>
+<li><strong>提炼管理问题</strong>：将模糊业务背景拆解为可量化、可落地的具体经营问题与核心 KPI；</li>
+<li><strong>设计数据处理逻辑流程</strong>：绘制并说明``数据采集 <span class="math-inline">→</span> 预处理清洗 <span class="math-inline">→</span> 特征计算与统计建模 <span class="math-inline">→</span> 可视化呈现 <span class="math-inline">→</span> 决策支持''端到端链路；</li>
+<li><strong>设计各阶段数据结构</strong>：明确原始层、清洗层、分析结果层的数据实体、字段名、数据类型及主键（重复结构可注明``同某阶段''）；</li>
+<li><strong>主要环节编程逻辑/精细伪代码</strong>：围绕采集、清洗、核心统计/建模与可视化编写可落地的 Python/伪代码；</li>
+<li><strong>基于设想结果的商业管理建议</strong>：假设合理分析发现，提出可执行的运营优化、资源分配或风控方案，回扣第一步管理问题。</li>
+</ul>
+<p><strong>采分点：</strong>五个环节顺序完整、逻辑闭环（3 分）；每步核心交付物清晰准确（2 分）。</p></div>
+</article>
+<article class="qa-item essay">
+  <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、综合商业案例与编程逻辑设计题</span></div>
+  <div class="qa-question"><p>\textbf{7.6 【PyEcharts 编程逻辑】某电商平台已完成 2026 年 Q1 转化漏斗统计：曝光 100000 人、浏览商品 62000 人、加入购物车 24000 人、提交订单 11000 人、完成支付 8200 人。请编写 PyEcharts 链式调用代码生成带标题、交互提示框、居中数值标签与内置主题的交互式漏斗图，并渲染输出为 <code class="inline-code">funnel_q1.html</code>。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<pre class="ascii-diagram">from pyecharts.charts import Funnel
+from pyecharts import options as opts
+from pyecharts.globals import ThemeType
+
+stages = [&quot;曝光&quot;, &quot;浏览商品&quot;, &quot;加入购物车&quot;, &quot;提交订单&quot;, &quot;完成支付&quot;]
+counts = [100000, 62000, 24000, 11000, 8200]
+data_pairs = list(zip(stages, counts))  # 构造 [(阶段, 人数), ...] 二元组列表
+
+funnel = (
+    Funnel(init_opts=opts.InitOpts(theme=ThemeType.MACARONS, width=&quot;850px&quot;, height=&quot;500px&quot;))
+    .add(
+        series_name=&quot;用户转化漏斗&quot;,
+        data_pair=data_pairs,
+        gap=2,
+        label_opts=opts.LabelOpts(is_show=True, position=&quot;inside&quot;, formatter=&quot;{b}: {c}人&quot;),
+    )
+    .set_global_opts(
+        title_opts=opts.TitleOpts(title=&quot;2026年Q1电商用户转化漏斗分析&quot;, subtitle=&quot;单位：人数&quot;),
+        tooltip_opts=opts.TooltipOpts(trigger=&quot;item&quot;, formatter=&quot;{a}&lt;br/&gt;{b}: {c}人&quot;),
+        legend_opts=opts.LegendOpts(pos_bottom=&quot;2%&quot;),
+    )
+)
+funnel.render(&quot;funnel_q1.html&quot;)</pre>
+<p><strong>采分点：</strong>导入 <code class="inline-code">Funnel</code>/<code class="inline-code">opts</code>/<code class="inline-code">ThemeType</code> 与二元组 <code class="inline-code">data_pair</code> 构造（2 分）；<code class="inline-code">InitOpts</code>、<code class="inline-code">add()</code> 标签配置与 <code class="inline-code">set_global_opts</code> 链式调用（3.5 分）；<code class="inline-code">render("funnel_q1.html")</code> 输出（1.5 分）。</p></div>
+</article>
+<article class="qa-item short">
+  <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
+  <div class="qa-question"><p>\textbf{7.7 【期末 60 分综合案例微缩演练】某制造企业近期产品次品率上升，现收集到过去 6 个月生产记录表 <code class="inline-code">production.csv</code>（含 <code class="inline-code">record_id</code>、<code class="inline-code">prod_date</code>、<code class="inline-code">model</code> 产品型号、<code class="inline-code">machine_id</code> 机器编号、<code class="inline-code">worker_id</code> 员工编号、<code class="inline-code">batch_size</code> 生产批量、<code class="inline-code">defect_qty</code> 次品数）。请按期末大题标准框架完成：(1) 提炼 2 个核心管理问题；(2) 设计清洗后数据表与归因汇总表的数据结构；(3) 编写``数据清洗 + 多维次品率交叉归因 + 异常高次品率机器识别''的精细伪代码；(4) 基于设想结果给出 2 条针对性管理建议。}</p></div>
+  <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
+  <div class="qa-answer"><p><strong>参考答案：</strong></p>
+<ul>
+<li><strong>管理问题提炼</strong>：（1） 识别导致次品率显著偏高的关键责任维度（具体机器编号、产品型号、员工或生产批量区间）；（2） 量化单次生产批量增大是否引发次品率上升，为工艺上限优化提供依据。</li>
+<li><strong>各阶段核心数据结构</strong>：</li>
+</ul>
+<ul>
+<li>清洗层 <code class="inline-code">df_clean</code>（<code class="inline-code">DataFrame</code>）：主键 <code class="inline-code">record_id</code>(str)、<code class="inline-code">prod_date</code>(datetime)、<code class="inline-code">model</code>(str)、<code class="inline-code">machine_id</code>(str)、<code class="inline-code">worker_id</code>(str)、<code class="inline-code">batch_size</code>(int, <span class="math-inline">&gt;0</span>)、<code class="inline-code">defect_qty</code>(int, <span class="math-inline">0 ≤ defect<sub>qty</sub> ≤ batch<sub>size</sub></span>)、衍生列 <code class="inline-code">defect_rate</code>(float)。</li>
+<li>归因汇总层 <code class="inline-code">pivot_machine_model</code>（<code class="inline-code">DataFrame</code> 透视表）：行索引 <code class="inline-code">machine_id</code>、列索引 <code class="inline-code">model</code>、单元格值为加权次品率（总次品数/总产量）。</li>
+</ul>
+<ul>
+<li><strong>核心编程逻辑与精细伪代码</strong>：</li>
+</ul>
+<pre class="ascii-diagram">import pandas as pd
+from scipy import stats
+
+  # 步骤1：读取与严格业务清洗
+df = pd.read_csv(&quot;production.csv&quot;, encoding=&quot;utf-8-sig&quot;)
+df = df.drop_duplicates(subset=[&quot;record_id&quot;]).dropna(subset=[&quot;machine_id&quot;, &quot;batch_size&quot;, &quot;defect_qty&quot;])
+df[&quot;prod_date&quot;] = pd.to_datetime(df[&quot;prod_date&quot;])
+df = df[(df[&quot;batch_size&quot;] &gt; 0) &amp; (df[&quot;defect_qty&quot;] &gt;= 0) &amp; (df[&quot;defect_qty&quot;] &lt;= df[&quot;batch_size&quot;])]
+df[&quot;defect_rate&quot;] = df[&quot;defect_qty&quot;] / df[&quot;batch_size&quot;]
+
+  # 步骤2：按机器维度加权汇总并识别高次品率异常机器（高于均值 + 1.5倍标准差）
+m_agg = df.groupby(&quot;machine_id&quot;, as_index=False).agg(
+    total_batch=(&quot;batch_size&quot;, &quot;sum&quot;), total_defect=(&quot;defect_qty&quot;, &quot;sum&quot;)
+)
+m_agg[&quot;weighted_rate&quot;] = m_agg[&quot;total_defect&quot;] / m_agg[&quot;total_batch&quot;]
+threshold = m_agg[&quot;weighted_rate&quot;].mean() + 1.5 * m_agg[&quot;weighted_rate&quot;].std()
+alert_machines = m_agg[m_agg[&quot;weighted_rate&quot;] &gt; threshold].sort_values(&quot;weighted_rate&quot;, ascending=False)
+
+  # 步骤3：构建机器 x 型号交叉透视表 &amp; 检验批量与次品率相关性
+pivot_mm = pd.pivot_table(df, values=&quot;defect_rate&quot;, index=&quot;machine_id&quot;,
+                          columns=&quot;model&quot;, aggfunc=&quot;mean&quot;, fill_value=0)
+r_val, p_val = stats.pearsonr(df[&quot;batch_size&quot;], df[&quot;defect_rate&quot;])
+print(f&quot;高危机器清单:\n{alert_machines}\n批量与次品率相关: r={r_val:.3f}, p={p_val:.4f}&quot;)</pre>
+<ul>
+<li><strong>基于设想结果的商业管理建议</strong>：（1） 若 <code class="inline-code">M07</code>、<code class="inline-code">M12</code> 号机器在多型号下均高于警戒阈值，立即停机检修校准并建立预防性保养周期；（2） 若批量与次品率呈显著正相关（<span class="math-inline">r&gt;0, p&lt;0.05</span>），应通过工艺试验设定单批次产量上限，并在大批量排产时增加中段抽检频次。</li>
+</ul>
+<p><strong>采分点：</strong>管理问题可量化（2 分）；两层数据结构含字段与约束（2 分）；清洗、加权次品率、透视与相关检验代码完整（4 分）；建议紧扣分析结果可执行（2 分）。</p></div>
+</article>
+</article>
+<div class="empty-filter-msg">当前板块在该星级筛选条件下暂无对应考点，可点击上方“全部考点”查看。</div>
+</section>
+<section class="section" id="section-raw-materials">
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 第8章 PyEcharts 数据可视化编程</div>
+    <div class="dl-only-note">原件文件（08-PyEcharts数据可视化编程.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/08-PyEcharts%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96%E7%BC%96%E7%A8%8B.md" download="08-PyEcharts数据可视化编程.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 练习06 短视频平台数据综合分析</div>
+    <div class="dl-only-note">原件文件（练习06-短视频平台数据综合分析.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A006-%E7%9F%AD%E8%A7%86%E9%A2%91%E5%B9%B3%E5%8F%B0%E6%95%B0%E6%8D%AE%E7%BB%BC%E5%90%88%E5%88%86%E6%9E%90.md" download="练习06-短视频平台数据综合分析.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+<div class="dl-only">
+  <div>
+    <div class="pdf-name">📝 练习07 Excel 数据分析练习</div>
+    <div class="dl-only-note">原件文件（练习07-Excel数据分析练习.md）</div>
+  </div>
+  <div class="pdf-actions">
+    <a class="pdf-btn primary" href="../markdown/%E7%BB%83%E4%B9%A007-Excel%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90%E7%BB%83%E4%B9%A0.md" download="练习07-Excel数据分析练习.md">↓ 下载 / 打开原件</a>
+  </div>
+</div>
+</section>
+  </main>
+
+  <footer class="chapter-footer">
+    <div class="review-bar">
+      <button class="review-btn" id="markReviewedBtn" type="button">☐ 标记本章已复习完成</button>
+    </div>
+  </footer>
+
+  <script src="../vendor/mermaid.min.js"></script>
+  <script src="../unit.js"></script>
+</body>
+</html>
