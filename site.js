@@ -96,7 +96,7 @@ const units = [
     title: '模拟卷、提纲与打印资料中心',
     file: 'unit/materials.html',
     icon: '📄',
-    stars: '★★★★★ 15 份 PDF',
+    stars: '★★★★★ 16 份 PDF',
     core: true,
     desc: '置顶收录《官方复习提纲精解》及知识点汇总、章节练习、模拟卷 A–E 与答案册、升级版速查卡与复习计划，支持页内预览与一键下载。'
   }
