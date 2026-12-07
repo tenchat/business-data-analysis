@@ -1092,13 +1092,12 @@ def save_records_to_mysql(records, db_config):
     <h2>第 2 章：Python 函数、文件操作、异常处理与数据库（7 题）（共 7 题）</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
-  <div class="qa-question"><p>% ============================================================</p>
-<p>\textbf{2.1 解释上下文管理器（<code class="inline-code">with</code> 语句）与匿名函数（<code class="inline-code">lambda</code>）。}</p></div>
+  <div class="qa-question"><p><strong>2.1 解释上下文管理器（<code class="inline-code">with</code> 语句）与匿名函数（<code class="inline-code">lambda</code>）。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong>\textbf{上下文管理器（<code class="inline-code">with</code> 语句）}是 Python 提供的资源自动管理协议，用于在进入代码块前申请资源（如打开文件、建立数据库连接），并在代码块退出时（无论是否发生异常）自动释放资源（如调用 <code class="inline-code">close()</code>），防止资源泄漏。\textbf{匿名函数（<code class="inline-code">lambda</code>）}是用关键字 <code class="inline-code">lambda</code> 定义的单行无名表达式函数，语法为 <code class="inline-code">lambda 参数: 表达式</code>，常作为 <code class="inline-code">sort(key=...)</code>、<code class="inline-code">map()</code>、<code class="inline-code">filter()</code> 等高阶函数的临时回调逻辑。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>上下文管理器（<code class="inline-code">with</code> 语句）</strong>是 Python 提供的资源自动管理协议，用于在进入代码块前申请资源（如打开文件、建立数据库连接），并在代码块退出时（无论是否发生异常）自动释放资源（如调用 <code class="inline-code">close()</code>），防止资源泄漏。<strong>匿名函数（<code class="inline-code">lambda</code>）</strong>是用关键字 <code class="inline-code">lambda</code> 定义的单行无名表达式函数，语法为 <code class="inline-code">lambda 参数: 表达式</code>，常作为 <code class="inline-code">sort(key=...)</code>、<code class="inline-code">map()</code>、<code class="inline-code">filter()</code> 等高阶函数的临时回调逻辑。</p>
 <p><strong>采分点：</strong><code class="inline-code">with</code> 的自动资源释放与异常安全特性（2 分）；<code class="inline-code">lambda</code> 语法与高阶函数应用场景（2 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1110,14 +1109,14 @@ def save_records_to_mysql(records, db_config):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p>\textbf{2.3 判断正误并说明理由：`<code class="inline-code">在函数内部对外部传入的列表形参执行 </code>lst.append(10)` 不会影响函数外部的原列表，因为 Python 函数采用值传递。''}</p></div>
+  <div class="qa-question"><p><strong>2.3 判断正误并说明理由：`<code class="inline-code">在函数内部对外部传入的列表形参执行 </code>lst.append(10)` 不会影响函数外部的原列表，因为 Python 函数采用值传递。''</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ Python 函数参数传递采用<strong>对象引用传递</strong>。当传入列表等可变对象时，形参与实参指向同一块内存对象，函数内执行 <code class="inline-code">lst.append(10)</code> 属于原地修改，会直接改变外部原列表的内容。若需防止意外修改，应在传参时传入副本（如 <code class="inline-code">lst.copy()</code> 或 <code class="inline-code">copy.deepcopy(lst)</code>）。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出对象引用传递与原地修改机制（2 分）；给出防修改方案（1 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 4 · 三、简答题</span></div>
-  <div class="qa-question"><p>\textbf{2.4 对比 CSV、JSON、Pickle 三种数据持久化格式的特点与适用场景；并说明读取超大日志文本文件时为何推荐使用 <code class="inline-code">with open(...)</code> 配合 <code class="inline-code">for line in f:</code> 而非 <code class="inline-code">f.read()</code>。}</p></div>
+  <div class="qa-question"><p><strong>2.4 对比 CSV、JSON、Pickle 三种数据持久化格式的特点与适用场景；并说明读取超大日志文本文件时为何推荐使用 <code class="inline-code">with open(...)</code> 配合 <code class="inline-code">for line in f:</code> 而非 <code class="inline-code">f.read()</code>。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>
@@ -1128,7 +1127,7 @@ def save_records_to_mysql(records, db_config):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
-  <div class="qa-question"><p>\textbf{2.5 简述 Python 完整异常处理语句 <code class="inline-code">try-except-else-finally</code> 各子句的执行条件，以及操作关系型数据库（MySQL/SQLite）时使用 SQL 参数占位符的必要性。}</p></div>
+  <div class="qa-question"><p><strong>2.5 简述 Python 完整异常处理语句 <code class="inline-code">try-except-else-finally</code> 各子句的执行条件，以及操作关系型数据库（MySQL/SQLite）时使用 SQL 参数占位符的必要性。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>
@@ -1139,7 +1138,7 @@ def save_records_to_mysql(records, db_config):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
-  <div class="qa-question"><p>\textbf{2.6 【编程逻辑与伪代码】编写一个安全的多文件 CSV 销售流水合并与持久化函数：遍历指定目录列表中的 CSV 文件，使用 <code class="inline-code">utf-8-sig</code> 编码逐行读取，跳过金额无法转为浮点数的脏记录并将错误写入异常日志，最后按商品类别汇总销售额并保存为 JSON 文件。}</p></div>
+  <div class="qa-question"><p><strong>2.6 【编程逻辑与伪代码】编写一个安全的多文件 CSV 销售流水合并与持久化函数：遍历指定目录列表中的 CSV 文件，使用 <code class="inline-code">utf-8-sig</code> 编码逐行读取，跳过金额无法转为浮点数的脏记录并将错误写入异常日志，最后按商品类别汇总销售额并保存为 JSON 文件。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import csv, json
@@ -1170,7 +1169,7 @@ def merge_sales_csv(file_list, out_json, err_log):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
-  <div class="qa-question"><p>\textbf{2.7 【编程逻辑与伪代码】编写 Python 操作 MySQL 数据库的批量入库函数 <code class="inline-code">save_orders_to_db(records)</code>：接收字典列表 <code class="inline-code">records</code>，建立连接与游标，使用参数占位符批量插入订单表 <code class="inline-code">orders(order_id, user_id, amount)</code>，要求具备事务原子性（全部成功则提交，任一异常则回滚）并在 <code class="inline-code">finally</code> 中可靠关闭游标与连接。}</p></div>
+  <div class="qa-question"><p><strong>2.7 【编程逻辑与伪代码】编写 Python 操作 MySQL 数据库的批量入库函数 <code class="inline-code">save_orders_to_db(records)</code>：接收字典列表 <code class="inline-code">records</code>，建立连接与游标，使用参数占位符批量插入订单表 <code class="inline-code">orders(order_id, user_id, amount)</code>，要求具备事务原子性（全部成功则提交，任一异常则回滚）并在 <code class="inline-code">finally</code> 中可靠关闭游标与连接。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import pymysql

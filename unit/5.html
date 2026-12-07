@@ -1349,13 +1349,12 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
     <h2>第 5 章：Pandas 数据分析编程与统计分析（8 题）（共 8 题）</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 8 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 8 道题目同步自《02_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
-  <div class="qa-question"><p>% ============================================================</p>
-<p>\textbf{5.1 解释 Pandas 中的 <code class="inline-code">Series</code> 与 <code class="inline-code">DataFrame</code> 数据结构及其相互联系。}</p></div>
+  <div class="qa-question"><p><strong>5.1 解释 Pandas 中的 <code class="inline-code">Series</code> 与 <code class="inline-code">DataFrame</code> 数据结构及其相互联系。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong>\textbf{<code class="inline-code">Series</code>} 是带自定义标签索引（<code class="inline-code">index</code>）的一维同质数组对象，由索引数组与值数组（<code class="inline-code">values</code>）配对组成；\textbf{<code class="inline-code">DataFrame</code>} 是兼具行索引（<code class="inline-code">index</code>）与列索引（<code class="inline-code">columns</code>）的二维异质表格型数据结构，允许不同列拥有不同数据类型（数值、字符串、日期等）。<strong>联系</strong>：<code class="inline-code">DataFrame</code> 本质上是由多个共享同一行索引的 <code class="inline-code">Series</code> 按列拼接构成的有序字典。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong><code class="inline-code">Series</code></strong> 是带自定义标签索引（<code class="inline-code">index</code>）的一维同质数组对象，由索引数组与值数组（<code class="inline-code">values</code>）配对组成；<strong><code class="inline-code">DataFrame</code></strong> 是兼具行索引（<code class="inline-code">index</code>）与列索引（<code class="inline-code">columns</code>）的二维异质表格型数据结构，允许不同列拥有不同数据类型（数值、字符串、日期等）。<strong>联系</strong>：<code class="inline-code">DataFrame</code> 本质上是由多个共享同一行索引的 <code class="inline-code">Series</code> 按列拼接构成的有序字典。</p>
 <p><strong>采分点：</strong><code class="inline-code">Series</code> 一维带索引特征（1.5 分）；<code class="inline-code">DataFrame</code> 二维异质表格特征（1.5 分）；共享行索引的组合关系（1 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1367,7 +1366,7 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p>\textbf{5.3 判断正误并说明理由：`<code class="inline-code">在 Pandas 中，</code>df.loc[0:5, 'price']<code class="inline-code"> 与 </code>df.iloc[0:5, 2]` 都会严格选取前 5 行数据。''}</p></div>
+  <div class="qa-question"><p><strong>5.3 判断正误并说明理由：`<code class="inline-code">在 Pandas 中，</code>df.loc[0:5, 'price']<code class="inline-code"> 与 </code>df.iloc[0:5, 2]` 都会严格选取前 5 行数据。''</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 二者切片边界规则截然不同。<code class="inline-code">loc</code> 基于<strong>标签索引</strong>，其切片为<strong>左闭右闭（包含终点标签）</strong>，当行索引为默认 <code class="inline-code">0,1,2,...</code> 时，<code class="inline-code">df.loc[0:5, 'price']</code> 会选取标签 <code class="inline-code">0</code> 到 <code class="inline-code">5</code> 共 <strong>6 行</strong>；而 <code class="inline-code">iloc</code> 基于<strong>整数位置索引</strong>，遵循 Python 惯例为<strong>左闭右开（不含终点位置）</strong>，<code class="inline-code">df.iloc[0:5, 2]</code> 仅选取位置 <code class="inline-code">0</code> 到 <code class="inline-code">4</code> 共 <strong>5 行</strong>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出 <code class="inline-code">loc</code> 标签闭区间（1.5 分）；指出 <code class="inline-code">iloc</code> 位置半开区间及行数差异（1.5 分）。</p></div>
@@ -1381,12 +1380,12 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 5 · 三、简答题</span></div>
-  <div class="qa-question"><p>\textbf{5.5 比较 Pandas 中 <code class="inline-code">merge</code>、<code class="inline-code">concat</code> 与 <code class="inline-code">join</code> 在多表合并中的核心区别，并简述 <code class="inline-code">groupby</code> 的 Split-Apply-Combine（拆分--应用--合并）机制。}</p></div>
+  <div class="qa-question"><p><strong>5.5 比较 Pandas 中 <code class="inline-code">merge</code>、<code class="inline-code">concat</code> 与 <code class="inline-code">join</code> 在多表合并中的核心区别，并简述 <code class="inline-code">groupby</code> 的 Split-Apply-Combine（拆分--应用--合并）机制。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>
 <li><strong>三类合并对比</strong>：<code class="inline-code">pd.merge()</code> 类似 SQL <code class="inline-code">JOIN</code>，根据一个或多个<strong>公共键列</strong>（<code class="inline-code">on</code>）执行水平关联，支持 <code class="inline-code">inner</code>、<code class="inline-code">left</code>、<code class="inline-code">right</code>、<code class="inline-code">outer</code> 四种连接方式；<code class="inline-code">pd.concat()</code> 沿指定轴（<code class="inline-code">axis=0</code> 纵向堆叠行，<code class="inline-code">axis=1</code> 横向拼接列）直接拼接多个对象；<code class="inline-code">df.join()</code> 是基于<strong>行索引</strong>的便捷横向连接方法。</li>
-<li>\textbf{<code class="inline-code">groupby</code> 三阶段机制}：（1） <strong>Split（拆分）</strong>按一个或多个分组键将原表切分为若干子表；（2） <strong>Apply（应用）</strong>对每个分组独立执行聚合（<code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">agg</code>）、转换（<code class="inline-code">transform</code>）或过滤（<code class="inline-code">filter</code>）；（3） <strong>Combine（合并）</strong>将各组计算结果重新整合为新的 <code class="inline-code">Series</code> 或 <code class="inline-code">DataFrame</code>。</li>
+<li><strong><code class="inline-code">groupby</code> 三阶段机制</strong>：（1） <strong>Split（拆分）</strong>按一个或多个分组键将原表切分为若干子表；（2） <strong>Apply（应用）</strong>对每个分组独立执行聚合（<code class="inline-code">sum</code>/<code class="inline-code">mean</code>/<code class="inline-code">agg</code>）、转换（<code class="inline-code">transform</code>）或过滤（<code class="inline-code">filter</code>）；（3） <strong>Combine（合并）</strong>将各组计算结果重新整合为新的 <code class="inline-code">Series</code> 或 <code class="inline-code">DataFrame</code>。</li>
 </ul>
 <p><strong>采分点：</strong>三种合并方法的依据与方向准确（2.5 分）；Split-Apply-Combine 三步流程完整（2.5 分）。</p></div>
 </article>
@@ -1404,7 +1403,7 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
-  <div class="qa-question"><p>\textbf{5.7 【编程逻辑与伪代码】参照综合练习 04《股票交易数据分析处理》：给定两张 Excel 表 <code class="inline-code">stock_a.xlsx</code> 与 <code class="inline-code">index_sh.xlsx</code>（均含 <code class="inline-code">trade_date</code> 与 <code class="inline-code">close</code> 列）。请编写完整 Pandas 流程：（1） 读取两表并转换日期列为 <code class="inline-code">datetime</code> 类型、按日期内连接合并；（2） 清洗重复日期与缺失值，按日期升序排序并计算个股日收益率（<code class="inline-code">pct_change()</code>）及 5 日移动平均价（<code class="inline-code">rolling(5).mean()</code>）；（3） 将日期设为索引并按月重采样（<code class="inline-code">resample('ME')</code>）计算月度收盘均值。}</p></div>
+  <div class="qa-question"><p><strong>5.7 【编程逻辑与伪代码】参照综合练习 04《股票交易数据分析处理》：给定两张 Excel 表 <code class="inline-code">stock_a.xlsx</code> 与 <code class="inline-code">index_sh.xlsx</code>（均含 <code class="inline-code">trade_date</code> 与 <code class="inline-code">close</code> 列）。请编写完整 Pandas 流程：（1） 读取两表并转换日期列为 <code class="inline-code">datetime</code> 类型、按日期内连接合并；（2） 清洗重复日期与缺失值，按日期升序排序并计算个股日收益率（<code class="inline-code">pct_change()</code>）及 5 日移动平均价（<code class="inline-code">rolling(5).mean()</code>）；（3） 将日期设为索引并按月重采样（<code class="inline-code">resample('ME')</code>）计算月度收盘均值。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import pandas as pd
@@ -1434,7 +1433,7 @@ monthly_close = df_ts[&quot;close_stock&quot;].resample(&quot;ME&quot;).mean()</
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 8 · 章节练习 8</span></div>
-  <div class="qa-question"><p>\textbf{5.8 【编程逻辑与伪代码】参照第 6 章统计分析源码：已知零售促销数据集 <code class="inline-code">df_sales</code> 包含列 <code class="inline-code">ad_cost</code>（广告费）、<code class="inline-code">price</code>（单价）、<code class="inline-code">channel</code>（渠道：线上/线下）和 <code class="inline-code">sales</code>（销量）。请编写代码依次完成：（1） 检验线上与线下渠道的平均销量是否存在显著差异（独立样本 <span class="math-inline">t</span> 检验）；（2） 建立以 <code class="inline-code">ad_cost</code> 和 <code class="inline-code">price</code> 为自变量、<code class="inline-code">sales</code> 为因变量的多元线性回归模型并输出拟合摘要（回归系数、<span class="math-inline">R<sup>2</sup></span> 与 <span class="math-inline">p</span> 值）。}</p></div>
+  <div class="qa-question"><p><strong>5.8 【编程逻辑与伪代码】参照第 6 章统计分析源码：已知零售促销数据集 <code class="inline-code">df_sales</code> 包含列 <code class="inline-code">ad_cost</code>（广告费）、<code class="inline-code">price</code>（单价）、<code class="inline-code">channel</code>（渠道：线上/线下）和 <code class="inline-code">sales</code>（销量）。请编写代码依次完成：（1） 检验线上与线下渠道的平均销量是否存在显著差异（独立样本 <span class="math-inline">t</span> 检验）；（2） 建立以 <code class="inline-code">ad_cost</code> 和 <code class="inline-code">price</code> 为自变量、<code class="inline-code">sales</code> 为因变量的多元线性回归模型并输出拟合摘要（回归系数、<span class="math-inline">R<sup>2</sup></span> 与 <span class="math-inline">p</span> 值）。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">from scipy import stats

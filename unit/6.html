@@ -1227,13 +1227,12 @@ plt.show()</pre></div>
     <h2>第 6 章：Matplotlib 数据可视化编程（7 题）（共 7 题）</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
-  <div class="qa-question"><p>% ============================================================</p>
-<p>\textbf{6.1 解释 Matplotlib 的三层体系结构（Backend、Artist、Scripting）及画布（<code class="inline-code">Figure</code>）与坐标系（<code class="inline-code">Axes</code>）的关系。}</p></div>
+  <div class="qa-question"><p><strong>6.1 解释 Matplotlib 的三层体系结构（Backend、Artist、Scripting）及画布（<code class="inline-code">Figure</code>）与坐标系（<code class="inline-code">Axes</code>）的关系。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong>Matplotlib 自底向上分为三层：<strong>Backend 层</strong>负责底层图形渲染与输出到屏幕或文件（PNG/PDF）；<strong>Artist 层</strong>封装图表上所有可见对象（标题、坐标轴、曲线、图例等）；<strong>Scripting 层</strong>（即 <code class="inline-code">matplotlib.pyplot</code>）面向分析人员提供简洁快捷的绘图 API。\textbf{<code class="inline-code">Figure</code>} 是最外层的整张画布容器，\textbf{<code class="inline-code">Axes</code>} 是画布内包含坐标轴与数据图形的单个子图区域，一张 <code class="inline-code">Figure</code> 可包含一个或多个 <code class="inline-code">Axes</code>。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong>Matplotlib 自底向上分为三层：<strong>Backend 层</strong>负责底层图形渲染与输出到屏幕或文件（PNG/PDF）；<strong>Artist 层</strong>封装图表上所有可见对象（标题、坐标轴、曲线、图例等）；<strong>Scripting 层</strong>（即 <code class="inline-code">matplotlib.pyplot</code>）面向分析人员提供简洁快捷的绘图 API。<strong><code class="inline-code">Figure</code></strong> 是最外层的整张画布容器，<strong><code class="inline-code">Axes</code></strong> 是画布内包含坐标轴与数据图形的单个子图区域，一张 <code class="inline-code">Figure</code> 可包含一个或多个 <code class="inline-code">Axes</code>。</p>
 <p><strong>采分点：</strong>三层结构名称与职责（2.5 分）；<code class="inline-code">Figure</code> 与 <code class="inline-code">Axes</code> 的包含关系（1.5 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1245,9 +1244,9 @@ plt.show()</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p>\textbf{6.3 判断正误并说明理由：`<code class="inline-code">在 Matplotlib 绘图脚本末尾，应当先调用 </code>plt.show()<code class="inline-code"> 预览图表，再调用 </code>plt.savefig('chart.png')` 将图像保存到本地。''}</p></div>
+  <div class="qa-question"><p><strong>6.3 判断正误并说明理由：`<code class="inline-code">在 Matplotlib 绘图脚本末尾，应当先调用 </code>plt.show()<code class="inline-code"> 预览图表，再调用 </code>plt.savefig('chart.png')` 将图像保存到本地。''</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 顺序完全颠倒。调用 <code class="inline-code">plt.show()</code> 显示并关闭交互窗口后，Matplotlib 会<strong>自动清空当前画布（Figure）并释放内存</strong>，随后再执行 <code class="inline-code">plt.savefig()</code> 只会保存一张纯空白图片。正确规范是\textbf{先 <code class="inline-code">plt.savefig('chart.png', dpi=300, bbox_inches='tight')</code>，后 <code class="inline-code">plt.show()</code>}。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 顺序完全颠倒。调用 <code class="inline-code">plt.show()</code> 显示并关闭交互窗口后，Matplotlib 会<strong>自动清空当前画布（Figure）并释放内存</strong>，随后再执行 <code class="inline-code">plt.savefig()</code> 只会保存一张纯空白图片。正确规范是<strong>先 <code class="inline-code">plt.savefig('chart.png', dpi=300, bbox_inches='tight')</code>，后 <code class="inline-code">plt.show()</code></strong>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；说明 <code class="inline-code">show()</code> 后清空画布导致白图的原因（2 分）；给出正确先存后显顺序（1 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1263,18 +1262,18 @@ plt.show()</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
-  <div class="qa-question"><p>\textbf{6.5 简述 Matplotlib 绘图出现中文乱码与负号异常的原因及解决方法，并说明何时需要使用次坐标轴（<code class="inline-code">twinx()</code>）及注意事项。}</p></div>
+  <div class="qa-question"><p><strong>6.5 简述 Matplotlib 绘图出现中文乱码与负号异常的原因及解决方法，并说明何时需要使用次坐标轴（<code class="inline-code">twinx()</code>）及注意事项。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>
 <li><strong>中文与负号配置</strong>：Matplotlib 默认西文字体不含汉字字形，导致中文显示为方框；切换中文字体后又常因字符集差异导致负号乱码。标准解决方法为在绘图前全局配置：<code class="inline-code">plt.rcParams['font.sans-serif'] = ['SimHei']</code>（或黑体/微软雅黑）以及 <code class="inline-code">plt.rcParams['axes.unicode_minus'] = False</code>。</li>
-<li>\textbf{次坐标轴 <code class="inline-code">twinx()</code>}：当需在同一张组合图中同时呈现<strong>量纲不同或数量级悬殊</strong>的两个指标（如股票收盘价 10--50 元与成交量数百万手、销售额与同比增长率）时，必须通过 <code class="inline-code">ax2 = ax1.twinx()</code> 共享 X 轴并建立右侧独立 Y 轴。<strong>注意事项</strong>：须用不同颜色/线型明确区分主次系列，清晰标注左右 Y 轴名称与单位，并合并两轴图例避免误导读者。</li>
+<li><strong>次坐标轴 <code class="inline-code">twinx()</code></strong>：当需在同一张组合图中同时呈现<strong>量纲不同或数量级悬殊</strong>的两个指标（如股票收盘价 10--50 元与成交量数百万手、销售额与同比增长率）时，必须通过 <code class="inline-code">ax2 = ax1.twinx()</code> 共享 X 轴并建立右侧独立 Y 轴。<strong>注意事项</strong>：须用不同颜色/线型明确区分主次系列，清晰标注左右 Y 轴名称与单位，并合并两轴图例避免误导读者。</li>
 </ul>
 <p><strong>采分点：</strong>中文与负号两条 <code class="inline-code">rcParams</code> 配置精准无拼写错误（2.5 分）；<code class="inline-code">twinx()</code> 适用场景与标注规范（2.5 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
-  <div class="qa-question"><p>\textbf{6.6 【编程逻辑与伪代码】参照练习 05：利用 <code class="inline-code">plt.subplots(2, 2, figsize=(12, 8))</code> 绘制股票交易数据 <span class="math-inline">2 × 2</span> 综合分析仪表盘，包含：左上为``收盘价折线 + 成交量柱形''双轴组合图，右上为个股与大盘日收益率散点图，左下为个股日收益率分布直方图，右下为三只股票日收益率波动对比箱形图。要求包含中文与负号全局配置、标题、坐标轴标签、防重叠排版及先保存后显示规范。}</p></div>
+  <div class="qa-question"><p><strong>6.6 【编程逻辑与伪代码】参照练习 05：利用 <code class="inline-code">plt.subplots(2, 2, figsize=(12, 8))</code> 绘制股票交易数据 <span class="math-inline">2 × 2</span> 综合分析仪表盘，包含：左上为``收盘价折线 + 成交量柱形''双轴组合图，右上为个股与大盘日收益率散点图，左下为个股日收益率分布直方图，右下为三只股票日收益率波动对比箱形图。要求包含中文与负号全局配置、标题、坐标轴标签、防重叠排版及先保存后显示规范。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import matplotlib.pyplot as plt

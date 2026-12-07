@@ -1283,13 +1283,12 @@ liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
     <h2>第 7 章：PyEcharts 交互式可视化、Excel 数据透视与综合商业案例（7 题）（共 7 题）</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
-  <div class="qa-question"><p>% ============================================================</p>
-<p>\textbf{7.1 解释 PyEcharts 的全局配置项（<code class="inline-code">set_global_opts</code>）与系列配置项（<code class="inline-code">set_series_opts</code>）。}</p></div>
+  <div class="qa-question"><p><strong>7.1 解释 PyEcharts 的全局配置项（<code class="inline-code">set_global_opts</code>）与系列配置项（<code class="inline-code">set_series_opts</code>）。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong>PyEcharts 是基于百度 ECharts 的 Python 交互式可视化库，通过链式调用配置项定制图表。\textbf{全局配置项（<code class="inline-code">set_global_opts</code>）}用于控制整张画布的公共组件，如标题（<code class="inline-code">TitleOpts</code>）、提示框（<code class="inline-code">TooltipOpts</code>）、图例（<code class="inline-code">LegendOpts</code>）、视觉映射（<code class="inline-code">VisualMapOpts</code>）、区域缩放（<code class="inline-code">DataZoomOpts</code>）和工具箱（<code class="inline-code">ToolboxOpts</code>）。\textbf{系列配置项（<code class="inline-code">set_series_opts</code>）}用于控制具体数据系列的图形与标注细节，如数据标签（<code class="inline-code">LabelOpts</code>）、标记点/线（<code class="inline-code">MarkPointOpts</code>/<code class="inline-code">MarkLineOpts</code>）和线条样式（<code class="inline-code">LineStyleOpts</code>）。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong>PyEcharts 是基于百度 ECharts 的 Python 交互式可视化库，通过链式调用配置项定制图表。<strong>全局配置项（<code class="inline-code">set_global_opts</code>）</strong>用于控制整张画布的公共组件，如标题（<code class="inline-code">TitleOpts</code>）、提示框（<code class="inline-code">TooltipOpts</code>）、图例（<code class="inline-code">LegendOpts</code>）、视觉映射（<code class="inline-code">VisualMapOpts</code>）、区域缩放（<code class="inline-code">DataZoomOpts</code>）和工具箱（<code class="inline-code">ToolboxOpts</code>）。<strong>系列配置项（<code class="inline-code">set_series_opts</code>）</strong>用于控制具体数据系列的图形与标注细节，如数据标签（<code class="inline-code">LabelOpts</code>）、标记点/线（<code class="inline-code">MarkPointOpts</code>/<code class="inline-code">MarkLineOpts</code>）和线条样式（<code class="inline-code">LineStyleOpts</code>）。</p>
 <p><strong>采分点：</strong>全局配置项作用及至少 3 个典型组件（2 分）；系列配置项作用及至少 2 个典型组件（2 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1333,7 +1332,7 @@ liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
 </article>
 <article class="qa-item essay">
   <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、综合商业案例与编程逻辑设计题</span></div>
-  <div class="qa-question"><p>\textbf{7.6 【PyEcharts 编程逻辑】某电商平台已完成 2026 年 Q1 转化漏斗统计：曝光 100000 人、浏览商品 62000 人、加入购物车 24000 人、提交订单 11000 人、完成支付 8200 人。请编写 PyEcharts 链式调用代码生成带标题、交互提示框、居中数值标签与内置主题的交互式漏斗图，并渲染输出为 <code class="inline-code">funnel_q1.html</code>。}</p></div>
+  <div class="qa-question"><p><strong>7.6 【PyEcharts 编程逻辑】某电商平台已完成 2026 年 Q1 转化漏斗统计：曝光 100000 人、浏览商品 62000 人、加入购物车 24000 人、提交订单 11000 人、完成支付 8200 人。请编写 PyEcharts 链式调用代码生成带标题、交互提示框、居中数值标签与内置主题的交互式漏斗图，并渲染输出为 <code class="inline-code">funnel_q1.html</code>。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">from pyecharts.charts import Funnel
@@ -1363,7 +1362,7 @@ funnel.render(&quot;funnel_q1.html&quot;)</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
-  <div class="qa-question"><p>\textbf{7.7 【期末 60 分综合案例微缩演练】某制造企业近期产品次品率上升，现收集到过去 6 个月生产记录表 <code class="inline-code">production.csv</code>（含 <code class="inline-code">record_id</code>、<code class="inline-code">prod_date</code>、<code class="inline-code">model</code> 产品型号、<code class="inline-code">machine_id</code> 机器编号、<code class="inline-code">worker_id</code> 员工编号、<code class="inline-code">batch_size</code> 生产批量、<code class="inline-code">defect_qty</code> 次品数）。请按期末大题标准框架完成：(1) 提炼 2 个核心管理问题；(2) 设计清洗后数据表与归因汇总表的数据结构；(3) 编写``数据清洗 + 多维次品率交叉归因 + 异常高次品率机器识别''的精细伪代码；(4) 基于设想结果给出 2 条针对性管理建议。}</p></div>
+  <div class="qa-question"><p><strong>7.7 【期末 60 分综合案例微缩演练】某制造企业近期产品次品率上升，现收集到过去 6 个月生产记录表 <code class="inline-code">production.csv</code>（含 <code class="inline-code">record_id</code>、<code class="inline-code">prod_date</code>、<code class="inline-code">model</code> 产品型号、<code class="inline-code">machine_id</code> 机器编号、<code class="inline-code">worker_id</code> 员工编号、<code class="inline-code">batch_size</code> 生产批量、<code class="inline-code">defect_qty</code> 次品数）。请按期末大题标准框架完成：(1) 提炼 2 个核心管理问题；(2) 设计清洗后数据表与归因汇总表的数据结构；(3) 编写``数据清洗 + 多维次品率交叉归因 + 异常高次品率机器识别''的精细伪代码；(4) 基于设想结果给出 2 条针对性管理建议。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>

@@ -1075,25 +1075,24 @@ gdp_T = gdp_matrix.transpose()  # 或 gdp_matrix.T</pre></div>
     <h2>第 4 章：NumPy 数值计算与数据分析基础（7 题）（共 7 题）</h2>
     <span class="star-badge s5">★★★★★ 必考核心</span>
   </div>
-  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02\_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
+  <div class="callout exam"><p><strong>练习说明</strong>：以下全部 7 道题目同步自《02_章节练习.pdf》，按闭卷考情覆盖名词解释、判断辨析、简答与编程逻辑/伪代码题。点击每题下方按钮可独立展开参考答案与采分点。</p></div>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 1 · 一、名词解释</span></div>
-  <div class="qa-question"><p>% ============================================================</p>
-<p>\textbf{4.1 解释 <code class="inline-code">ndarray</code> 多维数组及其五个核心属性（<code class="inline-code">ndim</code>、<code class="inline-code">shape</code>、<code class="inline-code">size</code>、<code class="inline-code">dtype</code>、<code class="inline-code">itemsize</code>）。}</p></div>
+  <div class="qa-question"><p><strong>4.1 解释 <code class="inline-code">ndarray</code> 多维数组及其五个核心属性（<code class="inline-code">ndim</code>、<code class="inline-code">shape</code>、<code class="inline-code">size</code>、<code class="inline-code">dtype</code>、<code class="inline-code">itemsize</code>）。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><code class="inline-code">ndarray</code>（N-dimensional array）是 NumPy 的核心数据结构，是在连续内存块中存储<strong>同质（相同数据类型）</strong>元素的多维数组对象，支持高速矢量化计算。其五大核心属性为：<code class="inline-code">ndim</code>（数组维度/轴的数量）、<code class="inline-code">shape</code>（各维度长度组成的元组）、<code class="inline-code">size</code>（元素总个数）、<code class="inline-code">dtype</code>（元素数据类型，如 <code class="inline-code">float64</code>）、<code class="inline-code">itemsize</code>（单个元素占用的字节数）。</p>
 <p><strong>采分点：</strong>同质性与连续内存特征（1.5 分）；五个属性含义全部准确（2.5 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 2 · 章节练习 2</span></div>
-  <div class="qa-question"><p>\textbf{4.2 解释 NumPy 的矢量化运算（Vectorization）与通用函数（<code class="inline-code">ufunc</code>）。}</p></div>
+  <div class="qa-question"><p><strong>4.2 解释 NumPy 的矢量化运算（Vectorization）与通用函数（<code class="inline-code">ufunc</code>）。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong><strong>矢量化运算</strong>是指直接对整个数组执行算术、比较或聚合运算，将循环下沉至底层预编译的 C 语言代码执行，从而彻底消除显式 Python <code class="inline-code">for</code> 循环、使运算速度提升数十至数百倍。\textbf{通用函数（<code class="inline-code">ufunc</code>）}是指能够对 <code class="inline-code">ndarray</code> 执行<strong>元素级（element-wise）</strong>快速运算并支持广播机制的函数，如 <code class="inline-code">np.sqrt()</code>、<code class="inline-code">np.exp()</code>、<code class="inline-code">np.where()</code>、<code class="inline-code">np.add()</code> 等。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>矢量化运算</strong>是指直接对整个数组执行算术、比较或聚合运算，将循环下沉至底层预编译的 C 语言代码执行，从而彻底消除显式 Python <code class="inline-code">for</code> 循环、使运算速度提升数十至数百倍。<strong>通用函数（<code class="inline-code">ufunc</code>）</strong>是指能够对 <code class="inline-code">ndarray</code> 执行<strong>元素级（element-wise）</strong>快速运算并支持广播机制的函数，如 <code class="inline-code">np.sqrt()</code>、<code class="inline-code">np.exp()</code>、<code class="inline-code">np.where()</code>、<code class="inline-code">np.add()</code> 等。</p>
 <p><strong>采分点：</strong>矢量化去循环与底层 C 加速原理（2 分）；<code class="inline-code">ufunc</code> 元素级操作定义及举例（2 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p>\textbf{4.3 判断正误并说明理由：`<code class="inline-code">NumPy 中对数组进行常规切片（如 </code>sub = arr[1:3, :]<code class="inline-code">）会生成一个独立的数组副本，因此修改 </code>sub<code class="inline-code"> 不会影响原数组 </code>arr`。''}</p></div>
+  <div class="qa-question"><p><strong>4.3 判断正误并说明理由：`<code class="inline-code">NumPy 中对数组进行常规切片（如 </code>sub = arr[1:3, :]<code class="inline-code">）会生成一个独立的数组副本，因此修改 </code>sub<code class="inline-code"> 不会影响原数组 </code>arr`。''</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ NumPy 常规切片返回的是原数组的<strong>视图（View）</strong>，与原数组共享底层同一块数据内存，以节省大矩阵计算时的内存开销；因此原地修改 <code class="inline-code">sub</code> 会同步改变 <code class="inline-code">arr</code>。只有布尔索引、花式索引或显式调用 <code class="inline-code">.copy()</code> 才会返回独立内存的<strong>副本（Copy）</strong>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出切片返回视图并共享内存（2 分）；列举返回副本的正确方式（1 分）。</p></div>
@@ -1107,18 +1106,18 @@ gdp_T = gdp_matrix.transpose()  # 或 gdp_matrix.T</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 5 · 章节练习 5</span></div>
-  <div class="qa-question"><p>\textbf{4.5 比较二维数组中 <code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 的方向含义，以及 <code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 的异同与商业价值。}</p></div>
+  <div class="qa-question"><p><strong>4.5 比较二维数组中 <code class="inline-code">axis=0</code> 与 <code class="inline-code">axis=1</code> 的方向含义，以及 <code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code> 的异同与商业价值。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>
-<li>\textbf{<code class="inline-code">axis</code> 方向}：在二维矩阵（行 <span class="math-inline">×</span> 列）中，<code class="inline-code">axis=0</code> 表示<strong>沿行方向（纵向跨行，对每一列汇总）</strong>，如 <code class="inline-code">arr.mean(axis=0)</code> 计算各列均值；<code class="inline-code">axis=1</code> 表示<strong>沿列方向（横向跨列，对每一行汇总）</strong>，如 <code class="inline-code">arr.sum(axis=1)</code> 计算各行总和。</li>
-<li>\textbf{<code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code>}：<code class="inline-code">sort()</code> 直接返回排序后的数值（<code class="inline-code">arr.sort()</code> 原地修改，<code class="inline-code">np.sort(arr)</code> 返回副本）；<code class="inline-code">argsort()</code> 不改变原数值，而是返回<strong>排序后元素在原数组中的下标索引</strong>。<strong>商业价值</strong>：由于 <code class="inline-code">ndarray</code> 同质，地区名（字符串数组）与 GDP（数值矩阵）常分开存储，利用 <code class="inline-code">argsort()</code> 获取排名下标后，可联动索引地区名数组同步输出 Top-N 榜单。</li>
+<li><strong><code class="inline-code">axis</code> 方向</strong>：在二维矩阵（行 <span class="math-inline">×</span> 列）中，<code class="inline-code">axis=0</code> 表示<strong>沿行方向（纵向跨行，对每一列汇总）</strong>，如 <code class="inline-code">arr.mean(axis=0)</code> 计算各列均值；<code class="inline-code">axis=1</code> 表示<strong>沿列方向（横向跨列，对每一行汇总）</strong>，如 <code class="inline-code">arr.sum(axis=1)</code> 计算各行总和。</li>
+<li><strong><code class="inline-code">sort()</code> 与 <code class="inline-code">argsort()</code></strong>：<code class="inline-code">sort()</code> 直接返回排序后的数值（<code class="inline-code">arr.sort()</code> 原地修改，<code class="inline-code">np.sort(arr)</code> 返回副本）；<code class="inline-code">argsort()</code> 不改变原数值，而是返回<strong>排序后元素在原数组中的下标索引</strong>。<strong>商业价值</strong>：由于 <code class="inline-code">ndarray</code> 同质，地区名（字符串数组）与 GDP（数值矩阵）常分开存储，利用 <code class="inline-code">argsort()</code> 获取排名下标后，可联动索引地区名数组同步输出 Top-N 榜单。</li>
 </ul>
 <p><strong>采分点：</strong><code class="inline-code">axis=0/1</code> 汇总方向无混淆（2 分）；<code class="inline-code">sort</code> 与 <code class="inline-code">argsort</code> 差异（1.5 分）；分层数组联动排名的商业价值（1.5 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
-  <div class="qa-question"><p>\textbf{4.6 【编程逻辑与伪代码】参照综合练习 03（任务一）：已知字符串一维数组 <code class="inline-code">regions</code>（长度为 31，存放省份名）、整型一维数组 <code class="inline-code">years</code>（<code class="inline-code">[2015..2021]</code>）以及浮点型二维数组 <code class="inline-code">gdp</code>（形状 <span class="math-inline">31 × 7</span>）。请编写无循环的 NumPy 矢量化代码完成：（1） 将录入错误的负值置为 0，并用同列均值填充 <code class="inline-code">NaN</code>；（2） 计算 2016--2021 各年各省 GDP 增长率（保留 3 位小数）；（3） 输出 2021 年 GDP 排名前 5 的省份及对应数值。}</p></div>
+  <div class="qa-question"><p><strong>4.6 【编程逻辑与伪代码】参照综合练习 03（任务一）：已知字符串一维数组 <code class="inline-code">regions</code>（长度为 31，存放省份名）、整型一维数组 <code class="inline-code">years</code>（<code class="inline-code">[2015..2021]</code>）以及浮点型二维数组 <code class="inline-code">gdp</code>（形状 <span class="math-inline">31 × 7</span>）。请编写无循环的 NumPy 矢量化代码完成：（1） 将录入错误的负值置为 0，并用同列均值填充 <code class="inline-code">NaN</code>；（2） 计算 2016--2021 各年各省 GDP 增长率（保留 3 位小数）；（3） 输出 2021 年 GDP 排名前 5 的省份及对应数值。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import numpy as np
@@ -1142,7 +1141,7 @@ for rank, idx in enumerate(top5_idx, start=1):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
-  <div class="qa-question"><p>\textbf{4.7 【编程逻辑与伪代码】参照综合练习 03（任务二）：给定系数矩阵 <span class="math-inline">A</span> 与常数项向量 <span class="math-inline">b</span>，请利用 <code class="inline-code">numpy.linalg</code> 模块编写通用线性方程组 <span class="math-inline">Ax = b</span> 解的判定与求解函数 <code class="inline-code">solve_linear_system(A, b)</code>，要求完整区分唯一解、无穷多解与无解三种情况。}</p></div>
+  <div class="qa-question"><p><strong>4.7 【编程逻辑与伪代码】参照综合练习 03（任务二）：给定系数矩阵 <span class="math-inline">A</span> 与常数项向量 <span class="math-inline">b</span>，请利用 <code class="inline-code">numpy.linalg</code> 模块编写通用线性方程组 <span class="math-inline">Ax = b</span> 解的判定与求解函数 <code class="inline-code">solve_linear_system(A, b)</code>，要求完整区分唯一解、无穷多解与无解三种情况。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import numpy as np
