@@ -1148,16 +1148,16 @@ df.to_csv(&#x27;手机排行榜.csv&#x27;, encoding=&#x27;utf-8-sig&#x27;, index
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p><strong>3.3 判断正误并说明理由：`<code class="inline-code">使用 </code>requests.get()<code class="inline-code"> 下载网络图片或 PDF 文件时，应该读取响应对象的 </code>response.text<code class="inline-code"> 属性并以文本模式 </code>'w'` 写入本地。''</strong></p></div>
+  <div class="qa-question"><p><strong>3.3 判断正误并说明理由：“使用 <code class="inline-code">requests.get()</code> 下载网络图片或 PDF 文件时，应该读取响应对象的 <code class="inline-code">response.text</code> 属性并以文本模式 <code class="inline-code">'w'</code> 写入本地。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ <code class="inline-code">response.text</code> 会将响应体按字符编码解码为字符串，仅适用于 HTML/TXT 等文本网页；图片、PDF、音视频属于二进制字节流，必须读取 <code class="inline-code">response.content</code>（<code class="inline-code">bytes</code> 类型），并以二进制写入模式 <code class="inline-code">'wb'</code> 保存本地，否则文件会损坏无法打开。若接口返回 JSON 数据，则应直接调用 <code class="inline-code">response.json()</code>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；区分 <code class="inline-code">.text</code>、<code class="inline-code">.content</code> 与 <code class="inline-code">.json()</code>（2 分）；指出 <code class="inline-code">'wb'</code> 二进制写模式（1 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 4 · 章节练习 4</span></div>
-  <div class="qa-question"><p><strong>3.4 判断正误并说明理由：``只要在浏览器右键查看网页源代码时能看到目标数据，就说明该网页一定是 Ajax 动态渲染的，必须使用 Selenium 模拟浏览器抓取。''</strong></p></div>
+  <div class="qa-question"><p><strong>3.4 判断正误并说明理由：“只要在浏览器右键查看网页源代码时能看到目标数据，就说明该网页一定是 Ajax 动态渲染的，必须使用 Selenium 模拟浏览器抓取。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
-  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 恰好相反。右键`<code class="inline-code">查看网页源代码''看到的是服务器首次返回的原始 HTML：若其中<strong>能直接看到</strong>目标数据，说明是<strong>静态加载网页</strong>，直接用 </code>requests` 获取源码并解析即可；只有当原始源码中<strong>找不到</strong>、而在开发者工具 Elements 中能看到时，才属于动态加载，此时优先通过 Network（XHR/Fetch）抓包定位 JSON 接口直接请求，仅在接口加密复杂时才退而使用 Selenium。</p>
+  <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 恰好相反。右键“查看网页源代码”看到的是服务器首次返回的原始 HTML：若其中<strong>能直接看到</strong>目标数据，说明是<strong>静态加载网页</strong>，直接用 <code class="inline-code">requests</code> 获取源码并解析即可；只有当原始源码中<strong>找不到</strong>、而在开发者工具 Elements 中能看到时，才属于动态加载，此时优先通过 Network（XHR/Fetch）抓包定位 JSON 接口直接请求，仅在接口加密复杂时才退而使用 Selenium。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；静/动态网页判别标准准确（2 分）；动态网页优先 XHR 抓包而非盲目用 Selenium（1 分）。</p></div>
 </article>
 <article class="qa-item short">
@@ -1220,7 +1220,7 @@ df.to_csv(&quot;dangdang_books.csv&quot;, index=False, encoding=&quot;utf-8-sig&
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 8 · 章节练习 8</span></div>
-  <div class="qa-question"><p><strong>3.8 【编程逻辑与伪代码】参照综合练习 02《上市公司分红数据爬虫》：某财经网站通过 Ajax JSON 接口分页返回分红方案文本（如 <code class="inline-code">"10转4派5.5"</code>、<code class="inline-code">"10送2"</code> 或 <code class="inline-code">"--"</code>）。请编写：(1) 用正则表达式将分红方案文本清洗为`<code class="inline-code">每股送转股数''与</code>`每股派现金额（元）''的函数；(2) 请求 JSON 接口并调用该函数完成结构化入表的主流程伪代码。</strong></p></div>
+  <div class="qa-question"><p><strong>3.8 【编程逻辑与伪代码】参照综合练习 02《上市公司分红数据爬虫》：某财经网站通过 Ajax JSON 接口分页返回分红方案文本（如 <code class="inline-code">"10转4派5.5"</code>、<code class="inline-code">"10送2"</code> 或 <code class="inline-code">"--"</code>）。请编写：(1) 用正则表达式将分红方案文本清洗为“每股送转股数”与“每股派现金额（元）”的函数；(2) 请求 JSON 接口并调用该函数完成结构化入表的主流程伪代码。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import re, requests, pandas as pd

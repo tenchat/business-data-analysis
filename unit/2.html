@@ -1109,7 +1109,7 @@ def save_records_to_mysql(records, db_config):
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p><strong>2.3 判断正误并说明理由：`<code class="inline-code">在函数内部对外部传入的列表形参执行 </code>lst.append(10)` 不会影响函数外部的原列表，因为 Python 函数采用值传递。''</strong></p></div>
+  <div class="qa-question"><p><strong>2.3 判断正误并说明理由：“在函数内部对外部传入的列表形参执行 <code class="inline-code">lst.append(10)</code> 不会影响函数外部的原列表，因为 Python 函数采用值传递。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ Python 函数参数传递采用<strong>对象引用传递</strong>。当传入列表等可变对象时，形参与实参指向同一块内存对象，函数内执行 <code class="inline-code">lst.append(10)</code> 属于原地修改，会直接改变外部原列表的内容。若需防止意外修改，应在传参时传入副本（如 <code class="inline-code">lst.copy()</code> 或 <code class="inline-code">copy.deepcopy(lst)</code>）。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出对象引用传递与原地修改机制（2 分）；给出防修改方案（1 分）。</p></div>

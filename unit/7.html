@@ -1300,7 +1300,7 @@ liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p><strong>7.3 判断正误并说明理由：`<code class="inline-code">在期末 60 分商业数据分析案例大题的编程逻辑环节，只要用自然语言笼统写清</code>对数据进行清洗、统计分析并画图展示'即可拿到大部分分数。''</strong></p></div>
+  <div class="qa-question"><p><strong>7.3 判断正误并说明理由：“在期末 60 分商业数据分析案例大题的编程逻辑环节，只要用自然语言笼统写清`对数据进行清洗、统计分析并画图展示'即可拿到大部分分数。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 期末 60 分商业案例大题中，<strong>主要环节的编程逻辑/伪代码独占约 30 分</strong>，是全卷最高权重得分点。仅写笼统功能描述属于严重失分雷区；高分标准要求结合前面定义的数据结构，采用<strong>Python 语法 + 中文注释混合的带步骤精细伪代码</strong>，明确写出文件/接口读取、去重/缺失/异常清洗的具体条件、分组聚合或统计检验的关键逻辑以及核心图表渲染流程。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出 30 分权重及笼统描述的失分风险（1.5 分）；说明精细伪代码需含具体操作步骤与数据结构呼应（1.5 分）。</p></div>
@@ -1323,8 +1323,8 @@ liquid = Liquid().add(&quot;达成率&quot;, [68])</pre></div>
   <div class="qa-answer"><p><strong>参考答案：</strong>完整商业数据分析项目应遵循闭环五步框架：</p>
 <ul>
 <li><strong>提炼管理问题</strong>：将模糊业务背景拆解为可量化、可落地的具体经营问题与核心 KPI；</li>
-<li><strong>设计数据处理逻辑流程</strong>：绘制并说明``数据采集 <span class="math-inline">→</span> 预处理清洗 <span class="math-inline">→</span> 特征计算与统计建模 <span class="math-inline">→</span> 可视化呈现 <span class="math-inline">→</span> 决策支持''端到端链路；</li>
-<li><strong>设计各阶段数据结构</strong>：明确原始层、清洗层、分析结果层的数据实体、字段名、数据类型及主键（重复结构可注明``同某阶段''）；</li>
+<li><strong>设计数据处理逻辑流程</strong>：绘制并说明“数据采集 <span class="math-inline">→</span> 预处理清洗 <span class="math-inline">→</span> 特征计算与统计建模 <span class="math-inline">→</span> 可视化呈现 <span class="math-inline">→</span> 决策支持”端到端链路；</li>
+<li><strong>设计各阶段数据结构</strong>：明确原始层、清洗层、分析结果层的数据实体、字段名、数据类型及主键（重复结构可注明“同某阶段”）；</li>
 <li><strong>主要环节编程逻辑/精细伪代码</strong>：围绕采集、清洗、核心统计/建模与可视化编写可落地的 Python/伪代码；</li>
 <li><strong>基于设想结果的商业管理建议</strong>：假设合理分析发现，提出可执行的运营优化、资源分配或风控方案，回扣第一步管理问题。</li>
 </ul>
@@ -1362,7 +1362,7 @@ funnel.render(&quot;funnel_q1.html&quot;)</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
-  <div class="qa-question"><p><strong>7.7 【期末 60 分综合案例微缩演练】某制造企业近期产品次品率上升，现收集到过去 6 个月生产记录表 <code class="inline-code">production.csv</code>（含 <code class="inline-code">record_id</code>、<code class="inline-code">prod_date</code>、<code class="inline-code">model</code> 产品型号、<code class="inline-code">machine_id</code> 机器编号、<code class="inline-code">worker_id</code> 员工编号、<code class="inline-code">batch_size</code> 生产批量、<code class="inline-code">defect_qty</code> 次品数）。请按期末大题标准框架完成：(1) 提炼 2 个核心管理问题；(2) 设计清洗后数据表与归因汇总表的数据结构；(3) 编写``数据清洗 + 多维次品率交叉归因 + 异常高次品率机器识别''的精细伪代码；(4) 基于设想结果给出 2 条针对性管理建议。</strong></p></div>
+  <div class="qa-question"><p><strong>7.7 【期末 60 分综合案例微缩演练】某制造企业近期产品次品率上升，现收集到过去 6 个月生产记录表 <code class="inline-code">production.csv</code>（含 <code class="inline-code">record_id</code>、<code class="inline-code">prod_date</code>、<code class="inline-code">model</code> 产品型号、<code class="inline-code">machine_id</code> 机器编号、<code class="inline-code">worker_id</code> 员工编号、<code class="inline-code">batch_size</code> 生产批量、<code class="inline-code">defect_qty</code> 次品数）。请按期末大题标准框架完成：(1) 提炼 2 个核心管理问题；(2) 设计清洗后数据表与归因汇总表的数据结构；(3) 编写“数据清洗 + 多维次品率交叉归因 + 异常高次品率机器识别”的精细伪代码；(4) 基于设想结果给出 2 条针对性管理建议。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <ul>

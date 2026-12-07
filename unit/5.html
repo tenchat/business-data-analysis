@@ -1366,14 +1366,14 @@ pred = reg.predict([[30, 50]]) # 新广告预算销量预测</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p><strong>5.3 判断正误并说明理由：`<code class="inline-code">在 Pandas 中，</code>df.loc[0:5, 'price']<code class="inline-code"> 与 </code>df.iloc[0:5, 2]` 都会严格选取前 5 行数据。''</strong></p></div>
+  <div class="qa-question"><p><strong>5.3 判断正误并说明理由：“在 Pandas 中，<code class="inline-code">df.loc[0:5, 'price']</code> 与 <code class="inline-code">df.iloc[0:5, 2]</code> 都会严格选取前 5 行数据。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 二者切片边界规则截然不同。<code class="inline-code">loc</code> 基于<strong>标签索引</strong>，其切片为<strong>左闭右闭（包含终点标签）</strong>，当行索引为默认 <code class="inline-code">0,1,2,...</code> 时，<code class="inline-code">df.loc[0:5, 'price']</code> 会选取标签 <code class="inline-code">0</code> 到 <code class="inline-code">5</code> 共 <strong>6 行</strong>；而 <code class="inline-code">iloc</code> 基于<strong>整数位置索引</strong>，遵循 Python 惯例为<strong>左闭右开（不含终点位置）</strong>，<code class="inline-code">df.iloc[0:5, 2]</code> 仅选取位置 <code class="inline-code">0</code> 到 <code class="inline-code">4</code> 共 <strong>5 行</strong>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出 <code class="inline-code">loc</code> 标签闭区间（1.5 分）；指出 <code class="inline-code">iloc</code> 位置半开区间及行数差异（1.5 分）。</p></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 4 · 章节练习 4</span></div>
-  <div class="qa-question"><p><strong>5.4 判断正误并说明理由：``在股票相关性分析中，只要计算得到两只股票收益率的相关系数 <span class="math-inline">r = 0.72</span>，就足以证明二者存在因果关系。''</strong></p></div>
+  <div class="qa-question"><p><strong>5.4 判断正误并说明理由：“在股票相关性分析中，只要计算得到两只股票收益率的相关系数 <span class="math-inline">r = 0.72</span>，就足以证明二者存在因果关系。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 存在两处关键错误：（1） <strong>相关不等于因果</strong>，高相关系数仅反映两变量同步线性变动趋势，可能源于共同受大盘或行业周期等第三方混杂因素影响，不能直接推断因果；（2） 还需检验统计显著性 <strong><span class="math-inline">p</span> 值</strong>（如 <span class="math-inline">p &lt; 0.05</span>），若样本量极小导致 <span class="math-inline">p ≥ 0.05</span>，该相关性可能仅由随机抽样误差造成。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；指出相关不等于因果及混杂因素（2 分）；强调需检验 <span class="math-inline">p</span> 值显著性（1 分）。</p></div>

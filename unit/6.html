@@ -1244,7 +1244,7 @@ plt.show()</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 3 · 二、判断辨析题</span></div>
-  <div class="qa-question"><p><strong>6.3 判断正误并说明理由：`<code class="inline-code">在 Matplotlib 绘图脚本末尾，应当先调用 </code>plt.show()<code class="inline-code"> 预览图表，再调用 </code>plt.savefig('chart.png')` 将图像保存到本地。''</strong></p></div>
+  <div class="qa-question"><p><strong>6.3 判断正误并说明理由：“在 Matplotlib 绘图脚本末尾，应当先调用 <code class="inline-code">plt.show()</code> 预览图表，再调用 <code class="inline-code">plt.savefig('chart.png')</code> 将图像保存到本地。”</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong><strong>[错]</strong>\ 顺序完全颠倒。调用 <code class="inline-code">plt.show()</code> 显示并关闭交互窗口后，Matplotlib 会<strong>自动清空当前画布（Figure）并释放内存</strong>，随后再执行 <code class="inline-code">plt.savefig()</code> 只会保存一张纯空白图片。正确规范是<strong>先 <code class="inline-code">plt.savefig('chart.png', dpi=300, bbox_inches='tight')</code>，后 <code class="inline-code">plt.show()</code></strong>。</p>
 <p><strong>采分点：</strong>判断正确（1 分）；说明 <code class="inline-code">show()</code> 后清空画布导致白图的原因（2 分）；给出正确先存后显顺序（1 分）。</p></div>
@@ -1273,7 +1273,7 @@ plt.show()</pre></div>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 6 · 四、数据结构与编程逻辑/伪代码设计题</span></div>
-  <div class="qa-question"><p><strong>6.6 【编程逻辑与伪代码】参照练习 05：利用 <code class="inline-code">plt.subplots(2, 2, figsize=(12, 8))</code> 绘制股票交易数据 <span class="math-inline">2 × 2</span> 综合分析仪表盘，包含：左上为``收盘价折线 + 成交量柱形''双轴组合图，右上为个股与大盘日收益率散点图，左下为个股日收益率分布直方图，右下为三只股票日收益率波动对比箱形图。要求包含中文与负号全局配置、标题、坐标轴标签、防重叠排版及先保存后显示规范。</strong></p></div>
+  <div class="qa-question"><p><strong>6.6 【编程逻辑与伪代码】参照练习 05：利用 <code class="inline-code">plt.subplots(2, 2, figsize=(12, 8))</code> 绘制股票交易数据 <span class="math-inline">2 × 2</span> 综合分析仪表盘，包含：左上为“收盘价折线 + 成交量柱形”双轴组合图，右上为个股与大盘日收益率散点图，左下为个股日收益率分布直方图，右下为三只股票日收益率波动对比箱形图。要求包含中文与负号全局配置、标题、坐标轴标签、防重叠排版及先保存后显示规范。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import matplotlib.pyplot as plt
@@ -1314,7 +1314,7 @@ plt.show()</pre>
 </article>
 <article class="qa-item short">
   <div class="qa-meta"><span class="qa-type">章节练习 7 · 章节练习 7</span></div>
-  <div class="qa-question"><p><strong>6.7 【编程逻辑与伪代码】企业需对甲、乙两个品牌在``价格竞争力、产品质量、物流速度、售后服务、复购意愿''五个维度的客户满意度评分（满分 5 分）进行可视化对比。请编写使用 Matplotlib 极坐标系绘制规范</strong>闭合雷达图<strong>的核心代码逻辑。</strong></p></div>
+  <div class="qa-question"><p><strong>6.7 【编程逻辑与伪代码】企业需对甲、乙两个品牌在“价格竞争力、产品质量、物流速度、售后服务、复购意愿”五个维度的客户满意度评分（满分 5 分）进行可视化对比。请编写使用 Matplotlib 极坐标系绘制规范</strong>闭合雷达图<strong>的核心代码逻辑。</strong></p></div>
   <button class="qa-toggle" type="button">查看参考答案与采分点 ▼</button>
   <div class="qa-answer"><p><strong>参考答案：</strong></p>
 <pre class="ascii-diagram">import numpy as np
