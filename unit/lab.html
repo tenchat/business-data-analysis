@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Python 交互代码实验室 · 商务数据分析方法与实现</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.css">
   <style>
     :root {
       --theme: #0066cc;
@@ -328,6 +329,52 @@
       white-space: pre;
     }
 
+    /* Apple-Frost Python Syntax Highlighting (CodeMirror 5) */
+    .CodeMirror {
+      height: auto;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.62;
+      background: #fcfdff;
+      color: #1d1d1f;
+      padding: 6px 0;
+    }
+    .CodeMirror-scroll {
+      min-height: 72px;
+      max-height: 620px;
+    }
+    .CodeMirror-gutters {
+      background: #f4f6fa;
+      border-right: 1px solid var(--border);
+      padding-right: 4px;
+    }
+    .CodeMirror-linenumber {
+      color: #98a2b3;
+      font-size: 12px;
+      padding: 0 8px 0 6px;
+    }
+    .CodeMirror-cursor { border-left: 2px solid var(--theme); }
+    .CodeMirror-selected { background: rgba(0, 102, 204, 0.14) !important; }
+    .CodeMirror-matchingbracket {
+      color: var(--theme) !important;
+      background: rgba(0, 102, 204, 0.12);
+      font-weight: 700;
+      border-radius: 3px;
+    }
+    .cm-s-default .cm-keyword { color: #9b2393; font-weight: 600; }
+    .cm-s-default .cm-def { color: #005cc5; font-weight: 600; }
+    .cm-s-default .cm-builtin { color: #0f766e; }
+    .cm-s-default .cm-variable { color: #1d1d1f; }
+    .cm-s-default .cm-variable-2 { color: #1d1d1f; }
+    .cm-s-default .cm-property { color: #005cc5; }
+    .cm-s-default .cm-string { color: #c41a16; }
+    .cm-s-default .cm-string-2 { color: #c41a16; }
+    .cm-s-default .cm-number { color: #1c00cf; }
+    .cm-s-default .cm-atom { color: #9b2393; font-weight: 600; }
+    .cm-s-default .cm-comment { color: #6a737d; font-style: italic; }
+    .cm-s-default .cm-operator { color: #475569; }
+    .cm-s-default .cm-meta { color: #b45309; }
+
     /* Output Area */
     .cell-output {
       display: none;
@@ -494,6 +541,9 @@
   <button class="back-to-top" id="backToTopBtn" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
 
   <script src="lab-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/mode/python/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/addon/edit/matchbrackets.min.js"></script>
   <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
   <script>
     const BOOKS = window.LAB_NOTEBOOKS || [];
@@ -700,34 +750,26 @@ def _patch_matplotlib():
 
           const ta = card.querySelector('.code-editor');
           ta.value = codeText;
-          ta.addEventListener('input', () => {
-            editedCodeMap[key] = ta.value;
-            autoResize(ta);
-          });
-          ta.addEventListener('keydown', e => {
-            if (e.key === 'Tab') {
-              e.preventDefault();
-              const start = ta.selectionStart;
-              const end = ta.selectionEnd;
-              ta.value = ta.value.slice(0, start) + '    ' + ta.value.slice(end);
-              ta.selectionStart = ta.selectionEnd = start + 4;
-              editedCodeMap[key] = ta.value;
+          let cm = null;
+
+          card._getCode = () => (cm ? cm.getValue() : ta.value);
+          card._setCode = val => {
+            if (cm) {
+              cm.setValue(val);
+            } else {
+              ta.value = val;
               autoResize(ta);
-            } else if ((e.shiftKey || e.ctrlKey) && e.key === 'Enter') {
-              e.preventDefault();
-              runCodeCell(card);
             }
-          });
+          };
 
           card.querySelector('[data-run-btn]').addEventListener('click', () => runCodeCell(card));
           card.querySelector('[data-reset-btn]').addEventListener('click', () => {
             delete editedCodeMap[key];
-            ta.value = cell.source;
-            autoResize(ta);
+            card._setCode(cell.source);
           });
           card.querySelector('[data-copy-btn]').addEventListener('click', async e => {
             try {
-              await navigator.clipboard.writeText(ta.value);
+              await navigator.clipboard.writeText(card._getCode());
               const old = e.target.textContent;
               e.target.textContent = '已复制 ✓';
               setTimeout(() => e.target.textContent = old, 1200);
@@ -735,7 +777,46 @@ def _patch_matplotlib():
           });
 
           notebookEl.appendChild(card);
-          requestAnimationFrame(() => autoResize(ta));
+
+          if (typeof CodeMirror !== 'undefined') {
+            cm = CodeMirror.fromTextArea(ta, {
+              mode: 'python',
+              lineNumbers: true,
+              indentUnit: 4,
+              tabSize: 4,
+              indentWithTabs: false,
+              matchBrackets: true,
+              viewportMargin: Infinity,
+              extraKeys: {
+                'Shift-Enter': () => runCodeCell(card),
+                'Ctrl-Enter': () => runCodeCell(card),
+                'Tab': editor => editor.replaceSelection('    ', 'end')
+              }
+            });
+            cm.on('change', () => {
+              editedCodeMap[key] = cm.getValue();
+            });
+          } else {
+            ta.addEventListener('input', () => {
+              editedCodeMap[key] = ta.value;
+              autoResize(ta);
+            });
+            ta.addEventListener('keydown', e => {
+              if (e.key === 'Tab') {
+                e.preventDefault();
+                const start = ta.selectionStart;
+                const end = ta.selectionEnd;
+                ta.value = ta.value.slice(0, start) + '    ' + ta.value.slice(end);
+                ta.selectionStart = ta.selectionEnd = start + 4;
+                editedCodeMap[key] = ta.value;
+                autoResize(ta);
+              } else if ((e.shiftKey || e.ctrlKey) && e.key === 'Enter') {
+                e.preventDefault();
+                runCodeCell(card);
+              }
+            });
+            requestAnimationFrame(() => autoResize(ta));
+          }
         }
       });
     }
@@ -790,12 +871,11 @@ await micropip.install(${JSON.stringify(needPyPi)})
     }
 
     async function runCodeCell(card) {
-      const ta = card.querySelector('.code-editor');
       const badge = card.querySelector('[data-exec-badge]');
       const timeEl = card.querySelector('[data-exec-time]');
       const runBtn = card.querySelector('[data-run-btn]');
       const outEl = card.querySelector('[data-output]');
-      const code = ta.value;
+      const code = card._getCode();
 
       runBtn.disabled = true;
       badge.className = 'exec-badge running';
