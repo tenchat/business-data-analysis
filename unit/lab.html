@@ -498,6 +498,203 @@
       border-color: var(--theme);
     }
 
+    /* Virtual File Badge & Per-Cell File Notice */
+    .file-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(0, 0, 0, 0.08);
+      color: var(--ink-muted);
+    }
+    .file-badge.has-files {
+      background: var(--theme);
+      color: #fff;
+    }
+    .out-files-bar {
+      margin-top: 8px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: var(--theme-light);
+      border: 1px solid rgba(0, 102, 204, 0.2);
+      font-size: 0.8rem;
+      color: var(--theme-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .out-file-chip {
+      border: 1px solid rgba(0, 102, 204, 0.3);
+      background: #fff;
+      color: var(--theme);
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .out-file-chip:hover { background: var(--theme); color: #fff; }
+
+    /* Virtual File Explorer Modal */
+    .fs-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .fs-modal-backdrop.open { display: flex; }
+    .fs-modal {
+      width: min(980px, 100%);
+      height: min(640px, 88vh);
+      background: #fff;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .fs-modal-head {
+      padding: 14px 18px;
+      background: #f8f9fb;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .fs-modal-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fs-modal-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: 0;
+    }
+    .fs-list-pane {
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px;
+      background: #fafbfd;
+    }
+    .fs-dir-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      padding: 6px 8px 4px;
+      word-break: break-all;
+    }
+    .fs-item {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-sans);
+      transition: all 0.14s ease;
+    }
+    .fs-item:hover { background: #eef4fc; }
+    .fs-item.active {
+      background: var(--theme-light);
+      border-color: rgba(0, 102, 204, 0.3);
+    }
+    .fs-item-name {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .fs-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+    }
+    .fs-tag {
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .fs-tag.new { background: var(--green-light); color: var(--green); }
+    .fs-tag.mod { background: var(--gold-light); color: var(--gold); }
+    .fs-preview-pane {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      background: #fff;
+    }
+    .fs-preview-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #fcfdff;
+    }
+    .fs-preview-path {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      word-break: break-all;
+    }
+    .fs-preview-body {
+      flex: 1;
+      overflow: auto;
+      padding: 14px 16px;
+    }
+    .fs-preview-pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #1e293b;
+    }
+    .fs-empty {
+      color: var(--ink-subtle);
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    @media (max-width: 720px) {
+      .fs-modal-body { grid-template-columns: 1fr; grid-template-rows: 210px 1fr; }
+      .fs-list-pane { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
     @media (max-width: 640px) {
       .hero { padding: 20px 14px 10px; }
       .hero h1 { font-size: 1.45rem; }
@@ -529,6 +726,7 @@
           <button class="btn btn-primary" id="runAllBtn" type="button">▶ 运行本册全部代码</button>
           <button class="btn" id="clearOutBtn" type="button">🧹 清空输出</button>
           <button class="btn" id="resetBookBtn" type="button">↺ 重置本册代码</button>
+          <button class="btn" id="filesBtn" type="button">📂 虚拟文件 <span class="file-badge" id="fileBadge">0</span></button>
           <a class="btn" id="downloadNbBtn" href="#" download>⬇ 下载 .ipynb</a>
         </div>
         <span class="shortcut-hint">快捷键：代码框内按 <strong>Shift + Enter</strong> 运行</span>
@@ -539,6 +737,33 @@
   <main class="notebook" id="notebook"></main>
 
   <button class="back-to-top" id="backToTopBtn" type="button" title="返回顶部" aria-label="返回顶部">↑</button>
+
+  <div class="fs-modal-backdrop" id="fsModalBackdrop" role="dialog" aria-modal="true" aria-label="虚拟文件浏览器">
+    <div class="fs-modal">
+      <div class="fs-modal-head">
+        <h2>📂 浏览器虚拟文件系统（实时目录与文件预览）</h2>
+        <div class="action-group">
+          <button class="btn" id="fsRefreshBtn" type="button">🔄 刷新目录</button>
+          <button class="btn" id="fsCloseBtn" type="button">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="fs-modal-body">
+        <div class="fs-list-pane" id="fsListPane"></div>
+        <div class="fs-preview-pane">
+          <div class="fs-preview-head">
+            <span class="fs-preview-path" id="fsPreviewPath">未选择文件</span>
+            <div class="action-group" id="fsPreviewActions" style="display:none;">
+              <button class="btn" id="fsDownloadBtn" type="button">⬇ 下载到电脑</button>
+              <button class="btn" id="fsDeleteBtn" type="button">🗑 删除</button>
+            </div>
+          </div>
+          <div class="fs-preview-body" id="fsPreviewBody">
+            <div class="fs-empty">点击左侧任意文件即可在线预览内容、下载到电脑或删除。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="lab-data.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.18/lib/codemirror.min.js"></script>
@@ -563,6 +788,190 @@
     const clearOutBtn = document.getElementById('clearOutBtn');
     const resetBookBtn = document.getElementById('resetBookBtn');
     const downloadNbBtn = document.getElementById('downloadNbBtn');
+    const filesBtn = document.getElementById('filesBtn');
+    const fileBadge = document.getElementById('fileBadge');
+    const fsModalBackdrop = document.getElementById('fsModalBackdrop');
+    const fsListPane = document.getElementById('fsListPane');
+    const fsPreviewPath = document.getElementById('fsPreviewPath');
+    const fsPreviewActions = document.getElementById('fsPreviewActions');
+    const fsPreviewBody = document.getElementById('fsPreviewBody');
+    const fsDownloadBtn = document.getElementById('fsDownloadBtn');
+    const fsDeleteBtn = document.getElementById('fsDeleteBtn');
+
+    let fsSnapshot = {}; // path -> { size, mtime, status }
+    let selectedFsPath = null;
+
+    function formatBytes(n) {
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    function scanVirtualFS() {
+      if (!pyodide) return [];
+      try {
+        const raw = pyodide.runPython(`
+import os, json
+_files = []
+for _root_dir in ['/home/pyodide', '/tmp']:
+    if not os.path.exists(_root_dir):
+        continue
+    for _dp, _dns, _fns in os.walk(_root_dir):
+        _dns[:] = [d for d in _dns if not d.startswith('.')]
+        for _fn in sorted(_fns):
+            if _fn.startswith('.') or _fn == 'jieba.cache':
+                continue
+            _fp = os.path.join(_dp, _fn)
+            try:
+                _st = os.stat(_fp)
+                _files.append({'path': _fp, 'dir': _dp, 'name': _fn, 'size': int(_st.st_size), 'mtime': float(_st.st_mtime)})
+            except Exception:
+                pass
+json.dumps(_files)
+`);
+        return JSON.parse(raw);
+      } catch {
+        return [];
+      }
+    }
+
+    function updateFileBadge(files) {
+      fileBadge.textContent = String(files.length);
+      fileBadge.classList.toggle('has-files', files.length > 0);
+    }
+
+    function renderFsModal(autoSelectPath = null) {
+      const files = scanVirtualFS();
+      updateFileBadge(files);
+
+      if (files.length === 0) {
+        fsListPane.innerHTML = `<div class="fs-empty">当前虚拟盘还没有文件。<br><br>运行「02 函数与数据库」或「06 数据可视化」中的文件读写代码后，生成的文件会实时出现在这里。</div>`;
+        selectedFsPath = null;
+        fsPreviewPath.textContent = '未选择文件';
+        fsPreviewActions.style.display = 'none';
+        fsPreviewBody.innerHTML = `<div class="fs-empty">点击左侧任意文件即可在线预览内容、下载到电脑或删除。</div>`;
+        return;
+      }
+
+      if (autoSelectPath && files.some(f => f.path === autoSelectPath)) {
+        selectedFsPath = autoSelectPath;
+      } else if (!selectedFsPath || !files.some(f => f.path === selectedFsPath)) {
+        selectedFsPath = files[0].path;
+      }
+
+      // Group by directory
+      const grouped = {};
+      files.forEach(f => {
+        if (!grouped[f.dir]) grouped[f.dir] = [];
+        grouped[f.dir].push(f);
+      });
+
+      fsListPane.innerHTML = '';
+      Object.keys(grouped).sort().forEach(dir => {
+        const dirEl = document.createElement('div');
+        dirEl.className = 'fs-dir-title';
+        dirEl.textContent = '📁 ' + dir;
+        fsListPane.appendChild(dirEl);
+
+        grouped[dir].forEach(f => {
+          const prev = fsSnapshot[f.path];
+          const status = prev ? prev.status : '';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'fs-item' + (f.path === selectedFsPath ? ' active' : '');
+          const tagHtml = status === 'new'
+            ? '<span class="fs-tag new">新建</span>'
+            : (status === 'mod' ? '<span class="fs-tag mod">已修改</span>' : '');
+          btn.innerHTML = `
+            <span class="fs-item-name" title="${escapeHtml(f.path)}">📄 ${escapeHtml(f.name)}</span>
+            <span class="fs-item-meta">${tagHtml}<span>${formatBytes(f.size)}</span></span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedFsPath = f.path;
+            renderFsModal(f.path);
+          });
+          fsListPane.appendChild(btn);
+        });
+      });
+
+      renderFsPreview(selectedFsPath);
+    }
+
+    function renderFsPreview(path) {
+      if (!pyodide || !path) return;
+      fsPreviewPath.textContent = path;
+      fsPreviewActions.style.display = 'flex';
+      const lower = path.toLowerCase();
+
+      try {
+        const bytes = pyodide.FS.readFile(path);
+        if (/\.(png|jpg|jpeg|gif|webp)$/.test(lower)) {
+          const blob = new Blob([bytes], { type: 'image/' + lower.split('.').pop().replace('jpg', 'jpeg') });
+          const url = URL.createObjectURL(blob);
+          fsPreviewBody.innerHTML = `<img src="${url}" style="max-width:100%;border-radius:10px;border:1px solid var(--border);" alt="图片预览">`;
+        } else if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+          const text = new TextDecoder('utf-8').decode(bytes);
+          fsPreviewBody.innerHTML = '';
+          const iframe = document.createElement('iframe');
+          iframe.className = 'out-html-iframe';
+          iframe.style.height = '100%';
+          iframe.style.minHeight = '440px';
+          iframe.srcdoc = text;
+          fsPreviewBody.appendChild(iframe);
+        } else if (/\.(txt|csv|json|py|md|xml|log|dat|js|css)$/.test(lower)) {
+          const text = new TextDecoder('utf-8').decode(bytes);
+          const pre = document.createElement('pre');
+          pre.className = 'fs-preview-pre';
+          pre.textContent = text;
+          fsPreviewBody.innerHTML = '';
+          fsPreviewBody.appendChild(pre);
+        } else {
+          // Binary file (e.g. .pkl, .db, .xlsx)
+          const hex = Array.from(bytes.slice(0, 128)).map(b => b.toString(16).padStart(2, '0')).join(' ');
+          fsPreviewBody.innerHTML = `
+            <div class="out-info">二进制文件（大小：${formatBytes(bytes.length)}），可点击右上角 <strong>⬇ 下载到电脑</strong> 保存查看。</div>
+            <pre class="fs-preview-pre">前 128 字节十六进制预览：\n${hex}${bytes.length > 128 ? ' ...' : ''}</pre>
+          `;
+        }
+      } catch (err) {
+        fsPreviewBody.innerHTML = `<pre class="out-error">读取文件失败: ${escapeHtml(String(err))}</pre>`;
+      }
+    }
+
+    function openFsModal(targetPath = null) {
+      fsModalBackdrop.classList.add('open');
+      renderFsModal(targetPath);
+    }
+
+    filesBtn.addEventListener('click', () => openFsModal());
+    document.getElementById('fsCloseBtn').addEventListener('click', () => fsModalBackdrop.classList.remove('open'));
+    document.getElementById('fsRefreshBtn').addEventListener('click', () => renderFsModal(selectedFsPath));
+    fsModalBackdrop.addEventListener('click', e => {
+      if (e.target === fsModalBackdrop) fsModalBackdrop.classList.remove('open');
+    });
+
+    fsDownloadBtn.addEventListener('click', () => {
+      if (!pyodide || !selectedFsPath) return;
+      const bytes = pyodide.FS.readFile(selectedFsPath);
+      const blob = new Blob([bytes]);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = selectedFsPath.split('/').pop();
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    fsDeleteBtn.addEventListener('click', () => {
+      if (!pyodide || !selectedFsPath) return;
+      try {
+        pyodide.FS.unlink(selectedFsPath);
+        delete fsSnapshot[selectedFsPath];
+        selectedFsPath = null;
+        renderFsModal();
+      } catch (err) {
+        alert('删除失败: ' + err);
+      }
+    });
 
     function setKernelStatus(state, text) {
       kernelPill.className = 'kernel-pill ' + state;
@@ -887,6 +1296,9 @@ await micropip.install(${JSON.stringify(needPyPi)})
         await initPyodide();
         await ensurePackagesForCode(code, outEl);
 
+        const beforeFiles = {};
+        scanVirtualFS().forEach(f => { beforeFiles[f.path] = f; });
+
         // Reset capture buffers and patch matplotlib if loaded
         await pyodide.runPythonAsync(`
 _captured_figs.clear()
@@ -913,6 +1325,25 @@ sys.stdout, sys.stderr = _orig_out, _orig_err
         const stderrText = pyodide.runPython('_stderr_buf.getvalue()');
         const figsJson = pyodide.runPython('import json; json.dumps(_captured_figs)');
         const figs = JSON.parse(figsJson);
+
+        // Diff virtual filesystem to detect newly created / modified files
+        const afterFiles = scanVirtualFS();
+        const touchedFiles = [];
+        const nextSnap = {};
+        afterFiles.forEach(f => {
+          const prev = beforeFiles[f.path];
+          if (!prev) {
+            nextSnap[f.path] = { ...f, status: 'new' };
+            touchedFiles.push({ ...f, status: 'new' });
+          } else if (prev.size !== f.size || prev.mtime !== f.mtime) {
+            nextSnap[f.path] = { ...f, status: 'mod' };
+            touchedFiles.push({ ...f, status: 'mod' });
+          } else {
+            nextSnap[f.path] = { ...f, status: '' };
+          }
+        });
+        fsSnapshot = nextSnap;
+        updateFileBadge(afterFiles);
 
         // Check if pyecharts rendered an HTML file in /tmp
         let pyechartsHtml = '';
@@ -969,6 +1400,22 @@ _html_out
           iframe.srcdoc = pyechartsHtml;
           wrap.appendChild(iframe);
           outEl.appendChild(wrap);
+        }
+
+        if (touchedFiles.length > 0) {
+          const bar = document.createElement('div');
+          bar.className = 'out-files-bar';
+          bar.innerHTML = `<span>📂 本次新建/修改了 ${touchedFiles.length} 个虚拟文件（点击预览）：</span>`;
+          touchedFiles.forEach(tf => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'out-file-chip';
+            chip.textContent = `${tf.status === 'new' ? '+' : '~'} ${tf.name}`;
+            chip.title = tf.path;
+            chip.addEventListener('click', () => openFsModal(tf.path));
+            bar.appendChild(chip);
+          });
+          outEl.appendChild(bar);
         }
 
         if (stderrText && stderrText.trim() && !runErr) {
