@@ -11,6 +11,16 @@ const units = [
     desc: '融合官方复习提纲（28术语默写表 + 15道简答自测卡）与 12-04 课堂录音原声实录，配 7 章星级权重地图与 60 分大题五步模板。'
   },
   {
+    id: 'lab',
+    badge: '在线编程',
+    title: 'Python 交互代码实验室（7 套可运行）',
+    file: 'unit/lab.html',
+    icon: '🐍',
+    stars: '★★★★★ 浏览器真运行',
+    core: true,
+    desc: '内置 Pyodide (WebAssembly) Python 运行环境，无需开本地黑窗口，网页内直接运行全部 7 套考点代码、输出 Pandas 统计表与 Matplotlib/PyEcharts 图表。'
+  },
+  {
     id: '1',
     badge: 'Ch01 上',
     title: 'Python 概述与基础语法',

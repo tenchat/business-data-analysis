@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Python 交互代码实验室 · 商务数据分析方法与实现</title>
+  <style>
+    :root {
+      --theme: #0066cc;
+      --theme-dark: #004999;
+      --theme-light: #edf5ff;
+      --green: #16794c;
+      --green-light: #edfbf4;
+      --green-border: #b4e8ce;
+      --gold: #a85500;
+      --gold-light: #fff7eb;
+      --gold-border: #fcd9a8;
+      --red: #c9182b;
+      --red-light: #fff1f2;
+      --red-border: #fcc8ce;
+      --paper: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.88);
+      --ink: #1d1d1f;
+      --ink-muted: #515154;
+      --ink-subtle: #6e6e73;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --radius: 16px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03), 0 0 1px rgba(0, 0, 0, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(60% 420px at 15% 0%, rgba(0, 102, 204, 0.07), transparent 65%),
+        radial-gradient(50% 360px at 85% 4%, rgba(90, 200, 250, 0.08), transparent 65%),
+        var(--paper);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.72;
+      padding-bottom: 64px;
+    }
+
+    .hero {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 20px 14px;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 102, 204, 0.1);
+      color: var(--theme);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .kernel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+    }
+    .kernel-pill.loading { color: var(--gold); background: var(--gold-light); border-color: var(--gold-border); }
+    .kernel-pill.ready { color: var(--green); background: var(--green-light); border-color: var(--green-border); }
+    .kernel-pill.error { color: var(--red); background: var(--red-light); border-color: var(--red-border); }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      display: inline-block;
+    }
+    .kernel-pill.loading .dot { animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .hero h1 {
+      margin: 6px 0 8px;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Sticky Segmented Bar */
+    .toolbar-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding: 10px 20px;
+    }
+    .toolbar {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid var(--border);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .book-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: rgba(118, 118, 128, 0.1);
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .book-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .book-tab:hover { color: var(--ink); background: rgba(255,255,255,0.55); }
+    .book-tab.active {
+      background: #fff;
+      color: var(--theme);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #f0f4fa; border-color: var(--theme); color: var(--theme); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--theme);
+      color: #fff;
+      border-color: var(--theme);
+    }
+    .btn-primary:hover { background: var(--theme-dark); color: #fff; border-color: var(--theme-dark); }
+    .shortcut-hint {
+      font-size: 0.76rem;
+      color: var(--ink-subtle);
+    }
+
+    /* Notebook Canvas */
+    .notebook {
+      max-width: 980px;
+      margin: 12px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Markdown Cell */
+    .md-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .md-cell h1 { font-size: 1.45rem; margin: 0 0 10px; color: var(--ink); }
+    .md-cell h2 { font-size: 1.18rem; margin: 0 0 10px; color: var(--theme-dark); }
+    .md-cell h3 { font-size: 1.02rem; margin: 12px 0 6px; color: var(--ink); }
+    .md-cell p { margin: 6px 0; }
+    .md-cell ul, .md-cell ol { margin: 6px 0 6px 20px; padding: 0; }
+    .md-cell li { margin: 4px 0; }
+    .md-cell blockquote {
+      margin: 8px 0;
+      padding: 10px 14px;
+      border-left: 3px solid var(--theme);
+      background: var(--theme-light);
+      border-radius: 0 10px 10px 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .md-cell hr { display: none; }
+    .md-cell code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: rgba(0, 102, 204, 0.08);
+      color: #004999;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    .md-cell strong { color: #111; }
+
+    /* Code Cell */
+    .code-cell {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .code-cell:focus-within {
+      border-color: var(--theme);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: #f8f9fb;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+      font-family: var(--font-mono);
+    }
+    .exec-badge {
+      display: inline-block;
+      min-width: 34px;
+      text-align: center;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.05);
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .exec-badge.running { background: var(--gold-light); color: var(--gold); }
+    .exec-badge.done { background: var(--green-light); color: var(--green); }
+    .exec-badge.err { background: var(--red-light); color: var(--red); }
+
+    .code-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-run {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--theme);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-run:hover { background: var(--theme-dark); }
+    .btn-run:disabled { opacity: 0.55; cursor: wait; }
+    .btn-mini {
+      background: #fff;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .btn-mini:hover { color: var(--theme); border-color: var(--theme); }
+
+    .code-editor {
+      display: block;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: vertical;
+      padding: 14px 16px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #fcfdff;
+      tab-size: 4;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Output Area */
+    .cell-output {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #fafafa;
+      padding: 12px 16px;
+    }
+    .cell-output.has-content { display: block; }
+    .out-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .out-stdout {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.55;
+      color: #111827;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .out-error {
+      margin: 6px 0 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--red-light);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .out-info {
+      font-size: 0.82rem;
+      color: var(--gold);
+      background: var(--gold-light);
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 8px;
+    }
+    .out-images {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .out-images img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .out-html-wrap {
+      margin-top: 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .out-html-bar {
+      padding: 6px 12px;
+      background: #f0f5ff;
+      font-size: 0.78rem;
+      color: var(--theme-dark);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .out-html-iframe {
+      width: 100%;
+      height: 520px;
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 20px 14px 10px; }
+      .hero h1 { font-size: 1.45rem; }
+      .toolbar-wrap { padding: 8px 10px; }
+      .notebook { padding: 0 10px; }
+      .md-cell { padding: 14px 16px; }
+      .shortcut-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <span class="kicker">🐍 浏览器内真运行 Python · Pyodide WebAssembly</span>
+      <span class="kernel-pill loading" id="kernelPill">
+        <span class="dot"></span>
+        <span id="kernelText">正在加载 Python 内核...</span>
+      </span>
+    </div>
+    <h1>Python 交互代码实验室（7 套全考点）</h1>
+    <p class="hero-sub">无需安装环境或打开黑窗口，直接在网页里阅读知识点、修改代码并点击 <strong>▶ 运行</strong> 实时查看打印结果、统计表与 Matplotlib / PyEcharts 图表。</p>
+  </header>
+
+  <div class="toolbar-wrap">
+    <div class="toolbar">
+      <div class="book-tabs" id="bookTabs" role="tablist"></div>
+      <div class="toolbar-actions">
+        <div class="action-group">
+          <button class="btn btn-primary" id="runAllBtn" type="button">▶ 运行本册全部代码</button>
+          <button class="btn" id="clearOutBtn" type="button">🧹 清空输出</button>
+          <button class="btn" id="resetBookBtn" type="button">↺ 重置本册代码</button>
+          <a class="btn" id="downloadNbBtn" href="#" download>⬇ 下载 .ipynb</a>
+        </div>
+        <span class="shortcut-hint">快捷键：代码框内按 <strong>Shift + Enter</strong> 运行</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="notebook" id="notebook"></main>
+
+  <script src="lab-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+  <script>
+    const BOOKS = window.LAB_NOTEBOOKS || [];
+    let currentBookId = BOOKS[0] ? BOOKS[0].id : '01';
+    const editedCodeMap = {}; // key: `${bookId}:${cellIdx}` -> string
+    let execCounter = 0;
+
+    let pyodide = null;
+    let pyodideReadyPromise = null;
+    const loadedPyPi = new Set();
+
+    const kernelPill = document.getElementById('kernelPill');
+    const kernelText = document.getElementById('kernelText');
+    const bookTabsEl = document.getElementById('bookTabs');
+    const notebookEl = document.getElementById('notebook');
+    const runAllBtn = document.getElementById('runAllBtn');
+    const clearOutBtn = document.getElementById('clearOutBtn');
+    const resetBookBtn = document.getElementById('resetBookBtn');
+    const downloadNbBtn = document.getElementById('downloadNbBtn');
+
+    function setKernelStatus(state, text) {
+      kernelPill.className = 'kernel-pill ' + state;
+      kernelText.textContent = text;
+    }
+
+    async function initPyodide() {
+      if (pyodideReadyPromise) return pyodideReadyPromise;
+      pyodideReadyPromise = (async () => {
+        try {
+          setKernelStatus('loading', '正在初始化 Python 3.12 内核...');
+          if (typeof loadPyodide !== 'function') {
+            throw new Error('未能加载 Pyodide 脚本，请检查网络连接。');
+          }
+          pyodide = await loadPyodide({
+            indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.2/full/'
+          });
+          // Configure Python helper for capturing stdout, matplotlib figures, and pyecharts HTML
+          await pyodide.runPythonAsync(`
+import sys, io, base64, os, glob
+
+_captured_figs = []
+_rendered_htmls = []
+
+def _patch_matplotlib():
+    try:
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        if not getattr(plt, '_lab_patched', False):
+            def _custom_show(*args, **kwargs):
+                for num in plt.get_fignums():
+                    fig = plt.figure(num)
+                    buf = io.BytesIO()
+                    fig.savefig(buf, format='png', dpi=130, bbox_inches='tight')
+                    buf.seek(0)
+                    _captured_figs.append(base64.b64encode(buf.read()).decode('ascii'))
+                plt.close('all')
+            plt.show = _custom_show
+            plt._lab_patched = True
+    except Exception:
+        pass
+`);
+          setKernelStatus('ready', 'Python 3.12 (Pyodide) 就绪');
+          return pyodide;
+        } catch (err) {
+          setKernelStatus('error', '内核加载失败（需联网加载 Pyodide）');
+          throw err;
+        }
+      })();
+      return pyodideReadyPromise;
+    }
+
+    // Lightweight Markdown renderer (zero external deps)
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderInline(text) {
+      let s = escapeHtml(text);
+      // Inline code
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      // Bold
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      // Italic
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      // Clean inline LaTeX markers for readable display
+      s = s.replace(/\$([^$]+)\$/g, (_, expr) => {
+        const clean = expr
+          .replace(/\\cdot/g, '·')
+          .replace(/\\mid/g, '|')
+          .replace(/\\ge/g, '≥')
+          .replace(/\\le/g, '≤')
+          .replace(/\\approx/g, '≈')
+          .replace(/\\sigma/g, 'σ')
+          .replace(/\\mu/g, 'μ')
+          .replace(/\\text\{([^}]+)\}/g, '$1')
+          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+          .replace(/\\ /g, ' ');
+        return `<code>${clean}</code>`;
+      });
+      return s;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      for (let raw of lines) {
+        const line = raw.trim();
+        if (!line) { closeLists(); continue; }
+        if (line === '---') { closeLists(); html += '<hr>'; continue; }
+        if (line.startsWith('### ')) { closeLists(); html += `<h3>${renderInline(line.slice(4))}</h3>`; continue; }
+        if (line.startsWith('## ')) { closeLists(); html += `<h2>${renderInline(line.slice(3))}</h2>`; continue; }
+        if (line.startsWith('# ')) { closeLists(); html += `<h1>${renderInline(line.slice(2))}</h1>`; continue; }
+        if (line.startsWith('> ')) { closeLists(); html += `<blockquote>${renderInline(line.slice(2))}</blockquote>`; continue; }
+        if (/^[-*]\s+/.test(line)) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${renderInline(line.replace(/^[-*]\s+/, ''))}</li>`;
+          continue;
+        }
+        if (/^\d+\.\s+/.test(line)) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${renderInline(line.replace(/^\d+\.\s+/, ''))}</li>`;
+          continue;
+        }
+        closeLists();
+        html += `<p>${renderInline(line)}</p>`;
+      }
+      closeLists();
+      return html;
+    }
+
+    function autoResize(ta) {
+      ta.style.height = 'auto';
+      ta.style.height = Math.max(78, ta.scrollHeight + 4) + 'px';
+    }
+
+    function renderTabs() {
+      bookTabsEl.innerHTML = '';
+      BOOKS.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'book-tab' + (b.id === currentBookId ? ' active' : '');
+        btn.textContent = b.shortTitle;
+        btn.addEventListener('click', () => {
+          currentBookId = b.id;
+          renderTabs();
+          renderNotebook();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        bookTabsEl.appendChild(btn);
+      });
+    }
+
+    function getCurrentBook() {
+      return BOOKS.find(b => b.id === currentBookId) || BOOKS[0];
+    }
+
+    function renderNotebook() {
+      const book = getCurrentBook();
+      if (!book) return;
+      downloadNbBtn.href = '../notebooks/' + encodeURIComponent(book.filename);
+      downloadNbBtn.setAttribute('download', book.filename);
+
+      notebookEl.innerHTML = '';
+      book.cells.forEach((cell, idx) => {
+        if (cell.type === 'markdown') {
+          const div = document.createElement('section');
+          div.className = 'md-cell';
+          div.innerHTML = renderMarkdown(cell.source);
+          notebookEl.appendChild(div);
+        } else {
+          const key = `${book.id}:${idx}`;
+          const codeText = editedCodeMap[key] !== undefined ? editedCodeMap[key] : cell.source;
+
+          const card = document.createElement('section');
+          card.className = 'code-cell';
+          card.dataset.cellIdx = String(idx);
+          card.innerHTML = `
+            <div class="code-head">
+              <div class="code-meta">
+                <span class="exec-badge" data-exec-badge>[ ]</span>
+                <span>Python</span>
+                <span data-exec-time></span>
+              </div>
+              <div class="code-btns">
+                <button class="btn-mini" type="button" data-copy-btn>复制</button>
+                <button class="btn-mini" type="button" data-reset-btn>↺ 还原</button>
+                <button class="btn-run" type="button" data-run-btn>▶ 运行</button>
+              </div>
+            </div>
+            <textarea class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+            <div class="cell-output" data-output></div>
+          `;
+
+          const ta = card.querySelector('.code-editor');
+          ta.value = codeText;
+          ta.addEventListener('input', () => {
+            editedCodeMap[key] = ta.value;
+            autoResize(ta);
+          });
+          ta.addEventListener('keydown', e => {
+            if (e.key === 'Tab') {
+              e.preventDefault();
+              const start = ta.selectionStart;
+              const end = ta.selectionEnd;
+              ta.value = ta.value.slice(0, start) + '    ' + ta.value.slice(end);
+              ta.selectionStart = ta.selectionEnd = start + 4;
+              editedCodeMap[key] = ta.value;
+              autoResize(ta);
+            } else if ((e.shiftKey || e.ctrlKey) && e.key === 'Enter') {
+              e.preventDefault();
+              runCodeCell(card);
+            }
+          });
+
+          card.querySelector('[data-run-btn]').addEventListener('click', () => runCodeCell(card));
+          card.querySelector('[data-reset-btn]').addEventListener('click', () => {
+            delete editedCodeMap[key];
+            ta.value = cell.source;
+            autoResize(ta);
+          });
+          card.querySelector('[data-copy-btn]').addEventListener('click', async e => {
+            try {
+              await navigator.clipboard.writeText(ta.value);
+              const old = e.target.textContent;
+              e.target.textContent = '已复制 ✓';
+              setTimeout(() => e.target.textContent = old, 1200);
+            } catch {}
+          });
+
+          notebookEl.appendChild(card);
+          requestAnimationFrame(() => autoResize(ta));
+        }
+      });
+    }
+
+    async function ensurePackagesForCode(code, outEl) {
+      // Built-in Pyodide packages
+      const builtinMap = [
+        ['numpy', /\b(import\s+numpy|from\s+numpy)\b/],
+        ['pandas', /\b(import\s+pandas|from\s+pandas)\b/],
+        ['matplotlib', /\b(import\s+matplotlib|from\s+matplotlib)\b/],
+        ['scipy', /\b(import\s+scipy|from\s+scipy)\b/],
+        ['scikit-learn', /\b(import\s+sklearn|from\s+sklearn)\b/],
+        ['statsmodels', /\b(import\s+statsmodels|from\s+statsmodels)\b/],
+        ['beautifulsoup4', /\b(import\s+bs4|from\s+bs4)\b/],
+        ['lxml', /\b(import\s+lxml|from\s+lxml)\b/],
+        ['sqlite3', /\b(import\s+sqlite3|from\s+sqlite3)\b/],
+      ];
+      const toLoad = [];
+      for (const [pkg, re] of builtinMap) {
+        if (re.test(code)) toLoad.push(pkg);
+      }
+
+      // Pure-Python PyPI packages installed via micropip
+      const pypiMap = [
+        ['squarify', /\b(import\s+squarify|from\s+squarify)\b/],
+        ['pyecharts', /\b(import\s+pyecharts|from\s+pyecharts)\b/],
+        ['jieba', /\b(import\s+jieba|from\s+jieba)\b/],
+      ];
+      const needPyPi = [];
+      for (const [pkg, re] of pypiMap) {
+        if (re.test(code) && !loadedPyPi.has(pkg)) needPyPi.push(pkg);
+      }
+      if (needPyPi.length > 0) toLoad.push('micropip');
+
+      if (toLoad.length > 0) {
+        const info = document.createElement('div');
+        info.className = 'out-info';
+        info.textContent = `⏳ 首次运行正在加载科学计算库：${[...new Set([...toLoad, ...needPyPi])].join(', ')}（浏览器会自动缓存）...`;
+        outEl.innerHTML = '';
+        outEl.classList.add('has-content');
+        outEl.appendChild(info);
+        await pyodide.loadPackage(toLoad);
+      }
+
+      if (needPyPi.length > 0) {
+        await pyodide.runPythonAsync(`
+import micropip
+await micropip.install(${JSON.stringify(needPyPi)})
+`);
+        needPyPi.forEach(p => loadedPyPi.add(p));
+      }
+    }
+
+    async function runCodeCell(card) {
+      const ta = card.querySelector('.code-editor');
+      const badge = card.querySelector('[data-exec-badge]');
+      const timeEl = card.querySelector('[data-exec-time]');
+      const runBtn = card.querySelector('[data-run-btn]');
+      const outEl = card.querySelector('[data-output]');
+      const code = ta.value;
+
+      runBtn.disabled = true;
+      badge.className = 'exec-badge running';
+      badge.textContent = '[*]';
+      timeEl.textContent = '';
+
+      const t0 = performance.now();
+      try {
+        await initPyodide();
+        await ensurePackagesForCode(code, outEl);
+
+        // Reset capture buffers and patch matplotlib if loaded
+        await pyodide.runPythonAsync(`
+_captured_figs.clear()
+_rendered_htmls.clear()
+_patch_matplotlib()
+_stdout_buf = io.StringIO()
+_stderr_buf = io.StringIO()
+_orig_out, _orig_err = sys.stdout, sys.stderr
+sys.stdout, sys.stderr = _stdout_buf, _stderr_buf
+`);
+
+        let runErr = null;
+        try {
+          await pyodide.runPythonAsync(code);
+        } catch (err) {
+          runErr = err;
+        } finally {
+          await pyodide.runPythonAsync(`
+sys.stdout, sys.stderr = _orig_out, _orig_err
+`);
+        }
+
+        const stdoutText = pyodide.runPython('_stdout_buf.getvalue()');
+        const stderrText = pyodide.runPython('_stderr_buf.getvalue()');
+        const figsJson = pyodide.runPython('import json; json.dumps(_captured_figs)');
+        const figs = JSON.parse(figsJson);
+
+        // Check if pyecharts rendered an HTML file in /tmp
+        let pyechartsHtml = '';
+        if (code.includes('.render(')) {
+          pyechartsHtml = pyodide.runPython(`
+_html_out = ""
+for _p in sorted(glob.glob('/tmp/*.html'), key=os.path.getmtime, reverse=True):
+    try:
+        with open(_p, 'r', encoding='utf-8') as _f:
+            _html_out = _f.read()
+        break
+    except Exception:
+        pass
+_html_out
+`);
+        }
+
+        const elapsed = ((performance.now() - t0) / 1000).toFixed(2) + 's';
+        execCounter += 1;
+
+        outEl.innerHTML = '';
+        outEl.classList.add('has-content');
+
+        const lbl = document.createElement('div');
+        lbl.className = 'out-label';
+        lbl.innerHTML = `<span>运行输出</span><span>${elapsed}</span>`;
+        outEl.appendChild(lbl);
+
+        if (stdoutText && stdoutText.trim()) {
+          const pre = document.createElement('pre');
+          pre.className = 'out-stdout';
+          pre.textContent = stdoutText;
+          outEl.appendChild(pre);
+        }
+
+        if (figs.length > 0) {
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'out-images';
+          figs.forEach(b64 => {
+            const img = document.createElement('img');
+            img.src = 'data:image/png;base64,' + b64;
+            img.alt = 'Matplotlib 输出图表';
+            imgWrap.appendChild(img);
+          });
+          outEl.appendChild(imgWrap);
+        }
+
+        if (pyechartsHtml) {
+          const wrap = document.createElement('div');
+          wrap.className = 'out-html-wrap';
+          wrap.innerHTML = `<div class="out-html-bar"><span>📊 PyEcharts 交互式图表实时预览</span></div>`;
+          const iframe = document.createElement('iframe');
+          iframe.className = 'out-html-iframe';
+          iframe.srcdoc = pyechartsHtml;
+          wrap.appendChild(iframe);
+          outEl.appendChild(wrap);
+        }
+
+        if (stderrText && stderrText.trim() && !runErr) {
+          const pre = document.createElement('pre');
+          pre.className = 'out-stdout';
+          pre.style.color = '#a85500';
+          pre.textContent = stderrText;
+          outEl.appendChild(pre);
+        }
+
+        if (runErr) {
+          badge.className = 'exec-badge err';
+          badge.textContent = `[!]`;
+          const errPre = document.createElement('pre');
+          errPre.className = 'out-error';
+          errPre.textContent = String(runErr);
+          outEl.appendChild(errPre);
+        } else {
+          badge.className = 'exec-badge done';
+          badge.textContent = `[${execCounter}]`;
+          if (!stdoutText.trim() && figs.length === 0 && !pyechartsHtml) {
+            const pre = document.createElement('pre');
+            pre.className = 'out-stdout';
+            pre.style.color = '#6e6e73';
+            pre.textContent = '（代码已执行完成，无打印输出）';
+            outEl.appendChild(pre);
+          }
+        }
+        timeEl.textContent = elapsed;
+      } catch (outerErr) {
+        badge.className = 'exec-badge err';
+        badge.textContent = '[!]';
+        outEl.innerHTML = '';
+        outEl.classList.add('has-content');
+        const errPre = document.createElement('pre');
+        errPre.className = 'out-error';
+        errPre.textContent = String(outerErr);
+        outEl.appendChild(errPre);
+      } finally {
+        runBtn.disabled = false;
+      }
+    }
+
+    runAllBtn.addEventListener('click', async () => {
+      runAllBtn.disabled = true;
+      const cards = Array.from(notebookEl.querySelectorAll('.code-cell'));
+      for (const card of cards) {
+        await runCodeCell(card);
+      }
+      runAllBtn.disabled = false;
+    });
+
+    clearOutBtn.addEventListener('click', () => {
+      notebookEl.querySelectorAll('[data-output]').forEach(el => {
+        el.innerHTML = '';
+        el.classList.remove('has-content');
+      });
+      notebookEl.querySelectorAll('[data-exec-badge]').forEach(b => {
+        b.className = 'exec-badge';
+        b.textContent = '[ ]';
+      });
+      notebookEl.querySelectorAll('[data-exec-time]').forEach(t => t.textContent = '');
+    });
+
+    resetBookBtn.addEventListener('click', () => {
+      const book = getCurrentBook();
+      if (!book) return;
+      book.cells.forEach((_, idx) => delete editedCodeMap[`${book.id}:${idx}`]);
+      renderNotebook();
+    });
+
+    renderTabs();
+    renderNotebook();
+    // Start loading Pyodide in background immediately
+    initPyodide().catch(() => {});
+  </script>
+</body>
+</html>
